@@ -1,0 +1,22 @@
+{
+  "name": "monzo-crawler",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon ./src/index.ts",
+    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.11",
+    "@zerollup/ts-transform-paths": "^1.7.18",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.1",
+    "ts-node": "^10.9.2",
+    "tsc-alias": "^1.9.12",
+    "tsconfig-paths": "^4.2.0",
+    "ttsc": "^0.39.1",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {}
+}
