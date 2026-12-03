@@ -35,8 +35,8 @@ export class Crawler {
     }
 
     return {
-      page: pageToCrawl,
-      urls: urlsFoundOnPage,
+      crawledUrl: pageToCrawl,
+      urlsFound: urlsFoundOnPage,
       hash: pageHash,
     };
   };
