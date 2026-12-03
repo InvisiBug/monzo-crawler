@@ -1,6 +1,6 @@
 import { urlSeen } from "./functions.js";
 
-export class URLQueue {
+export class URLStore {
   private validUrls: Array<string> = [];
   private visitedUrls: Array<string> = ["https://crawlme.monzo.com/products.html"];
   private hostname: string;

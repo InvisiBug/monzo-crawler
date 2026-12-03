@@ -1,4 +1,4 @@
-export class PageHashDB {
+export class ContentStore {
   private pageHashes: PageHashEntry[] = [];
 
   public constructor() {}

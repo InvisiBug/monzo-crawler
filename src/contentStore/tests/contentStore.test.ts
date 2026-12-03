@@ -1,15 +1,15 @@
 import { describe, expect, it } from "@jest/globals";
-import { PageHashDB } from "../index.js";
+import { ContentStore } from "../index.js";
 
-describe("PageHashDB", () => {
+describe("ContentStore", () => {
   it("starts with the crawl URL", () => {
-    const db = new PageHashDB();
+    const db = new ContentStore();
 
     expect(db.getHashes()).toEqual([]);
   });
 
   it("adds a same-host URL only once", () => {
-    const db = new PageHashDB();
+    const db = new ContentStore();
     const page = "https://crawlme.monzo.com/about.html";
     const hash = 928347;
 
@@ -19,7 +19,7 @@ describe("PageHashDB", () => {
   });
 
   it("fails gracefully when adding a string hash", () => {
-    const db = new PageHashDB();
+    const db = new ContentStore();
     const page = "https://crawlme.monzo.com/about.html";
     const hash = "928347" as unknown as number; // Intentionally wrong type
 
@@ -28,7 +28,7 @@ describe("PageHashDB", () => {
   });
 
   it("rejects a non-string page", () => {
-    const db = new PageHashDB();
+    const db = new ContentStore();
     const page = 123 as unknown as string;
     const hash = 928347;
 
