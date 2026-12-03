@@ -1,9 +1,9 @@
 import { Coordinator } from "./coordinator";
 import { config } from "./config";
 
-const coordinator = new Coordinator(config.crawlURL);
+const coordinator = new Coordinator(config.crawlURL, config);
 const main = () => {
-  console.log("Hello, world!");
+  coordinator.run();
 };
 
 main();
