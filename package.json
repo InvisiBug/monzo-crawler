@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "nodemon --exec tsx ./src/index.ts",
-    "build": "tsc  && tsc-alias "
+    "build": "tsc  && tsc-alias ",
+    "test": "jest"
   },
   "dependencies": {
     "@types/node": "^26.6.11",
@@ -21,5 +22,12 @@
     "ttsc": "^0.39.1",
     "typescript": "^7.0.2"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@babel/core": "^7.0.0",
+    "@babel/preset-env": "^7.0.0",
+    "@babel/preset-typescript": "^7.0.0",
+    "@types/jest": "^30.0.0",
+    "babel-jest": "^30.0.0",
+    "jest": "^30.0.0"
+  }
 }
