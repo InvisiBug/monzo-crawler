@@ -26,7 +26,6 @@ export const extractUrlsFromHtml = (html: string, urlToCrawl: string): string[] 
 
   for (const element of dom("a[href]").toArray()) {
     const foundLink = dom(element).attr("href");
-    console.log("🚀 ~ extractUrlsFromHtml ~ foundLink:", foundLink);
 
     if (!foundLink || foundLink.startsWith("#")) {
       continue;

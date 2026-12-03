@@ -7,10 +7,10 @@
     "module":"nodenext",
     "moduleResolution": "nodenext",
     "esModuleInterop": true,
-    "allowImportingTsExtensions": false,
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "declaration": true,
-    "noEmit": false,
+    "noEmit": true,
 
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,

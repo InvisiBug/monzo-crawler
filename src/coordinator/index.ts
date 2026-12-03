@@ -1,7 +1,7 @@
-import { URLQueue } from "../urlQueue/index.js";
-import { PageHashDB } from "../pageHashDB/index.js";
-import { Crawler } from "../crawler/index.js";
-import type { Config } from "../config.js";
+import { URLQueue } from "../urlQueue/index";
+import { PageHashDB } from "../pageHashDB/index";
+import { Crawler } from "../crawler/index";
+import type { Config } from "../config";
 
 export class Coordinator {
   private urlQueue: URLQueue;

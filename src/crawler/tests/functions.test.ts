@@ -9,7 +9,11 @@ describe("fetchPage", () => {
 
   it("returns the body from the mocked HTTP response", async () => {
     const url = "https://crawlme.monzo.com/about.html";
-    const mockedHtml = "<html><body>Mock page</body></html>";
+    const mockedHtml = `
+    <html>
+      <body>Mock page</body>
+    </html>`;
+
     const mockedResponse = {
       data: mockedHtml,
     } as unknown as AxiosResponse<string>;
@@ -55,7 +59,6 @@ describe("extractUrlsFromHtml", () => {
         <a href="anotherlink.html">Home</a>
       </body>
     </html>`;
-    console.log(extractUrlsFromHtml(mockedHtml, url));
 
     expect(extractUrlsFromHtml(mockedHtml, url)).toEqual(["https://someurl.com/alink.html", "https://someurl.com/anotherlink.html"]);
   });
