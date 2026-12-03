@@ -2,8 +2,16 @@ import { Coordinator } from "./coordinator";
 import { config } from "./config";
 
 const coordinator = new Coordinator(config.crawlURL, config);
+
+const debugLogs = true;
+
 const main = () => {
-  console.log("\n\n\n\n\n");
+  if (debugLogs) console.log("**********************");
+  if (debugLogs) console.log("");
+  if (debugLogs) console.log(" 🏰 Welcome Crawler 🏰");
+  if (debugLogs) console.log("");
+  if (debugLogs) console.log("**********************");
+
   coordinator.run();
 };
 

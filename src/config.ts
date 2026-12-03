@@ -1,10 +1,11 @@
 export const config = {
   // crawlURL: "https://crawlme.monzo.com/index.html",
   crawlURL: "https://crawlme.monzo.com/index.html",
+  // crawlURL: "https://books.toscrape.com/",
   options: {
-    pageLimit: 100,
+    pageLimit: 10,
     delay: 0,
-    noNewLinkLimit: 50,
+    noNewLinkLimit: 15,
     noNewLinkStop: false,
   },
 };

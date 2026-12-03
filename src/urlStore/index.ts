@@ -3,17 +3,15 @@ import type { Config } from "@/config";
 
 export class URLStore {
   private validUrls: Array<string> = [];
-  private visitedUrls: Array<string> = [];
+  private visitedUrls: Array<string> = ["https://crawlme.monzo.com/help.html"];
   private hostname: string;
   private noNewLinksCounter: number = 0;
-  private noNewLinksLimit;
   private haltedDueToNoNewLinks = false;
   private config: Config;
 
   public constructor(crawlURL: string, config: Config) {
     this.validUrls.push(crawlURL);
     this.hostname = new URL(crawlURL).hostname;
-    this.noNewLinksLimit = config.options.noNewLinkLimit;
     this.config = config;
   }
 
@@ -29,7 +27,7 @@ export class URLStore {
     return this.haltedDueToNoNewLinks;
   }
 
-  public addVisitedURL(url: string): boolean {
+  public async addVisitedURL(url: string) {
     if (!this.visitedUrls.includes(url)) {
       this.visitedUrls.push(url);
       return true;
@@ -37,46 +35,35 @@ export class URLStore {
     return false;
   }
 
-  //? Checks to see if url is valid and not already added, then adds to the urlQueue
-  // public addUrl(url: string): boolean {
-  //   return urlSeen(url, this.validUrls, this.hostname);
-  // }
-
-  public addUrl(url: string): boolean {
-    const urlAdded = urlSeen(url, this.validUrls, this.hostname);
-
-    if (!urlAdded) {
-      console.log("No new links");
-      this.noNewLinksCounter++;
-    }
-
-    if (this.noNewLinksCounter >= this.noNewLinksLimit) {
-      this.haltedDueToNoNewLinks = true;
-    }
-
-    return urlAdded;
-  }
-
-  // TODO: This halting is in the wrong place it currently halts based on number of links, i want it to halt based on pages visited with no new links
+  /*
+    Every time an addURLs is called and URLs havent been added a counter gets incremented
+    If the subsequent operation adds to the URLs then the counter is reset
+    Giving the calls between last update to URLs.
+    If the database was last updated a greater number of calls compared to the limit then set the stop flag
+  */
   public async addUrls(urls: string[]) {
-    this.noNewLinksCounter = 0;
     let linksAddedToPool = false;
 
     for (const url of urls) {
-      const urlAdded = urlSeen(url, this.validUrls, this.hostname);
+      const urlAdded = urlSeen(url, this.validUrls, this.hostname); // adds to the valid url list
 
-      if (!urlAdded) {
-        // console.log("No new links");
-        this.noNewLinksCounter++;
-      } else {
-        linksAddedToPool = true;
-        // console.log("Adding link");
-      }
-
-      if (this.config.options.noNewLinkStop && this.noNewLinksCounter >= this.noNewLinksLimit) {
-        this.haltedDueToNoNewLinks = true;
-      }
+      if (!linksAddedToPool && urlAdded) linksAddedToPool = true;
     }
-    return linksAddedToPool;
+
+    if (!linksAddedToPool) this.noNewLinksCounter++;
+    else {
+      this.noNewLinksCounter = 0;
+    }
+
+    if (this.noNewLinksCounter >= this.config.options.noNewLinkLimit) {
+      this.haltedDueToNoNewLinks = true;
+    }
   }
+
+  public logStore = () => {
+    console.log("\n\x1b[35mURL Store:\x1b[0m", {
+      validURLs: this.validUrls,
+      visitedURLs: this.visitedUrls,
+    });
+  };
 }

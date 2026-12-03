@@ -1,12 +1,20 @@
 import type { Config } from "@/config";
 import { fetchPage, extractUrlsFromHtml, generatePageHash } from "./functions";
+import type { CrawlData } from "@/types";
+
+type CrawlerFinished = (data: CrawlData) => void;
 
 export class Crawler {
   private config: Config;
   private crawlsUndertaken = 0;
   private crawlsAwailable = true;
+  private debugLog = false;
+  public state: State = "idle";
 
-  public constructor(config: Config) {
+  public constructor(
+    config: Config,
+    private readonly crawlerFinished: CrawlerFinished,
+  ) {
     this.config = config;
   }
 
@@ -14,30 +22,52 @@ export class Crawler {
     return this.crawlsAwailable;
   }
 
-  //? Crawl the webpage, grabs the urls and tries to add them to the urlQueue
+  public getState(): string {
+    return this.state;
+  }
+
+  //? Crawl the webpage, grabs the urls and returns them
   //? Also, keeps track of the number of crawls
   // TODO: Double check to see if this is running x times or x-1 times
   public crawl = async (pageToCrawl: string) => {
-    // console.log(`Crawling page: ${pageToCrawl}`);
-    // console.log(this.crawlsUndertaken);
+    try {
+      // if (this.state === "running") {
+      //   if (this.crawlsUndertaken >= this.config.options.pageLimit) {
+      //     this.state = "finished";
+      //   }
+      // }
 
-    const webpage = await fetchPage(pageToCrawl);
+      this.state = "running";
+      if (this.debugLog) console.debug(`Crawling page: ${pageToCrawl}`);
+      // console.log(this.crawlsUndertaken);
 
-    const urlsFoundOnPage = extractUrlsFromHtml(webpage, pageToCrawl);
+      const webpage = await fetchPage(pageToCrawl);
 
-    const pageHash = generatePageHash(webpage);
+      const urlsFoundOnPage = extractUrlsFromHtml(webpage, pageToCrawl);
 
-    this.crawlsUndertaken++;
+      const pageHash = generatePageHash(webpage);
 
-    //* Craw limit reached check
-    if (this.crawlsUndertaken >= this.config.options.pageLimit) {
-      this.crawlsAwailable = false;
+      this.crawlsUndertaken++;
+      if (this.debugLog) console.log("🚀 ~ Crawler ~ crawlsUndertaken:", this.crawlsUndertaken, this.config.options.pageLimit);
+
+      //* Craw limit reached check
+      if (this.crawlsUndertaken >= this.config.options.pageLimit) {
+        this.crawlsAwailable = false;
+        this.state = "finished";
+      }
+
+      this.crawlerFinished({
+        crawledUrl: pageToCrawl,
+        urlsFound: urlsFoundOnPage,
+        hash: pageHash,
+      });
+
+      this.state = "idle";
+    } catch (e) {
+      this.state = "error";
+      console.log(e);
     }
-
-    return {
-      crawledUrl: pageToCrawl,
-      urlsFound: urlsFoundOnPage,
-      hash: pageHash,
-    };
   };
 }
+
+type State = "idle" | "running" | "finished" | "error";
