@@ -1,6 +1,6 @@
 export class URLCache {
   private validUrls: Array<string> = [];
-  private visitedUrls: Array<string> = [];
+  private visitedUrls: Array<string> = ["https://crawlme.monzo.com/products.html"];
   private hostname: string;
 
   public constructor(crawlURL: string) {
@@ -39,20 +39,6 @@ export class URLCache {
       return parsedUrl.hostname === this.hostname;
     } catch {
       return false;
-    }
-  }
-
-  public normalizeUrl(rawUrl: string, pageUrl: string): string | null {
-    try {
-      const url = new URL(rawUrl, pageUrl);
-      if (url.protocol !== "http:" && url.protocol !== "https:") {
-        return null;
-      }
-
-      url.hash = "";
-      return url.href;
-    } catch {
-      return null;
     }
   }
 }

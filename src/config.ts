@@ -1,7 +1,7 @@
 export const config = {
   crawlURL: "https://crawlme.monzo.com/index.html",
   options: {
-    pageLimit: 3,
+    pageLimit: 2,
     delay: 0,
   },
 };

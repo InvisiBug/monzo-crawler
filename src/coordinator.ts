@@ -14,19 +14,21 @@ export class Coordinator {
 
   public async run() {
     for (const url of this.urlCache.getUrls()) {
+      console.log("\n\nChecking URL:", url);
+
       if (!this.crawler.getCrawlsAvailable()) {
         console.log("Crawl limit reached. Stopping further crawls.");
-        console.log("🚀 ~ Coordinator ~ run ~ this.urlCache.getUrls():", this.urlCache.getUrls());
+        // console.log("🚀 ~ Coordinator ~ run ~ this.urlCache.getUrls():", this.urlCache.getUrls());
         break;
       }
 
       if (this.urlCache.getVisitedUrls().includes(url)) {
+        console.log("URL already visited. Skipping:", url);
         continue;
       }
 
-      console.log("🚀 ~ Coordinator ~ run ~ url:", url);
-      this.crawler.updateURL(url);
-      await this.crawler.crawl();
+
+      await this.crawler.crawl(url);
     }
 
     // console.log("URLS discovered:", this.urlCache.getUrls());

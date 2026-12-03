@@ -4,7 +4,6 @@ import { URLCache } from "./urlCache";
 import type { Config } from "./config";
 
 export class Crawler {
-  private urlToCrawl: string = "";
   private urlCache: URLCache;
   private config: Config;
 
@@ -16,36 +15,34 @@ export class Crawler {
     this.config = config;
   }
 
-  public updateURL = (url: string) => {
-    this.urlToCrawl = url;
-  };
-
   public getCrawlsAvailable(): boolean {
     return this.crawlsAwailable;
   }
   //? Crawl the webpage, grabs the urls and tries to add them to the urlCache
-  //? Also, keeps track of the number of crawl
+  //? Also, keeps track of the number of crawls
   // TODO: Double check to see if this is running x times or x-1 times
-  public crawl = async () => {
-    console.log(`\n Crawling page: ${this.urlToCrawl}`);
+  public crawl = async (pageToCrawl: string) => {
+    console.log(`Crawling page: ${pageToCrawl}`);
+    console.log(this.crawlsUndertaken);
 
-    const webpage = await this.fetchPage(this.urlToCrawl);
-    const urlsFoundOnPage = this.extractUrlsFromHtml(webpage, this.urlToCrawl);
+    const webpage = await this.fetchPage(pageToCrawl);
+
+    const urlsFoundOnPage = this.extractUrlsFromHtml(webpage, pageToCrawl);
+
     console.log("🚀 ~ Crawler ~ urlsFoundOnPage:", urlsFoundOnPage);
 
-    urlsFoundOnPage.forEach((url) => {
-      this.urlCache.addUrl(url);
+    urlsFoundOnPage.forEach((urlsOnPage) => {
+      this.urlCache.addUrl(urlsOnPage);
     });
 
-    console.log("Discovered URLs", this.urlCache.getUrls());
-    this.urlCache.addVisitedURL(this.urlToCrawl);
+    this.urlCache.addVisitedURL(pageToCrawl);
+
+    this.crawlsUndertaken++;
 
     //* Craw limit reached check
     if (this.crawlsUndertaken >= this.config.options.pageLimit) {
       this.crawlsAwailable = false;
     }
-
-    this.crawlsUndertaken++;
   };
 
   private async fetchPage(url: string): Promise<string> {
@@ -98,4 +95,5 @@ export class Crawler {
 const requestOptions = {
   timeout: 10_000,
   validateStatus: (status: number): boolean => status < 400,
+  maxRedirects: 0,
 };
