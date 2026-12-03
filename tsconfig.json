@@ -12,18 +12,9 @@
     "declaration": true,
     "noEmit": false,
 
-
-
-
-
-
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-
-
-
     "strict": true,
-
     "verbatimModuleSyntax": false,
     "allowSyntheticDefaultImports": true,
     "noUncheckedSideEffectImports": true,
