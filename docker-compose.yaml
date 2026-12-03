@@ -1,0 +1,7 @@
+services:
+  monzo-web-crawler:
+    container_name: monzo-web-crawler
+    image: monzo-web-crawler
+    build:
+      context: .
+      dockerfile: Dockerfile

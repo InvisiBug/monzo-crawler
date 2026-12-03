@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "nodemon --exec tsx ./src/index.ts",
     "build": "tsc  && tsc-alias ",
-    "test": "jest"
+    "test": "jest",
+    "up": "docker compose up -d",
+    "down": "docker compose down"
   },
   "dependencies": {
     "@types/node": "^26.6.11",
