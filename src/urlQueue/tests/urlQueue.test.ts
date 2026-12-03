@@ -23,6 +23,8 @@ describe("URLQueue", () => {
     const queue = new URLQueue(crawlUrl);
 
     expect(queue.addUrl("https://example.com/page.html")).toBe(false);
+    expect(queue.addUrl("https://facebook.com")).toBe(false);
+    expect(queue.addUrl("https://instagram.com")).toBe(false);
     expect(queue.getUrls()).toEqual([crawlUrl]);
   });
 });

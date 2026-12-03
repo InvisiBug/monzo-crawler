@@ -25,13 +25,14 @@ export const extractUrlsFromHtml = (html: string, urlToCrawl: string): string[] 
   const dom = load(html);
 
   for (const element of dom("a[href]").toArray()) {
-    const rawUrl = dom(element).attr("href");
+    const foundLink = dom(element).attr("href");
+    console.log("🚀 ~ extractUrlsFromHtml ~ foundLink:", foundLink);
 
-    if (!rawUrl || rawUrl.startsWith("#")) {
+    if (!foundLink || foundLink.startsWith("#")) {
       continue;
     }
 
-    const normalizedUrl = normalizeUrl(rawUrl, urlToCrawl);
+    const normalizedUrl = normalizeUrl(foundLink, urlToCrawl);
     if (normalizedUrl !== null) {
       urls.add(normalizedUrl);
     }
@@ -40,14 +41,14 @@ export const extractUrlsFromHtml = (html: string, urlToCrawl: string): string[] 
   return [...urls];
 };
 
-export const normalizeUrl = (rawUrl: string, urlToCrawl: string): string | null => {
+export const normalizeUrl = (foundLink: string, urlToCrawl: string): string | null => {
   try {
-    const url = new URL(rawUrl, urlToCrawl);
+    const url = new URL(foundLink, urlToCrawl);
+
     if (url.protocol !== "http:" && url.protocol !== "https:") {
       return null;
     }
 
-    url.hash = "";
     return url.href;
   } catch {
     return null;
