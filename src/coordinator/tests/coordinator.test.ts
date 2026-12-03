@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import axios, { type AxiosResponse } from "axios";
-import type { Config } from "../../config.js";
+import type { Config } from "@/config.js";
 import { Coordinator } from "../index.js";
 
 describe("Coordinator", () => {

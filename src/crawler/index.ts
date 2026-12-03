@@ -1,4 +1,4 @@
-import type { Config } from "../config";
+import type { Config } from "@/config";
 import { fetchPage, extractUrlsFromHtml, generatePageHash } from "./functions";
 
 export class Crawler {

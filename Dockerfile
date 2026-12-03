@@ -1,7 +1,7 @@
 ## Need a build stage to compile the typescript
 
 ## Build stage
-FROM  node AS build
+FROM node AS build
 
 COPY . .
 
@@ -10,7 +10,7 @@ RUN npm run build
 
 
 ## Deploy stage
-FROM  node
+FROM node
 
 WORKDIR /usr/src/app
 
