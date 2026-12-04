@@ -1,5 +1,5 @@
-import { urlSeen } from "./functions.js";
-import type { Config } from "@/config";
+import { urlSeen } from "./functions";
+import type { Config } from "@/types";
 
 export class URLStore {
   private validUrls: string[] = [];

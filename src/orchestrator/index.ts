@@ -16,9 +16,9 @@ export class Orchestrator {
   private activeTasks = new Set<Promise<void>>();
   private idleCrawlers: Crawler[] = [];
 
-  private debugLogs = false;
+  private debugLogs = true;
   private appLogs = false;
-  private infoLogs = true;
+  private exitConditionLogs = true;
 
   public crawlLog: (CrawlerReport & { linksAdded: boolean })[] = [];
   private pagesCrawled = 0;
@@ -41,15 +41,17 @@ export class Orchestrator {
     if (this.debugLogs) this.logIdleCrawlers();
 
     while (true) {
-      if (this.infoLogs) this.logExitConditions();
+      if (this.exitConditionLogs) this.logExitConditions();
 
       while (
+        //* End condition checks
         this.idleCrawlers.length > 0 &&
         this.urlStore.getValidUrls().length > 0 &&
         !this.urlStore.noNewAdditionLimitReached() &&
         !this.contentStore.noNewAdditionLimitReached() &&
         this.pagesCrawled + this.activeTasks.size < this.config.options.totalSystemDepth
       ) {
+        if (this.debugLogs) this.logIdleCrawlers();
         await delay(this.config.options.crawlerAssignmentDelay); // pause for 1 second
 
         //* Crawler assignments
@@ -59,7 +61,7 @@ export class Orchestrator {
 
         // Check to see if url is known, if so add crawler back into the pool
         if (this.urlStore.hasVisitedURL(url)) {
-          if (this.infoLogs) console.log(`📡 ${url} visited: skipping`);
+          if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
           this.idleCrawlers.push(crawler);
           continue;
         }
@@ -106,10 +108,10 @@ export class Orchestrator {
   };
 
   private logExitConditions = () => {
-    if (this.idleCrawlers.length <= 0 && this.infoLogs) console.log("⚠️  No idle crawlers, wait for one to become available");
-    if (this.urlStore.getValidUrls().length <= 0 && this.infoLogs) console.log("⚠️  No URLs left");
-    if (this.urlStore.noNewAdditionLimitReached() && this.infoLogs) console.log("⚠️  URL store no addition limit reached");
-    if (this.contentStore.noNewAdditionLimitReached() && this.infoLogs) console.log("⚠️  Content store no addition limit reached");
+    if (this.idleCrawlers.length <= 0 && this.exitConditionLogs) console.log("⚠️  No idle crawlers, wait for one to become available");
+    if (this.urlStore.getValidUrls().length <= 0 && this.exitConditionLogs) console.log("⚠️  No URLs left");
+    if (this.urlStore.noNewAdditionLimitReached() && this.exitConditionLogs) console.log("⚠️  URL store no addition limit reached");
+    if (this.contentStore.noNewAdditionLimitReached() && this.exitConditionLogs) console.log("⚠️  Content store no addition limit reached");
     if (this.pagesCrawled >= this.config.options.totalSystemDepth) console.log("⚠️  Total page crawled limit reached");
   };
 

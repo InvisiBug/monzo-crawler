@@ -3,30 +3,171 @@
     "crawlerName": "Carl",
     "crawledUrl": "https://crawlme.monzo.com/index.html",
     "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
       "https://crawlme.monzo.com/about.html",
-      "https://crawlme.monzo.com/products.html"
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/privacy.html"
     ],
-    "hash": -838145223,
-    "linksAdded": true
-  },
-  {
-    "crawlerName": "Donut",
-    "crawledUrl": "https://crawlme.monzo.com/about.html",
-    "urlsFound": [
-      "https://crawlme.monzo.com/about.html",
-      "https://crawlme.monzo.com/products.html"
-    ],
-    "hash": -838145223,
+    "hash": 772625993,
     "linksAdded": true
   },
   {
     "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/about.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/privacy.html"
+    ],
+    "hash": 1960235259,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/faq.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/terms.html"
+    ],
+    "hash": 794115088,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/terms.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/privacy.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html"
+    ],
+    "hash": -874550607,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
     "crawledUrl": "https://crawlme.monzo.com/products.html",
     "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
       "https://crawlme.monzo.com/about.html",
-      "https://crawlme.monzo.com/products.html"
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
     ],
-    "hash": -838145223,
+    "hash": 1814741835,
     "linksAdded": true
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/blog.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -630572678,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/contact.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://www.instagram.com/",
+      "https://www.facebook.com/",
+      "https://www.twitter.com/",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/privacy.html"
+    ],
+    "hash": 1810760710,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/services.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html",
+      "https://crawlme.monzo.com/terms.html"
+    ],
+    "hash": 965989955,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/help.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/faq.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/privacy.html"
+    ],
+    "hash": -1865200925,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/privacy.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html"
+    ],
+    "hash": -1806190171,
+    "linksAdded": false
   }
 ]
