@@ -16,8 +16,8 @@ export class Orchestrator {
   private activeTasks = new Set<Promise<void>>();
   private idleCrawlers: Crawler[] = [];
 
-  private debugLogs = true;
-  private appLogs = false;
+  private debugLogs = false;
+  private appLogs = true;
   private exitConditionLogs = true;
 
   public crawlLog: (CrawlerReport & { linksAdded: boolean })[] = [];
@@ -55,30 +55,8 @@ export class Orchestrator {
         await delay(this.config.options.crawlerAssignmentDelay); // pause for 1 second
 
         //* Crawler assignments
-        const crawler = this.idleCrawlers.shift()!; // Take a crawler (First on the list)
-
-        const url = this.urlStore.takeNextUrl(); // Take a URL
-
-        // Check to see if url is known, if so add crawler back into the pool
-        if (this.urlStore.hasVisitedURL(url)) {
-          if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
-          this.idleCrawlers.push(crawler);
-          continue;
-        }
-
-        if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
-
-        const task = crawler.crawl(url).finally(() => {
-          this.activeTasks.delete(task);
-
-          // Add back to idle crawlers if the page limit hasnt been reached
-          if (!crawler.getPageLimitReached()) {
-            this.idleCrawlers.push(crawler);
-          }
-        });
-
-        this.activeTasks.add(task);
-        if (this.debugLogs) this.idleCrawlers.forEach((crawler) => console.log("🛏️ ", crawler.name));
+        const val = this.urlAssigner();
+        if (val) continue;
       }
 
       if (this.activeTasks.size === 0) break;
@@ -95,6 +73,34 @@ export class Orchestrator {
 
     await writeFile("crawl-log.json", JSON.stringify(this.crawlLog, null, 2), "utf8");
   }
+
+  private readonly urlAssigner = () => {
+    const crawler = this.idleCrawlers.shift()!; // Take a crawler (First on the list)
+
+    const url = this.urlStore.takeNextUrl(); // Take a URL
+
+    // Check to see if url is known, if so add crawler back into the pool
+    if (this.urlStore.hasVisitedURL(url)) {
+      if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
+      this.idleCrawlers.push(crawler);
+      return true;
+      // continue;
+    }
+
+    if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
+
+    const task = crawler.crawl(url).finally(() => {
+      this.activeTasks.delete(task);
+
+      // Add back to idle crawlers if the page limit hasnt been reached
+      if (!crawler.getPageLimitReached()) {
+        this.idleCrawlers.push(crawler);
+      }
+    });
+
+    this.activeTasks.add(task);
+    if (this.debugLogs) this.idleCrawlers.forEach((crawler) => console.log("🛏️ ", crawler.name));
+  };
 
   private readonly crawlerFinished = async (crawlData: CrawlerReport): Promise<void> => {
     this.pagesCrawled++;

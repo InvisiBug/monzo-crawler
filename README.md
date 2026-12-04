@@ -2,3 +2,47 @@
 [![wakatime](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/f7799b42-4790-4a3b-9d83-729ca67e77cf.svg)](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/f7799b42-4790-4a3b-9d83-729ca67e77cf&kill_cache=1)
 
 
+# Assignment Breif
+> We'd like you to write a simple web crawler in a programming language you're familiar with. Given a starting URL, the crawler should visit each URL it finds on the same domain. It should print each URL visited, and a list of links found on that page. **The crawler should be limited to one subdomain - so when you start with *https://crawlme.monzo.com/*, it would crawl all pages on the crawlme.monzo.com website, but not follow external links, for example to facebook.com, monzo.com or community.monzo.com.**
+
+> We would like to see your own implementation of a web crawler. Please do *not* use frameworks like scrapy or go-colly which handle all the crawling behind the scenes or someone else's code. You are welcome to use libraries to handle things like HTML parsing.
+
+# Usage
+````aside
+I use ASDF for all my tooling needs so you will need to have Yarn / NPM installed allong with nodeJS
+````
+
+Step 1: Download this repo and install dependancies using your package manager of choice
+```
+yarn install
+```
+
+Step 2: Configure the config found at [./src/config.ts](https://github.com/InvisiBug/monzo-crawler/blob/main/src/config.ts)
+```
+{
+  crawlURL: "https://crawlme.monzo.com/index.html",
+  options: {
+    totalSystemDepth: 10, // How many total pages will the system look at
+    crawlerDepth: 100, // How many pages each crawler will look at before stopping
+    crawlerAssignmentDelay: 0, // Ho long to wait before assigning a page to a crawler
+    noNewLinkLimit: 150, // How many times will the URL store tolerate no new links before stopping everything
+  },
+}
+```
+
+Step 3: Run the application (Either in dev mode, via the build or with docker)
+```
+See "Scripts" section for commands
+```
+
+
+## Scripts
+| Script     | Action                                                             |
+|------------|--------------------------------------------------------------------|
+| dev        | Runs the application via the development server                    |
+| build      | Builds the app after checking for typescript errors                |
+| test       | Runs the unit tests                                                |
+| test-build | Runs the tests and builds the app, then delets the resulting build |
+| format     | Formats all files with prettier                                    |
+| up         | Brings up the app in a docker container via compose                |
+| down       | Destroys the apps docker container                                 |

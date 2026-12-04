@@ -23,9 +23,6 @@ export class Crawler {
     return this.pageLimitReached;
   }
 
-  //? Crawl the webpage, grabs the urls and returns them
-  //? Also, keeps track of the number of crawls
-  // TODO: Double check to see if this is running x times or x-1 times
   public crawl = async (pageToCrawl: string) => {
     try {
       if (this.debugLog) console.debug(`🧔 Crawler ${this.name} Crawling page: ${pageToCrawl}`);

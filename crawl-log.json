@@ -52,6 +52,38 @@
     "linksAdded": false
   },
   {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/products.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 1814741835,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/help.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/faq.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/privacy.html"
+    ],
+    "hash": -1865200925,
+    "linksAdded": true
+  },
+  {
     "crawlerName": "Katia",
     "crawledUrl": "https://crawlme.monzo.com/services.html",
     "urlsFound": [
@@ -66,7 +98,7 @@
       "https://crawlme.monzo.com/terms.html"
     ],
     "hash": 965989955,
-    "linksAdded": true
+    "linksAdded": false
   },
   {
     "crawlerName": "Carl",
@@ -87,7 +119,7 @@
       "https://crawlme.monzo.com/privacy.html"
     ],
     "hash": 1810760710,
-    "linksAdded": true
+    "linksAdded": false
   },
   {
     "crawlerName": "Sir Rendlegore",
@@ -105,8 +137,8 @@
     "linksAdded": true
   },
   {
-    "crawlerName": "Donut",
-    "crawledUrl": "https://crawlme.monzo.com/help.html",
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/terms.html",
     "urlsFound": [
       "https://crawlme.monzo.com/index.html",
       "https://crawlme.monzo.com/about.html",
@@ -114,12 +146,65 @@
       "https://crawlme.monzo.com/services.html",
       "https://crawlme.monzo.com/blog.html",
       "https://crawlme.monzo.com/contact.html",
-      "https://crawlme.monzo.com/faq.html",
-      "https://crawlme.monzo.com/terms.html",
-      "https://crawlme.monzo.com/privacy.html"
+      "https://crawlme.monzo.com/privacy.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html"
     ],
-    "hash": -1865200925,
+    "hash": -874550607,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/privacy.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/terms.html",
+      "https://crawlme.monzo.com/help.html",
+      "https://crawlme.monzo.com/faq.html"
+    ],
+    "hash": -1806190171,
     "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/products/1.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/6226f8b4-daf8-404b-a19b-f8980833e7e0.html",
+      "https://crawlme.monzo.com/products/2cf70536-10d6-411e-9ae4-05a91eeccfc2.html",
+      "https://crawlme.monzo.com/products/34658217-0ca3-483d-ac98-4bb3194bbd53.html",
+      "https://crawlme.monzo.com/products/63430b03-d07b-4ffd-9179-d7cb6c49ceae.html",
+      "https://crawlme.monzo.com/products/5f631684-54e2-4d96-afdc-928c203503eb.html",
+      "https://crawlme.monzo.com/products/a221eaa4-e99e-4210-83dc-ea5bdbf2c792.html",
+      "https://crawlme.monzo.com/products/2a5665b3-5513-4d63-8340-70185c45d2b6.html",
+      "https://crawlme.monzo.com/products/17020f75-76ff-4eb6-a54f-c7cf96564124.html",
+      "https://crawlme.monzo.com/products/cc0c8fcf-8858-4e2f-86c1-b43f1eb2c6ec.html",
+      "https://crawlme.monzo.com/products/1da42b4a-27d8-439b-9379-32269bfa564e.html",
+      "https://crawlme.monzo.com/products/2ca2f46e-2cd3-4946-bca1-38f14ec2eb8b.html",
+      "https://crawlme.monzo.com/products/b04d29ee-84ae-4ed0-be33-381c6c32750f.html",
+      "https://crawlme.monzo.com/products/f0c79e45-10e8-4558-9dad-d581cef093ad.html",
+      "https://crawlme.monzo.com/products/da632eff-020c-4910-b565-337426439ef0.html",
+      "https://crawlme.monzo.com/products/1302252d-9f02-4960-96d7-561150429e24.html",
+      "https://crawlme.monzo.com/products/cb36ad04-92b7-479c-a77d-03f4a06c0892.html",
+      "https://crawlme.monzo.com/products/8e8e6178-9456-41cc-b84b-243dfee0ed31.html",
+      "https://crawlme.monzo.com/products/4848c52d-2f34-477c-806c-f60f9486a5be.html",
+      "https://crawlme.monzo.com/products/4d321206-7374-49d7-82db-fb981109c65d.html",
+      "https://crawlme.monzo.com/products/c09717fc-ddc5-4a5f-9e41-2554fbe9cab4.html",
+      "https://crawlme.monzo.com/products/2.html",
+      "https://crawlme.monzo.com/products/3.html"
+    ],
+    "hash": -1737314699,
+    "linksAdded": true
   },
   {
     "crawlerName": "Katia",
@@ -139,8 +224,44 @@
     "linksAdded": false
   },
   {
-    "crawlerName": "Mongo",
-    "crawledUrl": "https://crawlme.monzo.com/products.html",
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/blog/1.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/post-1.html",
+      "https://crawlme.monzo.com/blog/post-2.html",
+      "https://crawlme.monzo.com/blog/post-3.html",
+      "https://crawlme.monzo.com/blog/post-4.html",
+      "https://crawlme.monzo.com/blog/post-5.html",
+      "https://crawlme.monzo.com/blog/post-6.html",
+      "https://crawlme.monzo.com/blog/post-7.html",
+      "https://crawlme.monzo.com/blog/post-8.html",
+      "https://crawlme.monzo.com/blog/post-9.html",
+      "https://crawlme.monzo.com/blog/post-10.html",
+      "https://crawlme.monzo.com/blog/post-11.html",
+      "https://crawlme.monzo.com/blog/post-12.html",
+      "https://crawlme.monzo.com/blog/post-13.html",
+      "https://crawlme.monzo.com/blog/post-14.html",
+      "https://crawlme.monzo.com/blog/post-15.html",
+      "https://crawlme.monzo.com/blog/post-16.html",
+      "https://crawlme.monzo.com/blog/post-17.html",
+      "https://crawlme.monzo.com/blog/post-18.html",
+      "https://crawlme.monzo.com/blog/post-19.html",
+      "https://crawlme.monzo.com/blog/post-20.html",
+      "https://crawlme.monzo.com/blog/2.html",
+      "https://crawlme.monzo.com/blog/3.html"
+    ],
+    "hash": 1120318741,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/products/6226f8b4-daf8-404b-a19b-f8980833e7e0.html",
     "urlsFound": [
       "https://crawlme.monzo.com/index.html",
       "https://crawlme.monzo.com/about.html",
@@ -150,12 +271,12 @@
       "https://crawlme.monzo.com/contact.html",
       "https://crawlme.monzo.com/products/1.html"
     ],
-    "hash": 1814741835,
-    "linksAdded": true
+    "hash": 1801481031,
+    "linksAdded": false
   },
   {
-    "crawlerName": "Mordecai",
-    "crawledUrl": "https://crawlme.monzo.com/terms.html",
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/products/34658217-0ca3-483d-ac98-4bb3194bbd53.html",
     "urlsFound": [
       "https://crawlme.monzo.com/index.html",
       "https://crawlme.monzo.com/about.html",
@@ -163,11 +284,774 @@
       "https://crawlme.monzo.com/services.html",
       "https://crawlme.monzo.com/blog.html",
       "https://crawlme.monzo.com/contact.html",
-      "https://crawlme.monzo.com/privacy.html",
-      "https://crawlme.monzo.com/help.html",
-      "https://crawlme.monzo.com/faq.html"
+      "https://crawlme.monzo.com/products/1.html"
     ],
-    "hash": -874550607,
+    "hash": -476136189,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/products/63430b03-d07b-4ffd-9179-d7cb6c49ceae.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -1614944799,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/products/2cf70536-10d6-411e-9ae4-05a91eeccfc2.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 662672421,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/products/5f631684-54e2-4d96-afdc-928c203503eb.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 1541213887,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/products/a221eaa4-e99e-4210-83dc-ea5bdbf2c792.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 402405277,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/products/2a5665b3-5513-4d63-8340-70185c45d2b6.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -736403333,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/products/cc0c8fcf-8858-4e2f-86c1-b43f1eb2c6ec.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 1280946743,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/products/17020f75-76ff-4eb6-a54f-c7cf96564124.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -1875211943,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/products/1da42b4a-27d8-439b-9379-32269bfa564e.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -453658005,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/products/2ca2f46e-2cd3-4946-bca1-38f14ec2eb8b.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -1389651575,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/products/b04d29ee-84ae-4ed0-be33-381c6c32750f.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 1969322151,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/products/f0c79e45-10e8-4558-9dad-d581cef093ad.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 1033328581,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/products/da632eff-020c-4910-b565-337426439ef0.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 97335011,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/products/cb36ad04-92b7-479c-a77d-03f4a06c0892.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -1774652129,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/products/1302252d-9f02-4960-96d7-561150429e24.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -838658559,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/products/8e8e6178-9456-41cc-b84b-243dfee0ed31.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 1584321597,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/products/4848c52d-2f34-477c-806c-f60f9486a5be.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 648328027,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/products/4d321206-7374-49d7-82db-fb981109c65d.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": -287665543,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/products/2.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/a6454245-1c9a-450f-8a98-ac4d3832a199.html",
+      "https://crawlme.monzo.com/products/917cd9b6-0a8c-422c-81cd-d0926fa72da3.html",
+      "https://crawlme.monzo.com/products/eedda86d-dc39-4a35-b1ac-9a256031d9b2.html",
+      "https://crawlme.monzo.com/products/f8727167-ea0c-4b50-a72d-4420d3d4ae51.html",
+      "https://crawlme.monzo.com/products/e50ee5ae-861e-4a13-876d-bb7b58a49a2b.html",
+      "https://crawlme.monzo.com/products/8b65063d-bcda-4205-b17e-fdcae8d7c6ea.html",
+      "https://crawlme.monzo.com/products/167bd67d-796a-4bdc-bc08-316770b75790.html",
+      "https://crawlme.monzo.com/products/ddbfa087-4c1e-428c-803e-44e9d6e9943b.html",
+      "https://crawlme.monzo.com/products/37c0d583-1f93-4b73-a3e6-28c9ef47a531.html",
+      "https://crawlme.monzo.com/products/cbccd309-8d29-438b-873c-bafa7375144d.html",
+      "https://crawlme.monzo.com/products/bcd56011-b874-4cc8-b21d-0055e77dfc2c.html",
+      "https://crawlme.monzo.com/products/4c464783-8ec2-40a8-80c0-694543eb7bf7.html",
+      "https://crawlme.monzo.com/products/13959fb8-d16e-4cca-ad4b-2429b3e29dd3.html",
+      "https://crawlme.monzo.com/products/ebeed346-005b-4046-8b7c-cb133273480a.html",
+      "https://crawlme.monzo.com/products/40265b75-23d7-4968-9686-c60eaeae8ca0.html",
+      "https://crawlme.monzo.com/products/8b799f5c-6bf9-4aea-8c03-bad13e321b37.html",
+      "https://crawlme.monzo.com/products/d0bfb879-2299-4527-a489-2097e50abf46.html",
+      "https://crawlme.monzo.com/products/7e374606-ced9-4fcd-8c99-b020a3e6f6fb.html",
+      "https://crawlme.monzo.com/products/ab639c2f-99aa-469f-9933-28ed03fa1785.html",
+      "https://crawlme.monzo.com/products/cff65328-0b56-445d-b96b-88a465ced0a9.html",
+      "https://crawlme.monzo.com/products/1.html",
+      "https://crawlme.monzo.com/products/3.html",
+      "https://crawlme.monzo.com/products/4.html"
+    ],
+    "hash": 790167488,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/products/c09717fc-ddc5-4a5f-9e41-2554fbe9cab4.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/1.html"
+    ],
+    "hash": 595312397,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/products/3.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/4d016487-52b1-4da5-91a0-1e98f8aa1de4.html",
+      "https://crawlme.monzo.com/products/57edf2b1-2c22-4807-9e24-8fc32d78de12.html",
+      "https://crawlme.monzo.com/products/c97588f8-453d-41ca-9fd8-51853f303c3c.html",
+      "https://crawlme.monzo.com/products/09d11611-c756-489f-83e4-02d671d4954b.html",
+      "https://crawlme.monzo.com/products/5be32b6f-dc55-4754-964b-89a4b5360ee3.html",
+      "https://crawlme.monzo.com/products/074d2bb8-fb0b-4c65-80de-90bafbbfea94.html",
+      "https://crawlme.monzo.com/products/fcede81b-301b-4768-8f28-f9d2a2ce9829.html",
+      "https://crawlme.monzo.com/products/ac1ee5d2-ad40-4d6e-8803-b81cdb350dc2.html",
+      "https://crawlme.monzo.com/products/056a66bb-b05f-430e-a844-6cf3da4d6322.html",
+      "https://crawlme.monzo.com/products/2435d49c-4016-49f9-ad72-e27ee798d171.html",
+      "https://crawlme.monzo.com/products/2c2b6986-b10e-4da8-a8a2-1a64c53bee35.html",
+      "https://crawlme.monzo.com/products/8254e11f-37bb-4aaf-94a2-e2d00a16b87a.html",
+      "https://crawlme.monzo.com/products/53cedf9e-eb55-4073-ab4a-3abba25e14ff.html",
+      "https://crawlme.monzo.com/products/b89289f3-2a0c-4db6-9821-344faa6ec717.html",
+      "https://crawlme.monzo.com/products/ec1499f2-1df2-4f3f-803f-5449a54d7541.html",
+      "https://crawlme.monzo.com/products/daeb3b8b-2a4e-4157-bb79-ac72565d0775.html",
+      "https://crawlme.monzo.com/products/95ad52dc-4f22-4d03-99f4-2be6226e2179.html",
+      "https://crawlme.monzo.com/products/6798eb91-a1d4-4655-b7b0-59a976bfcb2d.html",
+      "https://crawlme.monzo.com/products/8e9a783f-b282-4748-b9ae-8748e2641047.html",
+      "https://crawlme.monzo.com/products/070adb1d-e5f8-4bcd-9acc-f9b92a5ae08c.html",
+      "https://crawlme.monzo.com/products/1.html",
+      "https://crawlme.monzo.com/products/2.html",
+      "https://crawlme.monzo.com/products/4.html",
+      "https://crawlme.monzo.com/products/5.html"
+    ],
+    "hash": -1963213831,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-1.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 910767445,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-2.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 192853973,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-3.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -525059499,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-4.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -1242972971,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-5.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -1960886443,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-6.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 1616167381,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-7.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 898253909,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-8.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 180340437,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-9.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -537573035,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-10.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 532425287,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-11.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 1302246791,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-12.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 2072068295,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mordecai",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-14.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -683255993,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-13.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -1453077497,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-15.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 86565511,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-16.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 856387015,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-18.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -1898937273,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-17.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": 1626208519,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-19.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -1129115769,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Carl",
+    "crawledUrl": "https://crawlme.monzo.com/blog/post-20.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/1.html"
+    ],
+    "hash": -1372911865,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/blog/2.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/post-21.html",
+      "https://crawlme.monzo.com/blog/post-22.html",
+      "https://crawlme.monzo.com/blog/post-23.html",
+      "https://crawlme.monzo.com/blog/post-24.html",
+      "https://crawlme.monzo.com/blog/post-25.html",
+      "https://crawlme.monzo.com/blog/post-26.html",
+      "https://crawlme.monzo.com/blog/post-27.html",
+      "https://crawlme.monzo.com/blog/post-28.html",
+      "https://crawlme.monzo.com/blog/post-29.html",
+      "https://crawlme.monzo.com/blog/post-30.html",
+      "https://crawlme.monzo.com/blog/post-31.html",
+      "https://crawlme.monzo.com/blog/post-32.html",
+      "https://crawlme.monzo.com/blog/post-33.html",
+      "https://crawlme.monzo.com/blog/post-34.html",
+      "https://crawlme.monzo.com/blog/post-35.html",
+      "https://crawlme.monzo.com/blog/post-36.html",
+      "https://crawlme.monzo.com/blog/post-37.html",
+      "https://crawlme.monzo.com/blog/post-38.html",
+      "https://crawlme.monzo.com/blog/post-39.html",
+      "https://crawlme.monzo.com/blog/post-40.html",
+      "https://crawlme.monzo.com/blog/1.html",
+      "https://crawlme.monzo.com/blog/3.html",
+      "https://crawlme.monzo.com/blog/4.html"
+    ],
+    "hash": -2128347963,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Mongo",
+    "crawledUrl": "https://crawlme.monzo.com/blog/3.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/blog/post-41.html",
+      "https://crawlme.monzo.com/blog/post-42.html",
+      "https://crawlme.monzo.com/blog/post-43.html",
+      "https://crawlme.monzo.com/blog/post-44.html",
+      "https://crawlme.monzo.com/blog/post-45.html",
+      "https://crawlme.monzo.com/blog/post-46.html",
+      "https://crawlme.monzo.com/blog/post-47.html",
+      "https://crawlme.monzo.com/blog/post-48.html",
+      "https://crawlme.monzo.com/blog/post-49.html",
+      "https://crawlme.monzo.com/blog/post-50.html",
+      "https://crawlme.monzo.com/blog/post-51.html",
+      "https://crawlme.monzo.com/blog/post-52.html",
+      "https://crawlme.monzo.com/blog/post-53.html",
+      "https://crawlme.monzo.com/blog/post-54.html",
+      "https://crawlme.monzo.com/blog/post-55.html",
+      "https://crawlme.monzo.com/blog/post-56.html",
+      "https://crawlme.monzo.com/blog/post-57.html",
+      "https://crawlme.monzo.com/blog/post-58.html",
+      "https://crawlme.monzo.com/blog/post-59.html",
+      "https://crawlme.monzo.com/blog/post-60.html",
+      "https://crawlme.monzo.com/blog/1.html",
+      "https://crawlme.monzo.com/blog/2.html",
+      "https://crawlme.monzo.com/blog/4.html",
+      "https://crawlme.monzo.com/blog/5.html"
+    ],
+    "hash": 191238939,
+    "linksAdded": true
+  },
+  {
+    "crawlerName": "Sir Rendlegore",
+    "crawledUrl": "https://crawlme.monzo.com/products/a6454245-1c9a-450f-8a98-ac4d3832a199.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/2.html"
+    ],
+    "hash": -70703861,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Katia",
+    "crawledUrl": "https://crawlme.monzo.com/products/917cd9b6-0a8c-422c-81cd-d0926fa72da3.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/2.html"
+    ],
+    "hash": -1006697431,
+    "linksAdded": false
+  },
+  {
+    "crawlerName": "Donut",
+    "crawledUrl": "https://crawlme.monzo.com/products/eedda86d-dc39-4a35-b1ac-9a256031d9b2.html",
+    "urlsFound": [
+      "https://crawlme.monzo.com/index.html",
+      "https://crawlme.monzo.com/about.html",
+      "https://crawlme.monzo.com/products.html",
+      "https://crawlme.monzo.com/services.html",
+      "https://crawlme.monzo.com/blog.html",
+      "https://crawlme.monzo.com/contact.html",
+      "https://crawlme.monzo.com/products/2.html"
+    ],
+    "hash": -1942691001,
     "linksAdded": false
   }
 ]

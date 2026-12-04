@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "nodemon --exec tsx ./src/index.ts",
-    "build": "tsc  && tsc-alias",
-    "format": "prettier --write \"src/**/*.{ts,tsx,js,json}\"",
+    "build": "tsc && tsc-alias",
     "test": "jest --watchAll=false",
-    "test-build": "jest && tsc  && tsc-alias && rm -rf ./dist",
+    "test-build": "jest && tsc && tsc-alias && rm -rf ./dist",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,json}\"",
     "up": "docker compose up -d --build",
     "down": "docker compose down"
   },
