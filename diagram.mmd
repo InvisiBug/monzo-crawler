@@ -1,5 +1,131 @@
 sequenceDiagram
-    Alice->>+John: Hello John, how are you?
-    Alice->>+John: John, can you hear me?
-    John-->>-Alice: Hi Alice, I can hear you!
-    John-->>-Alice: I feel great!
+    participant App as index.ts
+    participant Orch as Orchestrator
+    participant URLs@{ "type" : "database" } as URLStore
+    participant Content@{ "type" : "database" } as ContentStore
+    participant Worker as Crawler
+    participant Site as Website
+    participant Log as Log
+    participant File as crawl-log.json
+
+    critical Initilisation
+      App->>App: Log welcome message
+      App->>Orch: Construct (crawlURL, config)
+      Orch->>URLs: Construct (sadsdads, config)
+      URLs->>URLs: Add starting URL to queue and store hostname
+      Orch->>Content: Construct (config)
+      Orch->>Worker: Construct (name, config, crawlerFinishedFn())
+      Orch->>Orch: Create six crawlers and fill idle pool
+    end
+
+    %% Startup
+    loop Main run loop
+      App->>Orch: run()
+      Orch->>Orch: Check assignment conditions
+      Orch->>Orch: Take crawler out of pool
+
+      Orch->>URLs: Request URL
+      URLs->>URLs: Remove URL from pool
+      URLs-->>Orch: Return URL
+
+      Orch->>URLs: hasVisitedURL(URL)
+      alt URL already visited
+        URLs-->>Orch: true
+        Orch->>Orch: Skip URL and return crawler to idle pool
+      else URL not visited
+        URLs-->>Orch: false
+        Orch->>Worker: crawl(URL)
+        Orch->>Orch: Add promise to activeTasks
+      end
+
+      %% Worker gets data
+      Worker->>Site: Fetch data with Axios
+      alt Fetch succeeds
+        Site-->>Worker: HTML
+        Worker->>Worker: Extract and normalize links
+        Worker->>Worker: Generate page hash
+        Worker->>Worker: Increment crawlsUndertaken
+        Worker->>Worker: Compare crawlsUndertaken with crawlerDepth
+
+        alt Crawler reached crawlerDepth
+            Worker->>Worker: Set pageLimitReached true
+        else Crawler is under crawlerDepth
+            Worker->>Worker: Keep pageLimitReached false
+        end
+
+
+        Worker->>Orch: Return data
+        Orch->>Orch: Increment pagesCrawled
+        Orch->>Log: Log crawler data (Url Visited, Links Found, Hash, Crawler Name)
+        Orch->>URLs: Add links found by crawler
+
+
+
+        loop Each discovered link
+            URLs->>URLs: Skip if already visited
+            URLs->>URLs: Check allowed hostname
+            URLs->>URLs: Check if already queued
+            alt Valid host and not queued
+                URLs->>URLs: Add to validUrls
+            else Invalid host or already queued
+                URLs->>URLs: Do not add
+            end
+        end
+
+        alt One or more links added
+            URLs->>URLs: Reset noNewAdditionCounter
+            URLs-->>Orch: return true
+        else No links added
+            URLs->>URLs: Increment noNewAdditionCounter
+            URLs->>URLs: Set halt flag at noNewLinkLimit
+            URLs-->>Orch: return false
+        end
+
+        Orch->>File: Append report and linksAdded to crawlLog
+
+        Orch->>URLs: Add visited url
+        alt Link not visited, added
+            URLs-->>Orch: return true
+        else Link visited, not added
+            URLs-->>Orch: return false
+        end
+
+        Orch->>Content: addPageHash URL and hash
+        Content->>Content: Validate URL string and finite numeric hash
+        Content->>Content: Check for duplicate hash
+        alt Valid data and new hash
+            Content->>Content: Store URL and hash
+            Content->>Content: Reset noNewAdditionCounter
+            Content-->>Orch: return true
+        else Invalid data or duplicate hash
+            Content->>Content: Increment noNewAdditionCounter
+            Content->>Content: Set halt flag at noNewLinkLimit
+            Content-->>Orch: return false
+        end
+
+      else Fetch fails
+        Site-->>Worker: Request error
+        Worker->>Worker: Catch and log error
+        Worker->>Worker: Do not send report or increment pagesCrawled
+      end
+
+      Worker-->>Orch: Crawl promise settles
+      Orch->>Orch: Remove promise from activeTasks
+      Orch->>Worker: getPageLimitReached()
+      Worker-->>Orch: Page-limit status
+      alt Crawler is under crawlerDepth
+        Orch->>Orch: Return crawler to idle pool
+      else Crawler reached crawlerDepth
+        Orch->>Orch: Keep crawler out of idle pool
+      end
+
+      alt No active tasks remain
+        Orch->>Orch: Exit main run loop
+      else Active tasks remain
+        Orch->>Orch: Await Promise.race activeTasks
+        Orch->>Orch: Resume loop when first task settles
+      end
+    end
+
+    Orch->>File: Write crawlLog as formatted JSON
+    Orch-->>App: run completes

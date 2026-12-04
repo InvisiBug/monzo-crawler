@@ -30,6 +30,7 @@ export class ContentStore {
       if (!this.pageHashes.some((entry) => entry.hash === hash)) {
         this.pageHashes.push({ crawledUrl, hash });
         this.noNewAdditionCounter = 0;
+
         if (this.log) console.log("Page hash not found: Added");
         return true;
       }
