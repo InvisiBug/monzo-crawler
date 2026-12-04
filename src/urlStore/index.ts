@@ -3,7 +3,7 @@ import type { Config } from "@/config";
 
 export class URLStore {
   private validUrls: Array<string> = [];
-  private visitedUrls: Array<string> = ["https://crawlme.monzo.com/help.html"];
+  private visitedUrls: Array<string> = [];
   private hostname: string;
   private noNewLinksCounter: number = 0;
   private haltedDueToNoNewLinks = false;
@@ -17,6 +17,11 @@ export class URLStore {
 
   public getUrls(): string[] {
     return this.validUrls;
+  }
+
+  public takeRandomUrl(): string {
+    const [url] = this.validUrls.splice(Math.floor(Math.random() * this.validUrls.length), 1);
+    return url!;
   }
 
   public getVisitedUrls(): string[] {
@@ -45,7 +50,7 @@ export class URLStore {
     let linksAddedToPool = false;
 
     for (const url of urls) {
-      const urlAdded = urlSeen(url, this.validUrls, this.hostname); // adds to the valid url list
+      const urlAdded = urlSeen(this.validUrls, url, this.hostname); // adds to the valid url list
 
       if (!linksAddedToPool && urlAdded) linksAddedToPool = true;
     }

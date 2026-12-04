@@ -9,7 +9,7 @@ describe("urlSeen", () => {
 
     const validURLs = ["https://crawlme.monzo.com/about.html"];
 
-    expect(urlSeen(url, validURLs, hostname)).toBeFalsy();
+    expect(urlSeen(validURLs, url, hostname)).toBeFalsy();
   });
 
   it("returns true if the url is valid and hasn't been visited", () => {
@@ -17,7 +17,7 @@ describe("urlSeen", () => {
 
     const validURLs = ["https://crawlme.monzo.com/about.html"];
 
-    expect(urlSeen(url, validURLs, hostname)).toBeTruthy();
+    expect(urlSeen(validURLs, url, hostname)).toBeTruthy();
   });
 
   it("returns false if the url is valid and has been visited", () => {
@@ -25,11 +25,11 @@ describe("urlSeen", () => {
 
     const validURLs = ["https://crawlme.monzo.com/index.html"];
 
-    expect(urlSeen(url, validURLs, hostname)).toBeFalsy();
+    expect(urlSeen(validURLs, url, hostname)).toBeFalsy();
   });
 });
 
-describe.only("isValidUrl", () => {
+describe("isValidUrl", () => {
   const hostname = "crawlme.monzo.com";
 
   it("returns true if the link is within the domain of this site", () => {

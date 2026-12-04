@@ -1,30 +1,84 @@
 import { describe, expect, it } from "@jest/globals";
-import { URLStore } from "../index.js";
+import { URLStore } from "../index";
+import type { Config } from "@/config.js";
 
 describe("URLStore", () => {
-  const crawlUrl = "https://crawlme.monzo.com/index.html";
+  const startingUrl = "https://crawlme.monzo.com/index.html";
 
-  it("starts with the crawl URL", () => {
-    const queue = new URLStore(crawlUrl);
+  const config: Config = {
+    crawlURL: startingUrl,
+    options: {
+      pageLimit: 10,
+      delay: 0,
+      noNewLinkLimit: 2,
+      noNewLinkStop: false,
+    },
+  };
 
-    expect(queue.getUrls()).toEqual([crawlUrl]);
+  it("loads the starting URL", () => {
+    const queue = new URLStore(startingUrl, config);
+
+    expect(queue.getUrls()).toEqual([startingUrl]);
   });
 
-  it("adds a same-host URL only once", () => {
-    const queue = new URLStore(crawlUrl);
+  it("adds a same-host URL only once", async () => {
+    const queue = new URLStore(startingUrl, config);
     const discoveredUrl = "https://crawlme.monzo.com/about.html";
 
-    expect(queue.addUrl(discoveredUrl)).toBe(true);
-    expect(queue.addUrl(discoveredUrl)).toBe(false);
-    expect(queue.getUrls()).toContain(discoveredUrl);
+    queue.addUrls([discoveredUrl]);
+    queue.addUrls([discoveredUrl]);
+
+    expect(queue.getUrls()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("rejects URLs from another host", () => {
-    const queue = new URLStore(crawlUrl);
+    const queue = new URLStore(startingUrl, config);
 
-    expect(queue.addUrl("https://example.com/page.html")).toBe(false);
-    expect(queue.addUrl("https://facebook.com")).toBe(false);
-    expect(queue.addUrl("https://instagram.com")).toBe(false);
-    expect(queue.getUrls()).toEqual([crawlUrl]);
+    queue.addUrls(["https://example.com/page.html"]);
+    queue.addUrls(["https://facebook.com"]);
+    queue.addUrls(["https://instagram.com"]);
+
+    expect(queue.getUrls()).toStrictEqual([startingUrl]);
+  });
+
+  it("sets the halted state when enough known urls are added", () => {
+    const queue = new URLStore(startingUrl, config);
+
+    expect(queue.getHaltedDueToNoNewLinks()).toBeFalsy();
+
+    queue.addUrls([startingUrl]);
+    queue.addUrls([startingUrl]);
+    queue.addUrls([startingUrl]);
+
+    expect(queue.getHaltedDueToNoNewLinks()).toBeTruthy();
+  });
+
+  it("adds an unknown visited url", () => {
+    const queue = new URLStore(startingUrl, config);
+
+    queue.addVisitedURL("https://crawlme.monzo.com/help.html");
+
+    expect(queue.getVisitedUrls()).toStrictEqual(["https://crawlme.monzo.com/help.html"]);
+  });
+
+  it("doesnt add a known visited URL", () => {
+    const queue = new URLStore(startingUrl, config);
+
+    queue.addVisitedURL("https://crawlme.monzo.com/help.html");
+    queue.addVisitedURL("https://crawlme.monzo.com/help.html");
+
+    expect(queue.getVisitedUrls()).toStrictEqual(["https://crawlme.monzo.com/help.html"]);
+  });
+
+  it("returns a random url from the list of urls", () => {
+    const queue = new URLStore(startingUrl, config);
+
+    const urlsToLoad = ["https://crawlme.monzo.com/1.html", "https://crawlme.monzo.com/2.html", "https://crawlme.monzo.com/2.html"];
+
+    queue.addUrls(urlsToLoad);
+
+    const urlToCrawl = queue.takeRandomUrl();
+
+    expect(queue.getUrls()).not.toContain(urlToCrawl);
   });
 });

@@ -1,5 +1,5 @@
 // TODO: add different error types for "not in domain", "already seen" and "bad url"
-export const urlSeen = (url: string, validUrls: string[], hostname: string): boolean => {
+export const urlSeen = (validUrls: string[], url: string, hostname: string): boolean => {
   try {
     if (isValidUrl(url, hostname) && !validUrls.includes(url)) {
       validUrls.push(url);
