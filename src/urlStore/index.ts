@@ -3,20 +3,30 @@ import type { Config } from "@/config";
 
 export class URLStore {
   private validUrls: Array<string> = [];
+  private knownUrls = new Set<string>();
   private visitedUrls: Array<string> = [];
   private hostname: string;
-  private noNewLinksCounter: number = 0;
-  private haltedDueToNoNewLinks = false;
+  private noNewAdditionCounter = 0;
+  private haltedDueToNoNewAdditions = false;
   private config: Config;
 
   public constructor(crawlURL: string, config: Config) {
     this.validUrls.push(crawlURL);
+    this.knownUrls.add(crawlURL);
     this.hostname = new URL(crawlURL).hostname;
     this.config = config;
   }
 
   public getUrls(): string[] {
     return this.validUrls;
+  }
+
+  public takeNextUrl(): string {
+    const url = this.validUrls.shift();
+    if (url === undefined) {
+      throw new Error("Cannot take a URL from an empty queue");
+    }
+    return url;
   }
 
   public takeRandomUrl(): string {
@@ -28,8 +38,8 @@ export class URLStore {
     return this.visitedUrls;
   }
 
-  public getHaltedDueToNoNewLinks(): boolean {
-    return this.haltedDueToNoNewLinks;
+  public noNewAdditionLimitReached(): boolean {
+    return this.haltedDueToNoNewAdditions;
   }
 
   public async addVisitedURL(url: string) {
@@ -37,6 +47,7 @@ export class URLStore {
       this.visitedUrls.push(url);
       return true;
     }
+
     return false;
   }
 
@@ -46,22 +57,43 @@ export class URLStore {
     Giving the calls between last update to URLs.
     If the database was last updated a greater number of calls compared to the limit then set the stop flag
   */
-  public async addUrls(urls: string[]) {
-    let linksAddedToPool = false;
+  public async addUrls(urls: string[], dryRun = false): Promise<boolean> {
+    if (dryRun) return false;
 
-    for (const url of urls) {
-      const urlAdded = urlSeen(this.validUrls, url, this.hostname); // adds to the valid url list
+    try {
+      let linksAddedToPool = false;
 
-      if (!linksAddedToPool && urlAdded) linksAddedToPool = true;
+      for (const url of urls) {
+        if (this.knownUrls.has(url)) continue; // Known URL so "continue"
+
+        const urlAdded = urlSeen(this.validUrls, url, this.hostname); // Add the new url (Returns true if added)
+
+        if (urlAdded) {
+          this.knownUrls.add(url);
+          linksAddedToPool = true;
+        }
+      }
+
+      if (linksAddedToPool) {
+        this.noNewAdditionCounter = 0;
+      } else {
+        this.recordNoAddition();
+      }
+
+      return linksAddedToPool;
+    } catch {
+      this.recordNoAddition();
+      return false;
     }
+  }
 
-    if (!linksAddedToPool) this.noNewLinksCounter++;
-    else {
-      this.noNewLinksCounter = 0;
-    }
+  // If no addition, add to counter
+  // If counter is at max, set halted state
+  private recordNoAddition(): void {
+    this.noNewAdditionCounter++;
 
-    if (this.noNewLinksCounter >= this.config.options.noNewLinkLimit) {
-      this.haltedDueToNoNewLinks = true;
+    if (this.noNewAdditionCounter >= this.config.options.noNewLinkLimit) {
+      this.haltedDueToNoNewAdditions = true;
     }
   }
 

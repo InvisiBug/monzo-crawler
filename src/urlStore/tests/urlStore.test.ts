@@ -44,13 +44,13 @@ describe("URLStore", () => {
   it("sets the halted state when enough known urls are added", () => {
     const queue = new URLStore(startingUrl, config);
 
-    expect(queue.getHaltedDueToNoNewLinks()).toBeFalsy();
+    expect(queue.noNewAdditionLimitReached()).toBeFalsy();
 
     queue.addUrls([startingUrl]);
     queue.addUrls([startingUrl]);
     queue.addUrls([startingUrl]);
 
-    expect(queue.getHaltedDueToNoNewLinks()).toBeTruthy();
+    expect(queue.noNewAdditionLimitReached()).toBeTruthy();
   });
 
   it("adds an unknown visited url", () => {
@@ -70,15 +70,18 @@ describe("URLStore", () => {
     expect(queue.getVisitedUrls()).toStrictEqual(["https://crawlme.monzo.com/help.html"]);
   });
 
-  it("returns a random url from the list of urls", () => {
+  it("returns and removes the next URL from the list", () => {
     const queue = new URLStore(startingUrl, config);
 
-    const urlsToLoad = ["https://crawlme.monzo.com/1.html", "https://crawlme.monzo.com/2.html", "https://crawlme.monzo.com/2.html"];
+    const firstDiscoveredUrl = "https://crawlme.monzo.com/1.html";
+    const secondDiscoveredUrl = "https://crawlme.monzo.com/2.html";
 
-    queue.addUrls(urlsToLoad);
+    queue.addUrls([firstDiscoveredUrl, secondDiscoveredUrl]);
 
-    const urlToCrawl = queue.takeRandomUrl();
+    expect(queue.takeNextUrl()).toBe(startingUrl);
+    expect(queue.getUrls()).toStrictEqual([firstDiscoveredUrl, secondDiscoveredUrl]);
 
-    expect(queue.getUrls()).not.toContain(urlToCrawl);
+    expect(queue.takeNextUrl()).toBe(firstDiscoveredUrl);
+    expect(queue.getUrls()).toStrictEqual([secondDiscoveredUrl]);
   });
 });
