@@ -4,8 +4,8 @@ export const config = {
   // crawlURL: "https://books.toscrape.com/",
   options: {
     totalSystemDepth: 100, // How many total pages will the system look at
-    crawlerDepth: 10, // How many pages each crawler will look at before stopping
+    crawlerDepth: 100, // How many pages each crawler will look at before stopping
     crawlerAssignmentDelay: 0, // Ho long to wait before assigning a page to a crawler
-    noNewLinkLimit: 150, // How many times will the URL store tolerate no new links before stopping everything
+    noNewLinkLimit: 5, // How many times will the URL store tolerate no new links before stopping everything
   },
 };

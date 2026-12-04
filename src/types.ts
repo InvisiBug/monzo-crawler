@@ -12,3 +12,8 @@ export type CrawlData = {
 
 export type CrawlerFinished = (data: CrawlerReport) => void | Promise<void>;
 export type Config = typeof config;
+
+export type PageHashEntry = {
+  crawledUrl: string;
+  hash: number;
+};

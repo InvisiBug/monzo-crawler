@@ -1,4 +1,4 @@
-import type { Config } from "@/types";
+import type { Config, PageHashEntry } from "@/types";
 
 export class ContentStore {
   private pageHashes: PageHashEntry[] = [];
@@ -52,8 +52,3 @@ export class ContentStore {
     }
   }
 }
-
-type PageHashEntry = {
-  crawledUrl: string;
-  hash: number;
-};
