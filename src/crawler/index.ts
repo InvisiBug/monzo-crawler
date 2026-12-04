@@ -1,15 +1,12 @@
-import type { Config } from "@/config";
 import { fetchPage, extractUrlsFromHtml, generatePageHash } from "./functions";
-import type { CrawlData, CrawlerReport } from "@/types";
-
-type CrawlerFinished = (data: CrawlerReport) => void | Promise<void>;
+import type { Config, CrawlerFinished } from "@/types";
 
 export class Crawler {
   private config: Config;
   private crawlsUndertaken = 0;
   private pageLimitReached = false;
 
-  private debugLog = true;
+  private debugLog = false;
 
   public name: string;
 

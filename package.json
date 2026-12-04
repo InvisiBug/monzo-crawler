@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "nodemon --exec tsx ./src/index.ts",
     "build": "tsc  && tsc-alias ",
-    "test": "jest",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,json}\"",
+    "test": "jest --watchAll=false",
     "up": "docker compose up -d",
     "down": "docker compose down"
   },

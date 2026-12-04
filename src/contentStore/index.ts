@@ -1,4 +1,4 @@
-import type { Config } from "@/config";
+import type { Config } from "@/types";
 
 export class ContentStore {
   private pageHashes: PageHashEntry[] = [];

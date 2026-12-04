@@ -1,8 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { ContentStore } from "@/contentStore/index";
-import type { Config } from "@/config";
 import { Crawler } from "@/crawler/index";
-import type { CrawlerReport } from "@/types";
+import type { CrawlerReport, Config } from "@/types";
 import { URLStore } from "@/urlStore/index";
 
 const crawlerNames = ["Carl", "Donut", "Mordecai", "Mongo", "Katia", "Sir Rendlegore"];
@@ -17,18 +16,14 @@ export class Orchestrator {
   private activeTasks = new Set<Promise<void>>();
   private idleCrawlers: Crawler[] = [];
 
-  private debugLogs = true;
+  private debugLogs = false;
   private appLogs = false;
   private infoLogs = true;
 
   public crawlLog: (CrawlerReport & { linksAdded: boolean })[] = [];
   private pagesCrawled = 0;
 
-  public constructor(crawlURL: string, config: Config, crawlerCount = 3) {
-    if (!Number.isInteger(crawlerCount) || crawlerCount < 1) {
-      throw new RangeError("crawlerCount must be a positive integer");
-    }
-
+  public constructor(crawlURL: string, config: Config) {
     this.urlStore = new URLStore(crawlURL, config);
     this.contentStore = new ContentStore(config);
     this.config = config;
@@ -50,7 +45,7 @@ export class Orchestrator {
 
       while (
         this.idleCrawlers.length > 0 &&
-        this.urlStore.getUrls().length > 0 &&
+        this.urlStore.getValidUrls().length > 0 &&
         !this.urlStore.noNewAdditionLimitReached() &&
         !this.contentStore.noNewAdditionLimitReached() &&
         this.pagesCrawled + this.activeTasks.size < this.config.options.totalSystemDepth
@@ -61,6 +56,14 @@ export class Orchestrator {
         const crawler = this.idleCrawlers.shift()!; // Take a crawler (First on the list)
 
         const url = this.urlStore.takeNextUrl(); // Take a URL
+
+        // Check to see if url is known, if so add crawler back into the pool
+        if (this.urlStore.hasVisitedURL(url)) {
+          if (this.infoLogs) console.log(`📡 ${url} visited: skipping`);
+          this.idleCrawlers.push(crawler);
+          continue;
+        }
+
         if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
 
         const task = crawler.crawl(url).finally(() => {
@@ -78,7 +81,7 @@ export class Orchestrator {
 
       if (this.activeTasks.size === 0) break;
 
-      if (this.urlStore.getUrls().length === 0 && this.activeTasks.size === 0) {
+      if (this.urlStore.getValidUrls().length === 0 && this.activeTasks.size === 0) {
         if (this.debugLogs) console.log("No URLs left to crawl");
         break;
       }
@@ -104,7 +107,7 @@ export class Orchestrator {
 
   private logExitConditions = () => {
     if (this.idleCrawlers.length <= 0 && this.infoLogs) console.log("⚠️  No idle crawlers, wait for one to become available");
-    if (this.urlStore.getUrls().length <= 0 && this.infoLogs) console.log("⚠️  No URLs left");
+    if (this.urlStore.getValidUrls().length <= 0 && this.infoLogs) console.log("⚠️  No URLs left");
     if (this.urlStore.noNewAdditionLimitReached() && this.infoLogs) console.log("⚠️  URL store no addition limit reached");
     if (this.contentStore.noNewAdditionLimitReached() && this.infoLogs) console.log("⚠️  Content store no addition limit reached");
     if (this.pagesCrawled >= this.config.options.totalSystemDepth) console.log("⚠️  Total page crawled limit reached");

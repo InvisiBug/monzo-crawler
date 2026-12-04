@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@jest/globals";
-import { config as defaultConfig } from "@/config.js";
-import { ContentStore } from "../index.js";
+import { config as defaultConfig } from "@/config";
+import { ContentStore } from "../index";
 
 describe("ContentStore", () => {
   it("starts with the crawl URL", () => {
@@ -25,7 +25,6 @@ describe("ContentStore", () => {
     const hash = "928347" as unknown as number; // Intentionally wrong type
 
     expect(db.addPageHash({ crawledUrl, hash })).toBe(false); // Didnt add to db, bad data
-    console.log(db.getHashes());
   });
 
   it("rejects a non-string page", () => {
@@ -42,6 +41,7 @@ describe("ContentStore", () => {
       ...defaultConfig,
       options: { ...defaultConfig.options, noNewLinkLimit: 2 },
     };
+
     const db = new ContentStore(config);
     const page = { crawledUrl: "https://crawlme.monzo.com/page.html", hash: 123 };
 

@@ -1,3 +1,5 @@
+import { config } from "@/config";
+
 export type CrawlerReport = CrawlData & {
   crawlerName: string;
 };
@@ -7,3 +9,6 @@ export type CrawlData = {
   urlsFound: string[];
   hash: number;
 };
+
+export type CrawlerFinished = (data: CrawlerReport) => void | Promise<void>;
+export type Config = typeof config;

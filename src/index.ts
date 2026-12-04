@@ -1,7 +1,7 @@
-import { Coordinator } from "./coordinator";
+import { Orchestrator } from "./orchestrator/index";
 import { config } from "./config";
 
-const coordinator = new Coordinator(config.crawlURL, config);
+const orchestrator = new Orchestrator(config.crawlURL, config);
 
 const debugLogs = true;
 
@@ -12,7 +12,7 @@ const main = () => {
   if (debugLogs) console.log("");
   if (debugLogs) console.log("***********************");
 
-  coordinator.run();
+  void orchestrator.run();
 };
 
 main();

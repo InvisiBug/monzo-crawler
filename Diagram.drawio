@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="-Wfi9fM8NlQLIseNOt3f">
-    <mxGraphModel dx="1222" dy="1622" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1018" dy="1489" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -85,6 +85,18 @@
         </mxCell>
         <mxCell id="2BjqF1viEfhK-f7RIhGL-32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Check for duplicate URL" vertex="1">
           <mxGeometry height="60" width="120" x="140" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="HVlzi0yIvCmEqZK1haZ--1" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="URL Store" vertex="1">
+          <mxGeometry height="280" width="200" x="1200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="HVlzi0yIvCmEqZK1haZ--2" parent="HVlzi0yIvCmEqZK1haZ--1" style="rounded=0;whiteSpace=wrap;html=1;" value="URL 1" vertex="1">
+          <mxGeometry height="40" width="120" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="HVlzi0yIvCmEqZK1haZ--3" parent="HVlzi0yIvCmEqZK1haZ--1" style="rounded=0;whiteSpace=wrap;html=1;" value="URL 1" vertex="1">
+          <mxGeometry height="40" width="120" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="HVlzi0yIvCmEqZK1haZ--4" parent="HVlzi0yIvCmEqZK1haZ--1" style="rounded=0;whiteSpace=wrap;html=1;" value="URL 1" vertex="1">
+          <mxGeometry height="40" width="120" x="40" y="200" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

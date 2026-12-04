@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import axios, { type AxiosResponse } from "axios";
-import { config as defaultConfig } from "@/config.js";
-import { Orchestrator } from "../index.js";
+import { config as defaultConfig } from "@/config";
+import { Orchestrator } from "../index";
+import type { Config } from "@/types";
 
 describe("Orchestrator", () => {
   afterEach(() => {
@@ -10,11 +11,12 @@ describe("Orchestrator", () => {
 
   it("distributes crawl tasks across workers up to the global page limit", async () => {
     const crawlUrl = "https://crawlme.monzo.com/index.html";
-    const config = {
+    const config: Config = {
       ...defaultConfig,
       crawlURL: crawlUrl,
-      options: { ...defaultConfig.options, pageLimit: 3 },
+      options: { ...defaultConfig.options, crawlerAssignmentDelay: 0, totalSystemDepth: 3 },
     };
+
     const response = {
       data: '<html><a href="/about.html">About</a><a href="/products.html">Products</a></html>',
     } as unknown as AxiosResponse<string>;
@@ -22,16 +24,10 @@ describe("Orchestrator", () => {
     const getSpy = jest.spyOn(axios, "get").mockResolvedValue(response);
     jest.spyOn(console, "log").mockImplementation(() => undefined);
 
-    const orchestrator = new Orchestrator(crawlUrl, config, 2);
+    const orchestrator = new Orchestrator(crawlUrl, config);
     await orchestrator.run();
 
     expect(getSpy).toHaveBeenCalledTimes(3);
     expect(orchestrator.crawlLog).toHaveLength(3);
-  });
-
-  it("requires at least one crawler", () => {
-    expect(() => new Orchestrator(defaultConfig.crawlURL, defaultConfig, 0)).toThrow(
-      "crawlerCount must be a positive integer",
-    );
   });
 });

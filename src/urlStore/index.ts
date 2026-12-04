@@ -2,9 +2,8 @@ import { urlSeen } from "./functions.js";
 import type { Config } from "@/config";
 
 export class URLStore {
-  private validUrls: Array<string> = [];
-  private knownUrls = new Set<string>();
-  private visitedUrls: Array<string> = [];
+  private validUrls: string[] = [];
+  private visitedUrls: string[] = [];
   private hostname: string;
   private noNewAdditionCounter = 0;
   private haltedDueToNoNewAdditions = false;
@@ -12,13 +11,20 @@ export class URLStore {
 
   public constructor(crawlURL: string, config: Config) {
     this.validUrls.push(crawlURL);
-    this.knownUrls.add(crawlURL);
     this.hostname = new URL(crawlURL).hostname;
     this.config = config;
   }
 
-  public getUrls(): string[] {
+  public getValidUrls(): string[] {
     return this.validUrls;
+  }
+
+  public getVisitedUrls(): string[] {
+    return this.visitedUrls;
+  }
+
+  public hasVisitedURL(url: string): boolean {
+    return this.visitedUrls.includes(url);
   }
 
   public takeNextUrl(): string {
@@ -32,10 +38,6 @@ export class URLStore {
   public takeRandomUrl(): string {
     const [url] = this.validUrls.splice(Math.floor(Math.random() * this.validUrls.length), 1);
     return url!;
-  }
-
-  public getVisitedUrls(): string[] {
-    return this.visitedUrls;
   }
 
   public noNewAdditionLimitReached(): boolean {
@@ -64,12 +66,11 @@ export class URLStore {
       let linksAddedToPool = false;
 
       for (const url of urls) {
-        if (this.knownUrls.has(url)) continue; // Known URL so "continue"
+        if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
 
         const urlAdded = urlSeen(this.validUrls, url, this.hostname); // Add the new url (Returns true if added)
 
         if (urlAdded) {
-          this.knownUrls.add(url);
           linksAddedToPool = true;
         }
       }
