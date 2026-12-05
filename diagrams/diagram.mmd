@@ -20,9 +20,11 @@ sequenceDiagram
 
     %% Startup
     loop Main run loop
+      activate Orch
       App->>Orch: run()
       Orch->>Orch: Check assignment conditions
       Orch->>Orch: Take crawler out of pool
+      deactivate Orch
 
       Orch->>URLs: Request URL
       URLs->>URLs: Remove URL from pool

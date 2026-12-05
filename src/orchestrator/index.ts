@@ -13,8 +13,6 @@ export class Orchestrator {
   private debugLogs = true;
   private exitConditionLogs = false;
 
-  public crawlLog: (CrawlerReport & { linksAdded: boolean })[] = [];
-
   public constructor(crawlURL: string, config: Config) {
     this.config = config;
     this.scheduler = new Scheduler(crawlURL, config);
@@ -45,7 +43,7 @@ export class Orchestrator {
       await Promise.race(this.scheduler.activeCrawlers);
     }
 
-    await writeFile("crawl-log.json", JSON.stringify(this.crawlLog, null, 2), "utf8");
+    await writeFile("crawl-log.json", JSON.stringify(this.scheduler.crawlLog, null, 2), "utf8");
     // console.log(this.urlStore.mergeUrlLists());
 
     const endTime = performance.now();

@@ -1,9 +1,15 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="-Wfi9fM8NlQLIseNOt3f">
-    <mxGraphModel dx="3556" dy="4898" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="4979" dy="5239" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-651" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=15;" value="Scheduler" vertex="1">
+          <mxGeometry height="1028" width="1370" x="-1580" y="-4048" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-642" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=15;" value="Orchestrator" vertex="1">
+          <mxGeometry height="768" width="640" x="-2300" y="-3678" as="geometry" />
+        </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-600" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;verticalAlign=top;" value="Orchestrator" vertex="1">
           <mxGeometry height="490" width="839" x="-1439" y="1800" as="geometry" />
         </mxCell>
@@ -14,7 +20,7 @@
           <mxGeometry height="40" width="80" x="-1120" y="2165" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-597" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;verticalAlign=top;" value="Crawler Cleanup" vertex="1">
-          <mxGeometry height="410" width="355" x="-880" y="-3240" as="geometry" />
+          <mxGeometry height="410" width="355" x="-990" y="-3590" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-321" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=15;verticalAlign=top;" value="Orchestrator" vertex="1">
           <mxGeometry height="490" width="839" x="-1439" y="-1838" as="geometry" />
@@ -276,11 +282,11 @@
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-7" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WrgiwE5K-sNO5TdGfIPR-239" value="">
           <mxGeometry relative="1" x="0.0016" as="geometry">
             <Array as="points">
-              <mxPoint x="-1100" y="-3325" />
-              <mxPoint x="-1100" y="-3480" />
-              <mxPoint x="-1340" y="-3480" />
+              <mxPoint x="-1085" y="-3765" />
+              <mxPoint x="-1085" y="-3920" />
+              <mxPoint x="-1325" y="-3920" />
             </Array>
-            <mxPoint x="-1250" y="-3325" as="targetPoint" />
+            <mxPoint x="-1235" y="-3765" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-8" connectable="0" parent="WrgiwE5K-sNO5TdGfIPR-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
@@ -288,8 +294,10 @@
             <mxPoint x="1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-10" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-9" value="">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-10" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WrgiwE5K-sNO5TdGfIPR-650" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1325" y="-3665" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-11" connectable="0" parent="WrgiwE5K-sNO5TdGfIPR-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
           <mxGeometry relative="1" x="0.1889" y="-1" as="geometry">
@@ -297,22 +305,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-3" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Was a crawler grabbed" vertex="1">
-          <mxGeometry height="80" width="80" x="-1380" y="-3365" as="geometry" />
+          <mxGeometry height="80" width="80" x="-1365" y="-3805" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-5" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-239" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="WrgiwE5K-sNO5TdGfIPR-3" value="">
           <mxGeometry relative="1" x="0.5692" as="geometry">
-            <mxPoint x="-1340" y="-3395" as="sourcePoint" />
+            <mxPoint x="-1325" y="-3835" as="sourcePoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-13" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-12" value="">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Take a url from the pool" vertex="1">
-          <mxGeometry height="60" width="120" x="-1400" y="-3225" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-13" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-650" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="WrgiwE5K-sNO5TdGfIPR-12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1325" y="-3605" as="sourcePoint" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-15" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="WrgiwE5K-sNO5TdGfIPR-66" value="">
           <mxGeometry relative="1" x="-0.5667" as="geometry">
-            <mxPoint x="-1240" y="-3085" as="targetPoint" />
+            <mxPoint x="-1225" y="-3525" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-16" connectable="0" parent="WrgiwE5K-sNO5TdGfIPR-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
@@ -328,14 +335,14 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-12" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fontSize=10;" value="Has the URL been visited?" vertex="1">
-          <mxGeometry height="80" width="80" x="-1380" y="-3125" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-12" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fontSize=10;" value="url visited?" vertex="1">
+          <mxGeometry height="80" width="80" x="-1365" y="-3565" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-69" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WrgiwE5K-sNO5TdGfIPR-93" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;gradientColor=#ffd966;strokeColor=#d6b656;" value="Create a crawler task" vertex="1">
-          <mxGeometry height="60" width="120" x="-1400" y="-3020" as="geometry" />
+          <mxGeometry height="60" width="120" x="-1385" y="-3460" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-59" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Idle Crawlers" vertex="1">
           <mxGeometry height="220" width="120" x="-930" y="-2260" as="geometry">
@@ -365,26 +372,23 @@
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-62" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-239">
           <mxGeometry relative="1" x="-0.7143" as="geometry">
-            <mxPoint x="-1340" y="-3455" as="targetPoint" />
+            <mxPoint x="-1325" y="-3895" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-61" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;gradientColor=#97d077;strokeColor=#82b366;" value="Start" vertex="1">
-          <mxGeometry height="60" width="120" x="-1400" y="-3549" as="geometry" />
+          <mxGeometry height="60" width="120" x="-1385" y="-4020" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-590" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-239">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-66" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return crawler to pool" vertex="1">
-          <mxGeometry height="40" width="120" x="-1240" y="-3105" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-70" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="Scheduler" vertex="1">
-          <mxGeometry height="30" width="80" x="-1390" y="-3600" as="geometry" />
+          <mxGeometry height="40" width="120" x="-1225" y="-3545" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-91" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-72" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-90" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-72" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;gradientColor=#ffd966;strokeColor=#d6b656;" value="Task started&lt;br&gt;(Crawler crawling)" vertex="1">
-          <mxGeometry height="60" width="120" x="-840" y="-3690" as="geometry" />
+          <mxGeometry height="60" width="120" x="-950" y="-4040" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-75" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-74">
           <mxGeometry relative="1" as="geometry" />
@@ -403,13 +407,13 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-73" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Crawler failed?" vertex="1">
-          <mxGeometry height="80" width="80" x="-625" y="-3590" as="geometry" />
+          <mxGeometry height="80" width="80" x="-735" y="-3940" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-77" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-76" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-74" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Increment attempts for URl" vertex="1">
-          <mxGeometry height="60" width="120" x="-449" y="-3580" as="geometry" />
+          <mxGeometry height="60" width="120" x="-559" y="-3930" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-79" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-76" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-78" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -423,28 +427,28 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-76" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Is attempts &amp;gt;&lt;br&gt;Limit" vertex="1">
-          <mxGeometry height="80" width="80" x="-429" y="-3470" as="geometry" />
+          <mxGeometry height="80" width="80" x="-539" y="-3820" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-78" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return" vertex="1">
-          <mxGeometry height="60" width="120" x="-285" y="-3460" as="geometry" />
+          <mxGeometry height="60" width="120" x="-395" y="-3810" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-84" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-81" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-83" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-81" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Return URL to store&lt;br&gt;(To be attempted again)" vertex="1">
-          <mxGeometry height="60" width="120" x="-449" y="-3350" as="geometry" />
+          <mxGeometry height="60" width="120" x="-559" y="-3700" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-83" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return" vertex="1">
-          <mxGeometry height="60" width="120" x="-449" y="-3250" as="geometry" />
+          <mxGeometry height="60" width="120" x="-559" y="-3600" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-87" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-86" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-85" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Delete crawl attempts for url" vertex="1">
-          <mxGeometry height="60" width="120" x="-645" y="-3470" as="geometry" />
+          <mxGeometry height="60" width="120" x="-755" y="-3820" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-86" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Task started&lt;br&gt;(Crawler crawling)" vertex="1">
-          <mxGeometry height="60" width="120" x="-645" y="-3370" as="geometry" />
+          <mxGeometry height="60" width="120" x="-755" y="-3720" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-92" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-73" value="No">
           <mxGeometry relative="1" as="geometry" />
@@ -458,29 +462,29 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-90" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Crawler&lt;br&gt;Finished?" vertex="1">
-          <mxGeometry height="80" width="80" x="-820" y="-3590" as="geometry" />
+          <mxGeometry height="80" width="80" x="-930" y="-3940" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-592" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-239">
           <mxGeometry relative="1" x="-0.2444" as="geometry">
             <Array as="points">
-              <mxPoint x="-1340" y="-2855" />
-              <mxPoint x="-1100" y="-2855" />
-              <mxPoint x="-1100" y="-3480" />
-              <mxPoint x="-1340" y="-3480" />
+              <mxPoint x="-1325" y="-3295" />
+              <mxPoint x="-1085" y="-3295" />
+              <mxPoint x="-1085" y="-3920" />
+              <mxPoint x="-1325" y="-3920" />
             </Array>
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-93" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Assign crawler to active crawlers list" vertex="1">
-          <mxGeometry height="60" width="120" x="-1400" y="-2935" as="geometry" />
+          <mxGeometry height="60" width="120" x="-1385" y="-3375" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-95" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Asynchronous crawler task" vertex="1">
-          <mxGeometry height="30" width="60" x="-810" y="-3760" as="geometry" />
+          <mxGeometry height="30" width="60" x="-920" y="-4110" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-99" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-96" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-98" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-96" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Delete crawler from&amp;nbsp;&lt;br&gt;Active Crawlers list" vertex="1">
-          <mxGeometry height="60" width="120" x="-840" y="-3205" as="geometry" />
+          <mxGeometry height="60" width="120" x="-950" y="-3555" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-102" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-98" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-101" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -494,28 +498,36 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-98" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fontSize=10;" value="Crawler page limit reached?" vertex="1">
-          <mxGeometry height="80" width="80" x="-820" y="-3105" as="geometry" />
+          <mxGeometry height="80" width="80" x="-930" y="-3455" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-105" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-100" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-104" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-100" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Add crawler to idle pool" vertex="1">
-          <mxGeometry height="60" width="120" x="-840" y="-2994" as="geometry" />
+          <mxGeometry height="60" width="120" x="-950" y="-3344" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-101" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return" vertex="1">
-          <mxGeometry height="60" width="120" x="-680" y="-3095" as="geometry" />
+          <mxGeometry height="60" width="120" x="-790" y="-3445" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-104" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return" vertex="1">
-          <mxGeometry height="60" width="120" x="-840" y="-2900" as="geometry" />
+          <mxGeometry height="60" width="120" x="-950" y="-3250" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-106" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="orchestrator" vertex="1">
-          <mxGeometry height="30" width="60" x="-1930" y="-3610" as="geometry" />
+          <mxGeometry height="30" width="60" x="-1930" y="-3776" as="geometry" />
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-117" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-107" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-108" value="">
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-117" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-630" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WrgiwE5K-sNO5TdGfIPR-108" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-633" connectable="0" parent="WrgiwE5K-sNO5TdGfIPR-117" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="-0.8394" y="-1" as="geometry">
+            <mxPoint x="13" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-631" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-107" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-630" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-107" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Start" vertex="1">
-          <mxGeometry height="60" width="120" x="-1960" y="-3560" as="geometry" />
+          <mxGeometry height="60" width="120" x="-2190" y="-3620" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-110" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-108" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-109" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -533,18 +545,25 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-108" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Do end conditions apply?" vertex="1">
-          <mxGeometry height="80" width="80" x="-1940" y="-3440" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-108" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fontSize=10;" value="Do end conditions apply?" vertex="1">
+          <mxGeometry height="80" width="80" x="-2000" y="-3440" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-109" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#d5e8d4;strokeColor=#82b366;gradientColor=#97d077;" value="Run scheduler" vertex="1">
-          <mxGeometry height="60" width="120" x="-1800" y="-3430" as="geometry" />
+          <mxGeometry height="60" width="120" x="-1860" y="-3430" as="geometry" />
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-115" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-114">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-115" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-638">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-2040" y="-3240" />
+              <mxPoint x="-2040" y="-3420" />
+              <mxPoint x="-2130" y="-3420" />
+            </Array>
+            <mxPoint x="-1800" y="-3245" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-586" connectable="0" parent="WrgiwE5K-sNO5TdGfIPR-115" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="No" vertex="1">
-          <mxGeometry relative="1" x="-0.0889" y="-2" as="geometry">
-            <mxPoint as="offset" />
+          <mxGeometry relative="1" x="-0.0909" y="-2" as="geometry">
+            <mxPoint x="-7" y="-2" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-119" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-116" value="">
@@ -555,66 +574,63 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-113" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Are there active crawlers?" vertex="1">
-          <mxGeometry height="80" width="80" x="-1940" y="-3285" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-114" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="End program" vertex="1">
-          <mxGeometry height="60" width="120" x="-1800" y="-3275" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-113" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;fontSize=10;" value="Are there active crawlers?" vertex="1">
+          <mxGeometry height="80" width="80" x="-2000" y="-3280" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-120" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="WrgiwE5K-sNO5TdGfIPR-108">
-          <mxGeometry relative="1" x="0.0255" as="geometry">
+          <mxGeometry relative="1" x="-0.0549" as="geometry">
             <Array as="points">
-              <mxPoint x="-1990" y="-3130" />
-              <mxPoint x="-1990" y="-3460" />
-              <mxPoint x="-1900" y="-3460" />
+              <mxPoint x="-1720" y="-3130" />
+              <mxPoint x="-1720" y="-3480" />
+              <mxPoint x="-1960" y="-3480" />
             </Array>
-            <mxPoint x="-1960" y="-3440" as="targetPoint" />
+            <mxPoint x="-2020" y="-3440" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-116" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Wait for crawlers to finish" vertex="1">
-          <mxGeometry height="60" width="120" x="-1960" y="-3160" as="geometry" />
+          <mxGeometry height="60" width="120" x="-2020" y="-3160" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-123" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Crawler Finished Callback Fn" vertex="1">
-          <mxGeometry height="40" width="200" x="480" y="-3480" as="geometry" />
+          <mxGeometry height="40" width="200" x="-430" y="-3680" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-130" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-124" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-125" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-124" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#f5f5f5;gradientColor=#b3b3b3;strokeColor=#666666;" value="&lt;div&gt;Start&lt;/div&gt;(Crawler Finished)" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-3440" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3640" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-131" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-125" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-126" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-125" parent="1" style="whiteSpace=wrap;html=1;rounded=0;" value="&lt;span style=&quot;font-size: 10px;&quot;&gt;Increment total pages visited&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-3360" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3560" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-133" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-126" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-132" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-126" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#dae8fc;gradientColor=#7ea6e0;strokeColor=#6c8ebf;" value="Add crawled urls to visited url pool" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-3280" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3480" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-135" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-132" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-134" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-132" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Add visited urls to url pool" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-3200" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3400" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-137" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-134" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-136" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-134" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;shapeInside=1;fixedSize=1;" value="Log crawler data&lt;br&gt;(url, links, name, hash)" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-3120" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3320" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-139" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-136" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-138" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-136" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Add page hash" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-3040" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3240" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-138" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="End" vertex="1">
-          <mxGeometry height="40" width="120" x="520" y="-2960" as="geometry" />
+          <mxGeometry height="40" width="120" x="-390" y="-3160" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-233" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-140" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-152" value="">
           <mxGeometry relative="1" as="geometry" />
@@ -806,29 +822,8 @@
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-231" edge="1" parent="WrgiwE5K-sNO5TdGfIPR-236" source="WrgiwE5K-sNO5TdGfIPR-152" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-230" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-239" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Take crawler from the pool" vertex="1">
-          <mxGeometry height="60" width="120" x="-1400" y="-3460" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-245" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-240" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-241">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-240" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Start&lt;br&gt;(Take URL from pool)" vertex="1">
-          <mxGeometry height="60" width="120" x="-1119" y="-3920" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-246" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-241" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-242">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-241" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Select url at the top of the pool" vertex="1">
-          <mxGeometry height="60" width="120" x="-1120" y="-3840" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-247" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-242" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-243">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-242" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Delete that url from pool" vertex="1">
-          <mxGeometry height="60" width="120" x="-1120" y="-3760" as="geometry" />
-        </mxCell>
-        <mxCell id="WrgiwE5K-sNO5TdGfIPR-243" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return URL" vertex="1">
-          <mxGeometry height="60" width="120" x="-1119" y="-3680" as="geometry" />
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-239" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" value="Take crawler from the pool" vertex="1">
+          <mxGeometry height="60" width="120" x="-1385" y="-3900" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-249" parent="1" style="swimlane;swimlaneCorners=1;horizontal=0;whiteSpace=wrap;html=1;" value="URL STORE" vertex="1">
           <mxGeometry height="1360" width="980" x="900" y="-3760" as="geometry">
@@ -1960,10 +1955,10 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-588" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="Check this" vertex="1">
-          <mxGeometry height="30" width="80" x="-1540" y="-3240" as="geometry" />
+          <mxGeometry height="30" width="80" x="-1525" y="-3680" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-596" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="Not happy with this" vertex="1">
-          <mxGeometry height="30" width="80" x="-580" y="-3650" as="geometry" />
+          <mxGeometry height="30" width="80" x="-690" y="-4000" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-598" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Crawler cleanup" vertex="1">
           <mxGeometry height="40" width="80" x="-1120" y="1645" as="geometry" />
@@ -2062,6 +2057,95 @@
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-629" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Crawler cleanup" vertex="1">
           <mxGeometry height="40" width="80" x="-1119" y="2685" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-639" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-630" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-638" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-630" parent="1" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="Running" vertex="1">
+          <mxGeometry height="80" width="80" x="-2170" y="-3520" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-634" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="End" vertex="1">
+          <mxGeometry height="40" width="80" x="-2170" y="-3320" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-640" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-638" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-634" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-638" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Write to call log&lt;br&gt;Log time taken" vertex="1">
+          <mxGeometry height="40" width="120" x="-2190" y="-3400" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-643" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-644" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-646">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-644" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Start&lt;br&gt;(Take URL from pool)" vertex="1">
+          <mxGeometry height="60" width="120" x="1901" y="-2980" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-645" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-646" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-648">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-646" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Select url at the top of the pool" vertex="1">
+          <mxGeometry height="60" width="120" x="1900" y="-2900" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-647" edge="1" parent="1" source="WrgiwE5K-sNO5TdGfIPR-648" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WrgiwE5K-sNO5TdGfIPR-649">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-648" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Delete that url from pool" vertex="1">
+          <mxGeometry height="60" width="120" x="1900" y="-2820" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-649" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Return URL" vertex="1">
+          <mxGeometry height="60" width="120" x="1901" y="-2740" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-650" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Take a url from the pool" vertex="1">
+          <mxGeometry height="60" width="120" x="-1385" y="-3670" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-653" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Orchestrator" vertex="1">
+          <mxGeometry height="608" width="810" x="-2750" y="-1878" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-654" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Scheduler" vertex="1">
+          <mxGeometry height="498" width="648" x="-2628" y="-1838" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-655" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="URL Store" vertex="1">
+          <mxGeometry height="270" width="150" x="-2600" y="-1748" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-656" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="URL List" vertex="1">
+          <mxGeometry height="87" width="90" x="-2570" y="-1701.5" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-657" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;" value="Visited List" vertex="1">
+          <mxGeometry height="87" width="90" x="-2570" y="-1595" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-658" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontSize=15;" value="Crawler task manager" vertex="1">
+          <mxGeometry height="360" width="315" x="-2330" y="-1783" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-659" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Idle Crawlers" vertex="1">
+          <mxGeometry height="220" width="120" x="-2301" y="-1723" as="geometry">
+            <mxRectangle height="30" width="120" x="-920" y="-2270" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-660" parent="WrgiwE5K-sNO5TdGfIPR-659" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Carl" vertex="1">
+          <mxGeometry height="20" width="80" x="20" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-661" parent="WrgiwE5K-sNO5TdGfIPR-659" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Donut" vertex="1">
+          <mxGeometry height="20" width="80" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-662" parent="WrgiwE5K-sNO5TdGfIPR-659" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mordecai" vertex="1">
+          <mxGeometry height="20" width="80" x="20" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-663" parent="WrgiwE5K-sNO5TdGfIPR-659" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Mongo" vertex="1">
+          <mxGeometry height="20" width="80" x="20" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-664" parent="WrgiwE5K-sNO5TdGfIPR-659" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Katia" vertex="1">
+          <mxGeometry height="20" width="80" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-665" parent="WrgiwE5K-sNO5TdGfIPR-659" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Sir Rendlegore" vertex="1">
+          <mxGeometry height="20" width="80" x="20" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-666" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Active Crawlers" vertex="1">
+          <mxGeometry height="220" width="120" x="-2151" y="-1723" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-667" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Fail" vertex="1">
+          <mxGeometry height="40" width="80" x="-2131" y="-1486" as="geometry" />
+        </mxCell>
+        <mxCell id="WrgiwE5K-sNO5TdGfIPR-668" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Success" vertex="1">
+          <mxGeometry height="40" width="80" x="-2281" y="-1486" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

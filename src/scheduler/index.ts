@@ -65,7 +65,6 @@ export class Scheduler {
       if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
       this.idleCrawlers.add(crawler);
       return;
-      // continue;
     }
 
     const task = crawler

@@ -1,0 +1,150 @@
+---
+title: Monzo Crawler — Project Class Diagram
+---
+classDiagram
+    direction td
+
+    class Orchestrator {
+        -Config config
+        -Scheduler scheduler
+        +run()
+    }
+    class Scheduler {
+        +URLStore urlStore
+        +ContentStore contentStore
+        -Config config
+        +ActiveCrawlers activeCrawlers
+        +IdleCrawlers idleCrawlers
+        -URLRetries urlRetries
+        +CrawlLog crawlLog
+        +int pagesCrawled
+        +crawlerScheduler()
+        +logIdleCrawlers()
+    }
+    class Crawler {
+        +string name
+        -Config config
+        -int crawlsUndertaken
+        -bool pageLimitReached
+        -CrawlerFinished crawlerFinished
+        +getPageLimitReached()
+        +crawl(pageToCrawl)
+    }
+    class URLStore {
+        -string[] urlPool
+        -string[] visitedUrls
+        -string hostname
+        -Config config
+        +getUrlPool()
+        +getVisitedUrls()
+        +hasVisitedURL(url)
+        +takeNextUrl()
+        +addVisitedURL(url)
+        +addUrls(urls, dryRun)
+        +noNewAdditionLimitReached()
+    }
+    class ContentStore {
+        -PageHashEntry[] pageHashes
+        -Config config
+        +getHashes()
+        +addPageHash(entry)
+        +noNewAdditionLimitReached()
+    }
+    class OrchestratorFunctions {
+        <<module>>
+        +checkEndConditions(scheduler, config, debugLogs)
+        +logExitConditions(scheduler, config)
+    }
+    class SchedulerFunctions {
+        <<module>>
+        +fetchFailed(url, urlStore, failure, urlRetries, config, debugLogs)
+        +crawlerFinished(crawlData, urlStore, contentStore, urlRetries, pagesCrawled, crawlLog, appLogs)
+        +logIdleCrawlers(idleCrawlers)
+    }
+    class CrawlerFunctions {
+        <<module>>
+        +fetchPage(url)
+        +extractUrlsFromHtml(html, urlToCrawl)
+        +normalizeUrl(foundLink, urlToCrawl)
+        +generatePageHash(page)
+    }
+    class URLFunctions {
+        <<module>>
+        +urlSeen(urlPool, url, hostname)
+        +isValidUrl(url, hostname)
+    }
+    class Config {
+        <<configuration type>>
+        +crawlURL
+        +options
+    }
+    class CrawlData {
+        +string crawledUrl
+        +string[] urlsFound
+        +number hash
+    }
+    class CrawlerReport {
+        +string crawlerName
+    }
+    class CrawlLog {
+        +bool linksAdded
+    }
+    class CrawlFailure {
+        +string code
+        +number status
+    }
+    class PageHashEntry {
+        +string crawledUrl
+        +number hash
+    }
+    class CrawlerFinished {
+        <<callback type>>
+        +invoke(data)
+    }
+    class URLRetries {
+        <<type alias>>
+        +Map
+    }
+    class IdleCrawlers {
+        <<type alias>>
+        +Set
+    }
+    class ActiveCrawlers {
+        <<type alias>>
+        +Set
+    }
+
+    Orchestrator *-- Scheduler : owns
+    Orchestrator ..> OrchestratorFunctions : runs checks
+    Orchestrator ..> Config : reads options
+
+    Scheduler *-- URLStore : owns
+    Scheduler *-- ContentStore : owns
+    Scheduler o-- Crawler : schedules
+    Scheduler ..> SchedulerFunctions : delegates crawl handling
+    Scheduler ..> Config : uses
+    Scheduler ..> URLRetries : tracks retries
+    Scheduler ..> IdleCrawlers : tracks available workers
+    Scheduler ..> ActiveCrawlers : tracks running tasks
+    Scheduler ..> CrawlLog : records results
+
+    Crawler ..> CrawlerFunctions : fetches and parses pages
+    Crawler ..> CrawlerFinished : invokes on success
+    Crawler ..> Config : uses crawl limits
+
+    URLStore ..> URLFunctions : validates and deduplicates URLs
+    URLStore ..> Config : uses limits
+    ContentStore *-- PageHashEntry : stores
+
+    SchedulerFunctions ..> URLStore : updates URLs
+    SchedulerFunctions ..> ContentStore : stores hashes
+    SchedulerFunctions ..> CrawlFailure : handles failures
+    SchedulerFunctions ..> CrawlerReport : processes success
+    SchedulerFunctions ..> Crawler : logs idle workers
+    OrchestratorFunctions ..> Scheduler : checks state
+
+    CrawlerReport --|> CrawlData
+    CrawlLog --|> CrawlerReport
+    CrawlerFinished ..> CrawlerReport : receives
+    PageHashEntry ..> CrawlData : derived from crawl result
+    URLRetries ..> CrawlFailure : retry tracking by URL
