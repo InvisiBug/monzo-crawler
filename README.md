@@ -2,17 +2,17 @@
 [![wakatime](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/f7799b42-4790-4a3b-9d83-729ca67e77cf.svg)](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/f7799b42-4790-4a3b-9d83-729ca67e77cf&cache-control=no-cache)
 
 
-# Assignment Breif
+# Assignment Brief
 > We'd like you to write a simple web crawler in a programming language you're familiar with. Given a starting URL, the crawler should visit each URL it finds on the same domain. It should print each URL visited, and a list of links found on that page. **The crawler should be limited to one subdomain - so when you start with *https://crawlme.monzo.com/*, it would crawl all pages on the crawlme.monzo.com website, but not follow external links, for example to facebook.com, monzo.com or community.monzo.com.**
 
 > We would like to see your own implementation of a web crawler. Please do *not* use frameworks like scrapy or go-colly which handle all the crawling behind the scenes or someone else's code. You are welcome to use libraries to handle things like HTML parsing.
 
 # Usage
 ````aside
-I use ASDF for all my tooling needs so you will need to have Yarn / NPM installed allong with nodeJS
+I use ASDF for all my tooling needs so you will need to have Yarn / NPM installed along with nodeJS
 ````
 
-Step 1: Download this repo and install dependancies using your package manager of choice
+Step 1: Download this repo and install dependencies using your package manager of choice
 ```
 yarn install
 ```
@@ -42,8 +42,28 @@ See "Scripts" section for commands
 | dev        | Runs the application via the development server                    |
 | build      | Builds the app after checking for typescript errors                |
 | test       | Runs the unit tests                                                |
-| test-build | Runs the tests and builds the app, then delets the resulting build |
+| test-build | Runs the tests and builds the app, then deletes the resulting build|
 | clean      | Removes dist and node_modules folder then installs everything again|
 | format     | Formats all files with prettier                                    |
 | up         | Brings up the app in a docker container via compose                |
 | down       | Destroys the apps docker container                                 |
+
+# Exit conditions
+* Total pages crawled
+* Pages crawled by crawler
+* Number of tries between url store updates (prevents the system from running after so many "non additions")
+* Number of tries between content store updates (prevents the system from running after so many "non additions")
+
+# Diagrams
+<details>
+  <summary>Expand</br></summary>
+
+![Orchestrator](./diagrams/images/Orchestrator.png)
+![Scheduler](./diagrams/images/Scheduler.png)
+<!-- ![Crawler](./diagrams/images/Crawler.png) -->
+
+<img src="./diagrams/images/Crawler.png" width="280">
+
+![URLStore](./diagrams/images/UrlStore.png)
+
+</details>
