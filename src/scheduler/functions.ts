@@ -2,7 +2,7 @@ import type { CrawlFailure, Config, URLStore, CrawlerReport, ContentStore, Crawl
 /*
     * fetchFailed
     Adds the bad url and the number of attempts to the urlRetries array
-    If the attems of retries is below the limit, add the url back to the pool
+    If the number of retries is below the limit, add the url back to the pool
     otherwise drop the url
   */
 export const fetchFailed = async (
@@ -16,7 +16,7 @@ export const fetchFailed = async (
   const attempts = (urlRetries.get(url) ?? 0) + 1;
   urlRetries.set(url, attempts);
 
-  // If attempt limit hasnt been reached add the url back into the pool otherwise drop the url
+  // If attempt limit hasn't been reached add the url back into the pool otherwise drop the url
   if (attempts < config.options.maxUrlRetries) {
     // await delay(5000); // wait 5 seconds before retrying
     await urlStore.addUrls([url]);
@@ -39,19 +39,19 @@ export const fetchFailed = async (
     Adds the links found to the URL store
     Adds the content to the content store in the form of a hash
 
-    Also logs, but thats not important
+    Also logs, but that's not important
   */
 export const crawlerFinished = async (
   crawlData: CrawlerReport,
   urlStore: URLStore,
   contentStore: ContentStore,
   urlRetries: URLRetries,
-  pagesCrawled: number,
+  incrementPagesCrawled: () => void,
   crawlLog: CrawlLog[],
   appLogs: boolean,
 ): Promise<void> => {
   urlRetries.delete(crawlData.crawledUrl);
-  pagesCrawled++;
+  incrementPagesCrawled();
 
   await urlStore.addVisitedURL(crawlData.crawledUrl); // Add to visited first to prevent the original URL being added to the pool
 
@@ -61,6 +61,7 @@ export const crawlerFinished = async (
 
   contentStore.addPageHash({ crawledUrl: crawlData.crawledUrl, hash: crawlData.hash });
 };
+
 export const logIdleCrawlers = (idleCrawlers: Set<Crawler>) => {
   console.log("Idle Crawlers");
   idleCrawlers.forEach((crawler) => {

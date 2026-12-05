@@ -20,7 +20,7 @@ describe("URLStore", () => {
   it("loads the starting URL", () => {
     const queue = new URLStore(startingUrl, config);
 
-    expect(queue.geturlPool()).toEqual([startingUrl]);
+    expect(queue.getUrlPool()).toEqual([startingUrl]);
   });
 
   it("adds adds a new url", async () => {
@@ -28,7 +28,7 @@ describe("URLStore", () => {
 
     queue.addUrls([discoveredUrl]);
 
-    expect(queue.geturlPool()).toStrictEqual([startingUrl, discoveredUrl]);
+    expect(queue.getUrlPool()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("adds a new url only once", async () => {
@@ -36,7 +36,7 @@ describe("URLStore", () => {
 
     queue.addUrls([discoveredUrl, discoveredUrl]);
 
-    expect(queue.geturlPool()).toStrictEqual([startingUrl, discoveredUrl]);
+    expect(queue.getUrlPool()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("rejects URLs from another host", () => {
@@ -44,7 +44,7 @@ describe("URLStore", () => {
 
     queue.addUrls(["https://example.com/page.html", "https://facebook.com", "https://instagram.com"]);
 
-    expect(queue.geturlPool()).toStrictEqual([startingUrl]);
+    expect(queue.getUrlPool()).toStrictEqual([startingUrl]);
   });
 
   it("rejects URLs from another host but allows a url from the correct host through", () => {
@@ -52,7 +52,7 @@ describe("URLStore", () => {
 
     queue.addUrls(["https://example.com/page.html", "https://facebook.com", "https://instagram.com", discoveredUrl]);
 
-    expect(queue.geturlPool()).toStrictEqual([startingUrl, discoveredUrl]);
+    expect(queue.getUrlPool()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("sets the halted state after enough `add` calls add no new URLs", async () => {
@@ -99,9 +99,9 @@ describe("URLStore", () => {
     queue.addUrls([firstDiscoveredUrl, secondDiscoveredUrl]);
 
     expect(queue.takeNextUrl()).toBe(startingUrl);
-    expect(queue.geturlPool()).toStrictEqual([firstDiscoveredUrl, secondDiscoveredUrl]);
+    expect(queue.getUrlPool()).toStrictEqual([firstDiscoveredUrl, secondDiscoveredUrl]);
 
     expect(queue.takeNextUrl()).toBe(firstDiscoveredUrl);
-    expect(queue.geturlPool()).toStrictEqual([secondDiscoveredUrl]);
+    expect(queue.getUrlPool()).toStrictEqual([secondDiscoveredUrl]);
   });
 });

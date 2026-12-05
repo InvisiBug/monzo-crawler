@@ -17,7 +17,7 @@ export class Scheduler {
   public idleCrawlers: IdleCrawlers = new Set();
   private urlRetries: URLRetries = new Map();
 
-  private debugLogs = true;
+  private debugLogs = false;
   private appLogs = true;
 
   public crawlLog: CrawlLog[] = [];
@@ -32,7 +32,17 @@ export class Scheduler {
     for (const name of crawlerNames) {
       this.idleCrawlers.add(
         new Crawler(name, config, (crawlData) =>
-          crawlerFinished(crawlData, this.urlStore, this.contentStore, this.urlRetries, this.pagesCrawled, this.crawlLog, this.appLogs),
+          crawlerFinished(
+            crawlData,
+            this.urlStore,
+            this.contentStore,
+            this.urlRetries,
+            () => {
+              this.pagesCrawled++;
+            },
+            this.crawlLog,
+            this.appLogs,
+          ),
         ),
       );
     }
@@ -44,11 +54,11 @@ export class Scheduler {
 
     Grabs a crawler
     Takes a url from the pool (The pool then removes the url so it cant be given to another crawler)
-    Checks to see if the url has been visited (Shouldnt happen) and returns the crawler to the idle pool if so
+    Checks to see if the url has been visited (Shouldn't happen) and returns the crawler to the idle pool if so
 
     Starts the crawler off and moves them to the active crawlers array to keep track of them
-    When the crawler is finished, the crawlers page limit it checkd and the crawler retired if the limit has been reached
-    Returns the crawler to the idle pool if the limit hasnt been reached
+    When the crawler is finished, the crawlers page limit it checked and the crawler retired if the limit has been reached
+    Returns the crawler to the idle pool if the limit hasn't been reached
   */
   public readonly crawlerScheduler = () => {
     const crawler = this.idleCrawlers.values().next().value as Crawler | undefined;
@@ -61,7 +71,7 @@ export class Scheduler {
     if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
 
     // Check to see if url is known, if so add crawler back into the pool
-    if (this.urlStore.hasVisitedURL(url)) {
+    if (this.urlStore.hasVisitedUrl(url)) {
       if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
       this.idleCrawlers.add(crawler);
       return;
@@ -78,7 +88,7 @@ export class Scheduler {
         // Cleanup of the crawlers when finished, different to "crawlerFinished()" as no data is passed through
         this.activeCrawlers.delete(task);
 
-        // Add back to idle crawlers if the page limit hasnt been reached
+        // Add back to idle crawlers if the page limit hasn't been reached
         if (!crawler.getPageLimitReached()) {
           this.idleCrawlers.add(crawler);
           return;

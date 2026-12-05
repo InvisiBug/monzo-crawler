@@ -10,8 +10,8 @@ export class Orchestrator {
   private readonly config: Config;
   private scheduler: Scheduler;
 
-  private debugLogs = true;
-  private exitConditionLogs = false;
+  private debugLogs = false;
+  private exitConditionLogs = true;
 
   public constructor(crawlURL: string, config: Config) {
     this.config = config;
@@ -25,9 +25,7 @@ export class Orchestrator {
   */
   public async run(): Promise<void> {
     while (true) {
-      if (this.exitConditionLogs) logExitConditions(this.scheduler, this.config);
-
-      // Assign crawlers URLs while the end conditions havent been met
+      // Assign crawlers URLs while the end conditions haven't been met
       while (!checkEndConditions(this.scheduler, this.config, this.debugLogs)) {
         if (this.debugLogs) this.scheduler.logIdleCrawlers();
         await delay(this.config.options.crawlerAssignmentDelay); // TODO: (tidy-up) Remove pause for 1 second
@@ -35,9 +33,11 @@ export class Orchestrator {
         this.scheduler.crawlerScheduler();
       }
 
+      // Crawl over, no active crawlers left
       if (this.scheduler.activeCrawlers.size === 0) {
+        if (this.exitConditionLogs) logExitConditions(this.scheduler, this.config);
         if (this.debugLogs) console.log("🏰 No active crawlers, collapse the dungeon 🏰");
-        break; // End the program loop when there are no more workers active
+        break;
       }
 
       await Promise.race(this.scheduler.activeCrawlers);

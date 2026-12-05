@@ -2,7 +2,7 @@ import type { Config, Scheduler } from "@/types";
 /*
     * checkEndConditions
     This is the function that decides whether to assign a url to a crawler
-    If any of these conditions are met then new urls arent assigned
+    If any of these conditions are met then new urls aren't assigned
     Active crawlers will not be stopped
   */
 export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLogs: boolean) => {
@@ -13,6 +13,8 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
   const contentNoAdditionLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled + scheduler.activeCrawlers.size >= config.options.totalMaxPages;
 
+  const assignNewCrawler = (numIdleCrawlers && numUrls && !urlNoAdditionLimit && !contentNoAdditionLimit && !pagesCrawledLimit) as boolean;
+
   if (debugLogs)
     console.log("🚀 ~ Orchestrator ~ end:", {
       numActiveCrawlers,
@@ -21,9 +23,10 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
       urlNoAdditionLimit,
       contentNoAdditionLimit,
       pagesCrawledLimit,
+      continue: assignNewCrawler,
     });
 
-  return !(numIdleCrawlers && numUrls && !urlNoAdditionLimit && !contentNoAdditionLimit && !pagesCrawledLimit) as boolean;
+  return !assignNewCrawler;
 };
 
 /*
@@ -36,9 +39,9 @@ export const logExitConditions = (scheduler: Scheduler, config: Config) => {
   const noContentUpdateLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled >= config.options.totalMaxPages;
 
-  if (numIdleCrawlers <= 0) console.log("⚠️  No idle crawlers, wait for one to become available");
+  if (numIdleCrawlers <= 0) console.log("⚠️  No idle crawlers");
   if (numUrls <= 0) console.log("⚠️  No URLs left");
-  if (noUrlUpdateLimit) console.log("⚠️  URL store no addition limit reached, not assigning any more crawlers");
+  if (noUrlUpdateLimit) console.log("⚠️  URL store no addition limit reached");
   if (noContentUpdateLimit) console.log("⚠️  Content store no addition limit reached");
   if (pagesCrawledLimit) console.log("⚠️  Total page crawled limit reached");
 };

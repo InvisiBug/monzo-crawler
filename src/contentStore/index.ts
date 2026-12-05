@@ -46,7 +46,7 @@ export class ContentStore {
   private recordNoAddition(): void {
     this.noNewAdditionCounter++;
 
-    const limit = this.config?.options.noNewLinkLimit;
+    const limit = this.config?.options.noNewContentLimit;
     if (limit !== undefined && this.noNewAdditionCounter >= limit) {
       this.haltedDueToNoNewAdditions = true;
     }

@@ -23,7 +23,7 @@ export class URLStore {
     return this.visitedUrls;
   }
 
-  public hasVisitedURL(url: string): boolean {
+  public hasVisitedUrl(url: string): boolean {
     return this.visitedUrls.includes(url);
   }
 
@@ -70,7 +70,7 @@ export class URLStore {
       let linksAddedToPool = false;
 
       for (const url of urls) {
-        // if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
+        if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
 
         const urlAdded = urlSeen(this.urlPool, url, this.hostname); // Add the new url (Returns true if added)
 
