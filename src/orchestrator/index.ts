@@ -34,6 +34,11 @@ export class Orchestrator {
     }
   }
 
+  /*
+    * run
+    The heart of the system
+    This is what runs the crawlerScheduler and stops the system when there are no active crawlers left
+  */
   public async run(): Promise<void> {
     while (true) {
       if (this.exitConditionLogs) this.logExitConditions();
@@ -63,6 +68,18 @@ export class Orchestrator {
     console.log((endTime - this.startTime) / 1000, "seconds");
   }
 
+  /*
+    * crawlerScheduler
+    Where the magic happens
+
+    Grabs a crawler
+    Takes a url from the pool (The pool then removes the url so it cant be given to another crawler)
+    Checks to see if the url has been visited (Shouldnt happen) and returns the crawler to the idle pool if so
+
+    Starts the crawler off and moves them to the active crawlers array to keep track of them
+    When the crawler is finished, the crawlers page limit it checkd and the crawler retired if the limit has been reached
+    Returns the crawler to the idle pool if the limit hasnt been reached
+  */
   private readonly crawlerScheduler = () => {
     const crawler = this.idleCrawlers.shift()!; // Take a crawler (First on the list)
 
@@ -93,6 +110,16 @@ export class Orchestrator {
     this.activeCrawlers.add(task);
   };
 
+  /*
+    * crawlerFinished (Callback function)
+    When the crawler is finished this callback function is called which;
+    Increments the pages crawled counter
+    Adds the url just crawled to the visited store
+    Adds the links found to the URL store
+    Adds the content to the content store in the form of a hash
+
+    Also logs, but thats not important
+  */
   private readonly crawlerFinished = async (crawlData: CrawlerReport): Promise<void> => {
     this.pagesCrawled++;
 
@@ -105,6 +132,12 @@ export class Orchestrator {
     this.contentStore.addPageHash({ crawledUrl: crawlData.crawledUrl, hash: crawlData.hash });
   };
 
+  /*
+    * checkEndConditions
+    This is the function that decides whether to assign a url to a crawler
+    If any of these conditions are met then new urls arent assigned
+    Active crawlers will not be stopped
+  */
   private checkEndConditions = () => {
     const numIdleCrawlers = this.idleCrawlers.length;
     const numUrls = this.urlStore.getUrlPool().length;
@@ -123,6 +156,9 @@ export class Orchestrator {
     return !(numIdleCrawlers && numUrls && !urlNoAdditionLimit && !contentNoAdditionLimit && !pagesCrawledLimit) as boolean;
   };
 
+  /*
+    Log for the exit conditions
+  */
   private logExitConditions = () => {
     const numIdleCrawlers = this.idleCrawlers.length;
     const numUrls = this.urlStore.getUrlPool().length;
@@ -137,6 +173,9 @@ export class Orchestrator {
     if (pagesCrawledLimit) console.log("⚠️  Total page crawled limit reached");
   };
 
+  /*
+    Log the idle crawlers
+  */
   private logIdleCrawlers = () => {
     console.log("Idle Crawlers");
     this.idleCrawlers.forEach((crawler) => {
@@ -145,4 +184,5 @@ export class Orchestrator {
   };
 }
 
+// Simple delay used for testing
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

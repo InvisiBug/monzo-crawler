@@ -11,7 +11,7 @@ sequenceDiagram
     critical Initilisation
       App->>App: Log welcome message
       App->>Orch: Construct (crawlURL, config)
-      Orch->>URLs: Construct (sadsdads, config)
+      Orch->>URLs: Construct (crawlURL, config)
       URLs->>URLs: Add starting URL to queue and store hostname
       Orch->>Content: Construct (config)
       Orch->>Worker: Construct (name, config, crawlerFinishedFn())
@@ -48,59 +48,63 @@ sequenceDiagram
         Worker->>Worker: Compare crawlsUndertaken with maxPagesPerCrawler
 
         alt Crawler reached maxPagesPerCrawler
-            Worker->>Worker: Set pageLimitReached true
+          Worker->>Worker: Set pageLimitReached true
         else Crawler is under maxPagesPerCrawler
-            Worker->>Worker: Keep pageLimitReached false
+          Worker->>Worker: Keep pageLimitReached false
         end
-
 
         Worker->>Orch: Return data
         Orch->>Orch: Increment pagesCrawled
+        Orch->>URLs: Add crawled url to visited list
+        alt Not Visited
+          URLs->>URLs: Add to visited list
+          URLs->>Orch: true
+        else Visited
+          URLs->>Orch: false
+        end
+
         Orch->>Log: Log crawler data (Url Visited, Links Found, Hash, Crawler Name)
         Orch->>URLs: Add links found by crawler
 
-
-
-        loop Each discovered link
-            URLs->>URLs: Skip if already visited
-            URLs->>URLs: Check allowed hostname
-            URLs->>URLs: Check if already queued
-            alt Valid host and not queued
-                URLs->>URLs: Add to urlPool
-            else Invalid host or already queued
-                URLs->>URLs: Do not add
-            end
-        end
-
-        alt One or more links added
+        loop For each discovered link
+          alt Valid host and not queued
             URLs->>URLs: Reset noNewAdditionCounter
-            URLs-->>Orch: return true
-        else No links added
+            URLs->>URLs: Add to urlPool
+            URLs-->>Orch: return: true
+          else Invalid host or already queued
             URLs->>URLs: Increment noNewAdditionCounter
             URLs->>URLs: Set halt flag at noNewLinkLimit
-            URLs-->>Orch: return false
+            URLs-->>Orch: return: false
+          end
+
+
+          %% alt One or more links added
+          %%   URLs->>URLs: Reset noNewAdditionCounter
+          %%   URLs-->>Orch: return true
+          %% else No links added
+          %%   URLs->>URLs: Increment noNewAdditionCounter
+          %%   URLs->>URLs: Set halt flag at noNewLinkLimit
+          %%   URLs-->>Orch: return false
+          %% end
+
         end
 
         Orch->>File: Append report and linksAdded to crawlLog
 
-        Orch->>URLs: Add visited url
-        alt Link not visited, added
-            URLs-->>Orch: return true
-        else Link visited, not added
-            URLs-->>Orch: return false
-        end
 
         Orch->>Content: addPageHash URL and hash
-        Content->>Content: Validate URL string and finite numeric hash
-        Content->>Content: Check for duplicate hash
-        alt Valid data and new hash
+        loop For each page hash
+          Content->>Content: Validate URL string and finite numeric hash
+          Content->>Content: Check for duplicate hash
+          alt Valid data and new hash
             Content->>Content: Store URL and hash
             Content->>Content: Reset noNewAdditionCounter
             Content-->>Orch: return true
-        else Invalid data or duplicate hash
+          else Invalid data or duplicate hash
             Content->>Content: Increment noNewAdditionCounter
             Content->>Content: Set halt flag at noNewLinkLimit
             Content-->>Orch: return false
+          end
         end
 
       else Fetch fails
@@ -119,11 +123,11 @@ sequenceDiagram
         Orch->>Orch: Keep crawler out of idle pool
       end
 
-      alt No active tasks remain
-        Orch->>Orch: Exit main run loop
-      else Active tasks remain
+      alt Active tasks remain
         Orch->>Orch: Await Promise.race activeTasks
         Orch->>Orch: Resume loop when first task settles
+      else No active tasks remain
+        Orch->>Orch: Exit main run loop
       end
     end
 
