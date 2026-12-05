@@ -1,5 +1,5 @@
 import { writeFile } from "node:fs/promises";
-import type { CrawlerReport, Config } from "@/types";
+import type { Config } from "@/types";
 import { Scheduler } from "@/scheduler";
 import { checkEndConditions, logExitConditions } from "./functions";
 

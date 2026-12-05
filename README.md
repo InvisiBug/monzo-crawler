@@ -50,9 +50,9 @@ See "Scripts" section for commands
 
 # Exit conditions
 * Total pages crawled
-* Pages crawled by crawler
+* Individual "Crawler" page limit
 * Number of tries between url store updates (prevents the system from running after so many "non additions")
-* Number of tries between content store updates (prevents the system from running after so many "non additions")
+* Number of tries between content store updates (same reasoning as the url store)
 
 # Diagrams
 <details>

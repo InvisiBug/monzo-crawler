@@ -1,0 +1,43 @@
+C4Component
+title Monzo Crawler — Component Diagram
+
+Container_Boundary(app, "Monzo Crawler (Node.js / TypeScript)") {
+    Component(entry, "Application Entry Point", "src/index.ts", "Loads configuration and starts the orchestrator.")
+    Component(orchestrator, "Orchestrator", "src/orchestrator/index.ts", "Runs the crawl loop, checks stop conditions, waits for tasks, and writes the crawl log.")
+    Component(orchestratorFunctions, "Orchestration Helpers", "src/orchestrator/functions.ts", "Evaluates end conditions and reports why crawling has stopped.")
+    Component(scheduler, "Scheduler", "src/scheduler/index.ts", "Owns stores and crawlers; assigns URLs and tracks active and idle crawlers.")
+    Component(schedulerFunctions, "Scheduler Helpers", "src/scheduler/functions.ts", "Handles failed URLs, successful crawl results, and idle-crawler logging.")
+    Component(crawler, "Crawler", "src/crawler/index.ts", "Fetches a page, extracts links, generates a hash, and reports completion.")
+    Component(crawlerFunctions, "Page Processing", "src/crawler/functions.ts", "Fetches HTML, normalizes and extracts links, and computes page hashes.")
+    Component(urlStore, "URL Store", "src/urlStore/index.ts", "Maintains the pending URL pool, visited URLs, and no-new-links stop state.")
+    Component(urlFunctions, "URL Helpers", "src/urlStore/functions.ts", "Validates, filters, and deduplicates discovered URLs.")
+    Component(contentStore, "Content Store", "src/contentStore/index.ts", "Stores unique page hashes and tracks its no-new-content stop state.")
+    Component(configuration, "Configuration", "src/config.ts", "Provides the crawl URL and crawler, page, retry, and stop-limit options.")
+}
+
+System_Ext(targetSite, "Target Website", "Website pages fetched by the crawlers.")
+ContainerDb_Ext(crawlLog, "crawl-log.json", "JSON file", "Crawl reports written when the orchestrator finishes.")
+
+Rel(entry, configuration, "Loads")
+Rel(entry, orchestrator, "Creates and starts")
+Rel(orchestrator, scheduler, "Creates, schedules crawlers, and reads crawl state")
+Rel(orchestrator, orchestratorFunctions, "Checks stop conditions and logs exit conditions")
+Rel(orchestrator, crawlLog, "Writes crawl reports at completion")
+
+Rel(scheduler, configuration, "Uses crawl and retry limits")
+Rel(scheduler, crawler, "Assigns URLs to")
+Rel(scheduler, urlStore, "Gets pending URLs and checks visited URLs")
+Rel(scheduler, contentStore, "Checks content stop condition")
+Rel(scheduler, schedulerFunctions, "Delegates crawl-result and retry handling")
+
+Rel(crawler, crawlerFunctions, "Uses to fetch and process pages")
+Rel(crawler, targetSite, "Requests pages", "HTTP(S)")
+Rel(crawler, schedulerFunctions, "Reports successful crawl via callback")
+Rel(crawler, configuration, "Uses per-crawler page limit")
+
+Rel(schedulerFunctions, urlStore, "Marks visited URLs and adds discovered or retry URLs")
+Rel(schedulerFunctions, contentStore, "Stores page hashes")
+Rel(schedulerFunctions, configuration, "Reads retry limit")
+Rel(urlStore, urlFunctions, "Uses to validate and deduplicate URLs")
+Rel(urlStore, configuration, "Reads no-new-link limit")
+Rel(contentStore, configuration, "Reads no-new-content limit")

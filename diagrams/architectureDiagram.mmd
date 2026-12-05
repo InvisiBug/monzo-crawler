@@ -1,0 +1,38 @@
+---
+config:
+  architecture:
+    randomize: true
+---
+
+architecture-beta
+    group crawler_app(server)[Web Crawler]
+    group external(cloud)[External Systems]
+    group sources(cloud)[Data Stores]
+
+    service entry(server)[Entry Point] in crawler_app
+    service config(disk)[Configuration] in crawler_app
+    service orchestrator(server)[Orchestrator] in crawler_app
+    service crawl_log(disk)[crawl-log.json] in crawler_app
+    service scheduler(server)[Scheduler] in crawler_app
+    service workers(server)[Crawler Workers] in crawler_app
+    service target_site(internet)[Target Website] in external
+    service url_store(database)[URL Store] in sources
+    service content_store(database)[Content Store] in sources
+
+    entry:R --> L:orchestrator
+
+    config:B --> T:orchestrator
+    orchestrator:R --> L:scheduler
+    orchestrator:B --> T:crawl_log
+
+    scheduler:T --> B:content_store
+
+    content_store:B --> T:scheduler
+    scheduler:R --> L:workers
+    workers:L --> R:scheduler
+
+    scheduler:T --> B:url_store
+    url_store:B --> T:scheduler
+
+    workers:R --> L:target_site
+
