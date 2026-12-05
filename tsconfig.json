@@ -33,5 +33,5 @@
   // Do not forget to `yarn add tsconfig-paths`
   "require": ["tsconfig-paths/register"]
   },
-  "include": ["src",],
+  "include": ["src", "src/orchestrator/.ts",],
 }

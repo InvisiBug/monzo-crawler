@@ -1,4 +1,4 @@
-import { Orchestrator } from "./orchestrator/index";
+import { Orchestrator } from "./orchestrator";
 import { config } from "./config";
 
 const orchestrator = new Orchestrator(config.crawlURL, config);

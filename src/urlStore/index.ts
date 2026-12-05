@@ -3,7 +3,7 @@ import type { Config } from "@/types";
 
 export class URLStore {
   private urlPool: string[] = [];
-  private visitedUrls: string[] = [];
+  private visitedUrls: string[] = ["https://crawler-test.com/mobile/separate_desktop"];
   private hostname: string;
   private noNewAdditionCounter = 0;
   private haltedDueToNoNewAdditions = false;
@@ -70,7 +70,7 @@ export class URLStore {
       let linksAddedToPool = false;
 
       for (const url of urls) {
-        if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
+        // if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
 
         const urlAdded = urlSeen(this.urlPool, url, this.hostname); // Add the new url (Returns true if added)
 

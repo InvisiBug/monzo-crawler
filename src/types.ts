@@ -1,8 +1,23 @@
 import { config } from "@/config";
+import { Scheduler as scheduler } from "./scheduler";
+import { Crawler as crawler } from "./crawler";
+import { ContentStore as contentStore } from "./contentStore";
+import { URLStore as urlStore } from "@/urlStore";
+
+export type Scheduler = scheduler;
+export type Crawler = crawler;
+export type ContentStore = contentStore;
+export type URLStore = urlStore;
 
 export type CrawlerReport = CrawlData & {
   crawlerName: string;
 };
+
+export type CrawlLog = CrawlerReport & { linksAdded: boolean };
+
+export type URLRetries = Map<string, number>;
+export type IdleCrawlers = Set<Crawler>;
+export type ActiveCrawlers = Set<Promise<void>>;
 
 export type CrawlData = {
   crawledUrl: string;
@@ -16,4 +31,9 @@ export type Config = typeof config;
 export type PageHashEntry = {
   crawledUrl: string;
   hash: number;
+};
+
+export type CrawlFailure = {
+  code: string;
+  status?: number;
 };

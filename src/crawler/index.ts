@@ -1,5 +1,5 @@
 import { fetchPage, extractUrlsFromHtml, generatePageHash } from "./functions";
-import type { Config, CrawlerFinished } from "@/types";
+import type { Config, CrawlerFinished, CrawlFailure } from "@/types";
 
 export class Crawler {
   private config: Config;
@@ -23,7 +23,7 @@ export class Crawler {
     return this.pageLimitReached;
   }
 
-  public crawl = async (pageToCrawl: string): Promise<boolean> => {
+  public crawl = async (pageToCrawl: string): Promise<CrawlFailure | undefined> => {
     try {
       if (this.debugLog) console.debug(`🧔 Crawler ${this.name} Crawling page: ${pageToCrawl}`);
       // console.log(this.crawlsUndertaken);
@@ -46,10 +46,17 @@ export class Crawler {
         urlsFound: urlsFoundOnPage,
         hash: pageHash,
       });
-      return true;
     } catch (e) {
-      console.log(e);
-      return false;
+      // console.log(e);
+
+      const error = e as {
+        code?: unknown;
+        response?: { status?: unknown };
+      };
+      const code = typeof error.code === "string" ? error.code : "UNKNOWN_ERROR";
+      const status = typeof error.response?.status === "number" ? error.response.status : undefined;
+
+      return status === undefined ? { code } : { code, status };
     }
   };
 }
