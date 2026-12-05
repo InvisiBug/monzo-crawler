@@ -4,9 +4,10 @@
   "version": "0.0.0",
   "scripts": {
     "dev": "nodemon --exec tsx ./src/index.ts",
-    "build": "tsc && tsc-alias",
+    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
     "test": "jest --watchAll=false",
     "test-build": "jest && tsc && tsc-alias && rm -rf ./dist",
+    "clean": "rm -rf ./dist && rm -rf ./node_modules && yarn install",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,json}\"",
     "up": "docker compose up -d --build",
     "down": "docker compose down"
@@ -16,17 +17,17 @@
     "@zerollup/ts-transform-paths": "^1.7.18",
     "axios": "^1.22.0",
     "cheerio": "^1.2.0",
-    "cherio": "^1.0.0-rc.2",
     "nodemon": "^3.1.14",
     "prettier": "^3.10.1",
     "ts-node": "^10.9.2",
     "tsc-alias": "^1.9.12",
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.23.15",
-    "ttsc": "^0.39.1",
     "typescript": "^7.0.2"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@zerollup/ts-transform-paths": "^1.7.18",
     "@babel/core": "^7.0.0",
     "@babel/preset-env": "^7.0.0",
     "@babel/preset-typescript": "^7.0.0",

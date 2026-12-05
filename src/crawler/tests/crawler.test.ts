@@ -14,8 +14,8 @@ describe("Crawler", () => {
   const config: Config = {
     crawlURL: "https://crawlme.monzo.com/index.html",
     options: {
-      totalSystemDepth: 10,
-      crawlerDepth: 2,
+      totalMaxPages: 10,
+      maxPagesPerCrawler: 2,
       crawlerAssignmentDelay: 500,
       noNewLinkLimit: 150,
     },

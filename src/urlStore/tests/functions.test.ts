@@ -7,25 +7,25 @@ describe("urlSeen", () => {
   it("returns false if the url isn't valid", () => {
     const url = "https://someurl.com";
 
-    const validURLs = ["https://crawlme.monzo.com/about.html"];
+    const urlPool = ["https://crawlme.monzo.com/about.html"];
 
-    expect(urlSeen(validURLs, url, hostname)).toBeFalsy();
+    expect(urlSeen(urlPool, url, hostname)).toBeFalsy();
   });
 
   it("returns true if the url is valid and hasn't been visited", () => {
     const url = "https://crawlme.monzo.com/index.html";
 
-    const validURLs = ["https://crawlme.monzo.com/about.html"];
+    const urlPool = ["https://crawlme.monzo.com/about.html"];
 
-    expect(urlSeen(validURLs, url, hostname)).toBeTruthy();
+    expect(urlSeen(urlPool, url, hostname)).toBeTruthy();
   });
 
   it("returns false if the url is valid and has been visited", () => {
     const url = "https://crawlme.monzo.com/index.html";
 
-    const validURLs = ["https://crawlme.monzo.com/index.html"];
+    const urlPool = ["https://crawlme.monzo.com/index.html"];
 
-    expect(urlSeen(validURLs, url, hostname)).toBeFalsy();
+    expect(urlSeen(urlPool, url, hostname)).toBeFalsy();
   });
 });
 

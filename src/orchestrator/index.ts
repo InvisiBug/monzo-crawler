@@ -10,13 +10,14 @@ export class Orchestrator {
   private name = "Royal Court of Princess Donut";
   private readonly urlStore: URLStore;
   private readonly contentStore: ContentStore;
-  private readonly crawlers: Crawler[] = [];
+  private startTime = performance.now();
+
   private readonly config: Config;
 
-  private activeTasks = new Set<Promise<void>>();
+  private activeCrawlers = new Set<Promise<void>>();
   private idleCrawlers: Crawler[] = [];
 
-  private debugLogs = false;
+  private debugLogs = true;
   private appLogs = true;
   private exitConditionLogs = true;
 
@@ -28,56 +29,49 @@ export class Orchestrator {
     this.contentStore = new ContentStore(config);
     this.config = config;
 
-    // Instantiate crawlers based on list of names
     for (const name of crawlerNames) {
-      this.crawlers.push(new Crawler(name, config, this.crawlerFinished));
+      this.idleCrawlers.push(new Crawler(name, config, this.crawlerFinished)); // Instantiate crawlers based on list of names
     }
-
-    // Add all crawlers to idle crawlers pool
-    this.idleCrawlers = [...this.crawlers];
   }
 
   public async run(): Promise<void> {
-    if (this.debugLogs) this.logIdleCrawlers();
-
     while (true) {
       if (this.exitConditionLogs) this.logExitConditions();
 
-      while (
-        //* End condition checks
-        this.idleCrawlers.length > 0 &&
-        this.urlStore.getValidUrls().length > 0 &&
-        !this.urlStore.noNewAdditionLimitReached() &&
-        !this.contentStore.noNewAdditionLimitReached() &&
-        this.pagesCrawled + this.activeTasks.size < this.config.options.totalSystemDepth
-      ) {
+      // Assign crawlers URLs while the end conditions havent been met
+      while (!this.checkEndConditions()) {
         if (this.debugLogs) this.logIdleCrawlers();
-        await delay(this.config.options.crawlerAssignmentDelay); // pause for 1 second
+        await delay(this.config.options.crawlerAssignmentDelay); // TODO: (tidy-up) Remove pause for 1 second
 
-        //* Crawler assignments
-        const val = this.urlAssigner();
-        if (val) continue;
+        if (this.crawlerScheduler()) continue; // Skips url if already known
       }
 
-      if (this.activeTasks.size === 0) break;
-
-      if (this.urlStore.getValidUrls().length === 0 && this.activeTasks.size === 0) {
-        if (this.debugLogs) console.log("No URLs left to crawl");
-        break;
+      if (this.activeCrawlers.size === 0) {
+        if (this.debugLogs) console.log("🏰 No active crawlers, collapse the dungeon 🏰");
+        break; // End the program loop when there are no more workers active
       }
 
-      await Promise.race(this.activeTasks);
+      await Promise.race(this.activeCrawlers);
     }
 
     // this.urlStore.logStore();
 
     await writeFile("crawl-log.json", JSON.stringify(this.crawlLog, null, 2), "utf8");
+    // console.log(this.urlStore.mergeUrlLists());
+
+    const endTime = performance.now();
+    console.log((endTime - this.startTime) / 1000, "seconds");
   }
 
-  private readonly urlAssigner = () => {
+  private readonly crawlerScheduler = () => {
     const crawler = this.idleCrawlers.shift()!; // Take a crawler (First on the list)
 
     const url = this.urlStore.takeNextUrl(); // Take a URL
+
+    // if (this.debugLogs) console.log(`Selected ${url} from ${this.urlStore.geturlPool()}`);
+    if (this.debugLogs) console.log(`Visited URLs: ${this.urlStore.getVisitedUrls().length}`);
+
+    if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
 
     // Check to see if url is known, if so add crawler back into the pool
     if (this.urlStore.hasVisitedURL(url)) {
@@ -87,10 +81,8 @@ export class Orchestrator {
       // continue;
     }
 
-    if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
-
     const task = crawler.crawl(url).finally(() => {
-      this.activeTasks.delete(task);
+      this.activeCrawlers.delete(task);
 
       // Add back to idle crawlers if the page limit hasnt been reached
       if (!crawler.getPageLimitReached()) {
@@ -98,27 +90,51 @@ export class Orchestrator {
       }
     });
 
-    this.activeTasks.add(task);
-    if (this.debugLogs) this.idleCrawlers.forEach((crawler) => console.log("🛏️ ", crawler.name));
+    this.activeCrawlers.add(task);
   };
 
   private readonly crawlerFinished = async (crawlData: CrawlerReport): Promise<void> => {
     this.pagesCrawled++;
 
+    await this.urlStore.addVisitedURL(crawlData.crawledUrl); // Add to visited first to prevent the original URL being added to the pool
+
     if (this.appLogs) console.log("Crawl Finished", crawlData);
     const linksAdded = await this.urlStore.addUrls(crawlData.urlsFound, false);
     this.crawlLog.push({ ...crawlData, linksAdded });
 
-    await this.urlStore.addVisitedURL(crawlData.crawledUrl);
     this.contentStore.addPageHash({ crawledUrl: crawlData.crawledUrl, hash: crawlData.hash });
   };
 
+  private checkEndConditions = () => {
+    const numIdleCrawlers = this.idleCrawlers.length;
+    const numUrls = this.urlStore.getUrlPool().length;
+    const urlNoAdditionLimit = this.urlStore.noNewAdditionLimitReached();
+    const contentNoAdditionLimit = this.contentStore.noNewAdditionLimitReached();
+    const pagesCrawledLimit = this.pagesCrawled + this.activeCrawlers.size >= this.config.options.totalMaxPages;
+
+    console.log("🚀 ~ Orchestrator ~ end:", {
+      numIdleCrawlers,
+      numUrls,
+      urlNoAdditionLimit,
+      contentNoAdditionLimit,
+      pagesCrawledLimit,
+    });
+
+    return !(numIdleCrawlers && numUrls && !urlNoAdditionLimit && !contentNoAdditionLimit && !pagesCrawledLimit) as boolean;
+  };
+
   private logExitConditions = () => {
-    if (this.idleCrawlers.length <= 0 && this.exitConditionLogs) console.log("⚠️  No idle crawlers, wait for one to become available");
-    if (this.urlStore.getValidUrls().length <= 0 && this.exitConditionLogs) console.log("⚠️  No URLs left");
-    if (this.urlStore.noNewAdditionLimitReached() && this.exitConditionLogs) console.log("⚠️  URL store no addition limit reached");
-    if (this.contentStore.noNewAdditionLimitReached() && this.exitConditionLogs) console.log("⚠️  Content store no addition limit reached");
-    if (this.pagesCrawled >= this.config.options.totalSystemDepth) console.log("⚠️  Total page crawled limit reached");
+    const numIdleCrawlers = this.idleCrawlers.length;
+    const numUrls = this.urlStore.getUrlPool().length;
+    const noUrlUpdateLimit = this.urlStore.noNewAdditionLimitReached();
+    const noContentUpdateLimit = this.contentStore.noNewAdditionLimitReached();
+    const pagesCrawledLimit = this.pagesCrawled >= this.config.options.totalMaxPages;
+
+    if (numIdleCrawlers <= 0) console.log("⚠️  No idle crawlers, wait for one to become available");
+    if (numUrls <= 0) console.log("⚠️  No URLs left");
+    if (noUrlUpdateLimit) console.log("⚠️  URL store no addition limit reached, not assigning any more crawlers");
+    if (noContentUpdateLimit) console.log("⚠️  Content store no addition limit reached");
+    if (pagesCrawledLimit) console.log("⚠️  Total page crawled limit reached");
   };
 
   private logIdleCrawlers = () => {

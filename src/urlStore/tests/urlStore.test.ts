@@ -9,8 +9,8 @@ describe("URLStore", () => {
   const config: Config = {
     crawlURL: startingUrl,
     options: {
-      totalSystemDepth: 10,
-      crawlerDepth: 100,
+      totalMaxPages: 10,
+      maxPagesPerCrawler: 100,
       crawlerAssignmentDelay: 500,
       noNewLinkLimit: 150,
     },
@@ -19,7 +19,7 @@ describe("URLStore", () => {
   it("loads the starting URL", () => {
     const queue = new URLStore(startingUrl, config);
 
-    expect(queue.getValidUrls()).toEqual([startingUrl]);
+    expect(queue.geturlPool()).toEqual([startingUrl]);
   });
 
   it("adds adds a new url", async () => {
@@ -27,7 +27,7 @@ describe("URLStore", () => {
 
     queue.addUrls([discoveredUrl]);
 
-    expect(queue.getValidUrls()).toStrictEqual([startingUrl, discoveredUrl]);
+    expect(queue.geturlPool()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("adds a new url only once", async () => {
@@ -35,7 +35,7 @@ describe("URLStore", () => {
 
     queue.addUrls([discoveredUrl, discoveredUrl]);
 
-    expect(queue.getValidUrls()).toStrictEqual([startingUrl, discoveredUrl]);
+    expect(queue.geturlPool()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("rejects URLs from another host", () => {
@@ -43,7 +43,7 @@ describe("URLStore", () => {
 
     queue.addUrls(["https://example.com/page.html", "https://facebook.com", "https://instagram.com"]);
 
-    expect(queue.getValidUrls()).toStrictEqual([startingUrl]);
+    expect(queue.geturlPool()).toStrictEqual([startingUrl]);
   });
 
   it("rejects URLs from another host but allows a url from the correct host through", () => {
@@ -51,7 +51,7 @@ describe("URLStore", () => {
 
     queue.addUrls(["https://example.com/page.html", "https://facebook.com", "https://instagram.com", discoveredUrl]);
 
-    expect(queue.getValidUrls()).toStrictEqual([startingUrl, discoveredUrl]);
+    expect(queue.geturlPool()).toStrictEqual([startingUrl, discoveredUrl]);
   });
 
   it("sets the halted state after enough `add` calls add no new URLs", async () => {
@@ -98,9 +98,9 @@ describe("URLStore", () => {
     queue.addUrls([firstDiscoveredUrl, secondDiscoveredUrl]);
 
     expect(queue.takeNextUrl()).toBe(startingUrl);
-    expect(queue.getValidUrls()).toStrictEqual([firstDiscoveredUrl, secondDiscoveredUrl]);
+    expect(queue.geturlPool()).toStrictEqual([firstDiscoveredUrl, secondDiscoveredUrl]);
 
     expect(queue.takeNextUrl()).toBe(firstDiscoveredUrl);
-    expect(queue.getValidUrls()).toStrictEqual([secondDiscoveredUrl]);
+    expect(queue.geturlPool()).toStrictEqual([secondDiscoveredUrl]);
   });
 });

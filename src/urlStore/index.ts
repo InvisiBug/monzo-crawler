@@ -2,7 +2,7 @@ import { urlSeen } from "./functions";
 import type { Config } from "@/types";
 
 export class URLStore {
-  private validUrls: string[] = [];
+  private urlPool: string[] = [];
   private visitedUrls: string[] = [];
   private hostname: string;
   private noNewAdditionCounter = 0;
@@ -10,13 +10,13 @@ export class URLStore {
   private config: Config;
 
   public constructor(crawlURL: string, config: Config) {
-    this.validUrls.push(crawlURL);
+    this.urlPool.push(crawlURL);
     this.hostname = new URL(crawlURL).hostname;
     this.config = config;
   }
 
-  public getValidUrls(): string[] {
-    return this.validUrls;
+  public getUrlPool(): string[] {
+    return this.urlPool;
   }
 
   public getVisitedUrls(): string[] {
@@ -27,8 +27,12 @@ export class URLStore {
     return this.visitedUrls.includes(url);
   }
 
+  public mergeUrlLists(): string[] {
+    return [...new Set([...this.urlPool, ...this.visitedUrls])];
+  }
+
   public takeNextUrl(): string {
-    const url = this.validUrls.shift();
+    const url = this.urlPool.shift();
     if (url === undefined) {
       throw new Error("Cannot take a URL from an empty queue");
     }
@@ -36,7 +40,7 @@ export class URLStore {
   }
 
   public takeRandomUrl(): string {
-    const [url] = this.validUrls.splice(Math.floor(Math.random() * this.validUrls.length), 1);
+    const [url] = this.urlPool.splice(Math.floor(Math.random() * this.urlPool.length), 1);
     return url!;
   }
 
@@ -68,7 +72,7 @@ export class URLStore {
       for (const url of urls) {
         if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
 
-        const urlAdded = urlSeen(this.validUrls, url, this.hostname); // Add the new url (Returns true if added)
+        const urlAdded = urlSeen(this.urlPool, url, this.hostname); // Add the new url (Returns true if added)
 
         if (urlAdded) {
           linksAddedToPool = true;
@@ -100,7 +104,7 @@ export class URLStore {
 
   public logStore = () => {
     console.log("\n\x1b[35mURL Store:\x1b[0m", {
-      validURLs: this.validUrls,
+      urlPool: this.urlPool,
       visitedURLs: this.visitedUrls,
     });
   };

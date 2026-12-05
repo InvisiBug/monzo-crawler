@@ -1,8 +1,8 @@
 // TODO: add different error types for "not in domain", "already seen" and "bad url"
-export const urlSeen = (validUrls: string[], url: string, hostname: string): boolean => {
+export const urlSeen = (urlPool: string[], url: string, hostname: string): boolean => {
   try {
-    if (isValidUrl(url, hostname) && !validUrls.includes(url)) {
-      validUrls.push(url);
+    if (isValidUrl(url, hostname) && !urlPool.includes(url)) {
+      urlPool.push(url);
       return true;
     } else {
       // URL already exists

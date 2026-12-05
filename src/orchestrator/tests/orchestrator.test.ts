@@ -14,7 +14,7 @@ describe("Orchestrator", () => {
     const config: Config = {
       ...defaultConfig,
       crawlURL: crawlUrl,
-      options: { ...defaultConfig.options, crawlerAssignmentDelay: 0, totalSystemDepth: 3 },
+      options: { ...defaultConfig.options, crawlerAssignmentDelay: 0, totalMaxPages: 3 },
     };
 
     const response = {

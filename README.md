@@ -22,8 +22,8 @@ Step 2: Configure the config found at [./src/config.ts](https://github.com/Invis
 {
   crawlURL: "https://crawlme.monzo.com/index.html",
   options: {
-    totalSystemDepth: 10, // How many total pages will the system look at
-    crawlerDepth: 100, // How many pages each crawler will look at before stopping
+    totalMaxPages: 10, // How many total pages will the system look at
+    maxPagesPerCrawler: 100, // How many pages each crawler will look at before stopping
     crawlerAssignmentDelay: 0, // Ho long to wait before assigning a page to a crawler
     noNewLinkLimit: 150, // How many times will the URL store tolerate no new links before stopping everything
   },
@@ -43,6 +43,7 @@ See "Scripts" section for commands
 | build      | Builds the app after checking for typescript errors                |
 | test       | Runs the unit tests                                                |
 | test-build | Runs the tests and builds the app, then delets the resulting build |
+| clean      | Removes dist and node_modules folder then installs everything again|
 | format     | Formats all files with prettier                                    |
 | up         | Brings up the app in a docker container via compose                |
 | down       | Destroys the apps docker container                                 |

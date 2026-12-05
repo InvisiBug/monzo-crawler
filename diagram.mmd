@@ -45,11 +45,11 @@ sequenceDiagram
         Worker->>Worker: Extract and normalize links
         Worker->>Worker: Generate page hash
         Worker->>Worker: Increment crawlsUndertaken
-        Worker->>Worker: Compare crawlsUndertaken with crawlerDepth
+        Worker->>Worker: Compare crawlsUndertaken with maxPagesPerCrawler
 
-        alt Crawler reached crawlerDepth
+        alt Crawler reached maxPagesPerCrawler
             Worker->>Worker: Set pageLimitReached true
-        else Crawler is under crawlerDepth
+        else Crawler is under maxPagesPerCrawler
             Worker->>Worker: Keep pageLimitReached false
         end
 
@@ -66,7 +66,7 @@ sequenceDiagram
             URLs->>URLs: Check allowed hostname
             URLs->>URLs: Check if already queued
             alt Valid host and not queued
-                URLs->>URLs: Add to validUrls
+                URLs->>URLs: Add to urlPool
             else Invalid host or already queued
                 URLs->>URLs: Do not add
             end
@@ -113,9 +113,9 @@ sequenceDiagram
       Orch->>Orch: Remove promise from activeTasks
       Orch->>Worker: getPageLimitReached()
       Worker-->>Orch: Page-limit status
-      alt Crawler is under crawlerDepth
+      alt Crawler is under maxPagesPerCrawler
         Orch->>Orch: Return crawler to idle pool
-      else Crawler reached crawlerDepth
+      else Crawler reached maxPagesPerCrawler
         Orch->>Orch: Keep crawler out of idle pool
       end
 

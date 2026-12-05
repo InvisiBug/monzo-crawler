@@ -38,7 +38,7 @@ export class Crawler {
       if (this.debugLog) console.log(`🧔 ~ Crawler \x1b[36m${this.name}\x1b[0m finished ~ crawlsUndertaken:`, this.crawlsUndertaken);
 
       //* Craw limit reached check
-      if (this.crawlsUndertaken >= this.config.options.crawlerDepth) this.pageLimitReached = true;
+      if (this.crawlsUndertaken >= this.config.options.maxPagesPerCrawler) this.pageLimitReached = true;
 
       await this.crawlerFinished({
         crawlerName: this.name,
