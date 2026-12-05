@@ -18,6 +18,7 @@ describe("Crawler", () => {
       maxPagesPerCrawler: 2,
       crawlerAssignmentDelay: 500,
       noNewLinkLimit: 150,
+      maxCrawlAttemptsPerUrl: 3,
     },
   };
 

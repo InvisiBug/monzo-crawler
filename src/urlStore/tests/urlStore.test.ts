@@ -13,6 +13,7 @@ describe("URLStore", () => {
       maxPagesPerCrawler: 100,
       crawlerAssignmentDelay: 500,
       noNewLinkLimit: 150,
+      maxCrawlAttemptsPerUrl: 3,
     },
   };
 

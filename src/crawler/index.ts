@@ -23,7 +23,7 @@ export class Crawler {
     return this.pageLimitReached;
   }
 
-  public crawl = async (pageToCrawl: string) => {
+  public crawl = async (pageToCrawl: string): Promise<boolean> => {
     try {
       if (this.debugLog) console.debug(`🧔 Crawler ${this.name} Crawling page: ${pageToCrawl}`);
       // console.log(this.crawlsUndertaken);
@@ -46,8 +46,10 @@ export class Crawler {
         urlsFound: urlsFoundOnPage,
         hash: pageHash,
       });
+      return true;
     } catch (e) {
       console.log(e);
+      return false;
     }
   };
 }

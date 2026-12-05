@@ -5,6 +5,7 @@ import type { CrawlerReport, Config } from "@/types";
 import { URLStore } from "@/urlStore/index";
 
 const crawlerNames = ["Carl", "Donut", "Mordecai", "Mongo", "Katia", "Sir Rendlegore"];
+// const crawlerNames = Array.from({ length: 700 }, (_, i) => String(i));
 
 export class Orchestrator {
   private name = "Royal Court of Princess Donut";
@@ -16,10 +17,11 @@ export class Orchestrator {
 
   private activeCrawlers = new Set<Promise<void>>();
   private idleCrawlers: Crawler[] = [];
+  private crawlAttempts = new Map<string, number>();
 
-  private debugLogs = true;
+  private debugLogs = false;
   private appLogs = true;
-  private exitConditionLogs = true;
+  private exitConditionLogs = false;
 
   public crawlLog: (CrawlerReport & { linksAdded: boolean })[] = [];
   private pagesCrawled = 0;
@@ -98,14 +100,36 @@ export class Orchestrator {
       // continue;
     }
 
-    const task = crawler.crawl(url).finally(() => {
-      this.activeCrawlers.delete(task);
+    const task = crawler
+      .crawl(url)
+      .then(async (succeeded) => {
+        if (!succeeded) {
+          const attempts = (this.crawlAttempts.get(url) ?? 0) + 1;
+          this.crawlAttempts.set(url, attempts);
 
-      // Add back to idle crawlers if the page limit hasnt been reached
-      if (!crawler.getPageLimitReached()) {
-        this.idleCrawlers.push(crawler);
-      }
-    });
+          // If attempt limit hasnt been reached add the url back into the pool otherwise drop the url
+          if (attempts < this.config.options.maxCrawlAttemptsPerUrl) {
+            await this.urlStore.addUrls([url]);
+            if (this.debugLogs) console.log(`Retrying ${url} (attempt ${attempts + 1}/${this.config.options.maxCrawlAttemptsPerUrl})`);
+          } else {
+            if (this.debugLogs) console.warn(`Dropping ${url} after ${attempts} failed crawl attempts`);
+          }
+        } else {
+          this.crawlAttempts.delete(url);
+        }
+      })
+      .finally(() => {
+        this.activeCrawlers.delete(task);
+
+        // Add back to idle crawlers if the page limit hasnt been reached
+        if (!crawler.getPageLimitReached()) {
+          this.idleCrawlers.push(crawler);
+
+          return;
+        }
+
+        if (this.debugLogs) console.log(`🧔 Crawler ${crawler.name} Pagelimit reached`);
+      });
 
     this.activeCrawlers.add(task);
   };
@@ -145,13 +169,14 @@ export class Orchestrator {
     const contentNoAdditionLimit = this.contentStore.noNewAdditionLimitReached();
     const pagesCrawledLimit = this.pagesCrawled + this.activeCrawlers.size >= this.config.options.totalMaxPages;
 
-    console.log("🚀 ~ Orchestrator ~ end:", {
-      numIdleCrawlers,
-      numUrls,
-      urlNoAdditionLimit,
-      contentNoAdditionLimit,
-      pagesCrawledLimit,
-    });
+    if (this.debugLogs)
+      console.log("🚀 ~ Orchestrator ~ end:", {
+        numIdleCrawlers,
+        numUrls,
+        urlNoAdditionLimit,
+        contentNoAdditionLimit,
+        pagesCrawledLimit,
+      });
 
     return !(numIdleCrawlers && numUrls && !urlNoAdditionLimit && !contentNoAdditionLimit && !pagesCrawledLimit) as boolean;
   };
