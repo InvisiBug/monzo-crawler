@@ -14,6 +14,9 @@ export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLo
   const contentNoAdditionLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled + scheduler.activeCrawlers.size >= config.options.totalMaxPages;
 
+  // Not used to determine exit conditions, here for logging
+  const numVisitedUrls = scheduler.urlStore.getVisitedUrlCount();
+
   const assignNewCrawler =
     numIdleCrawlers > 0 &&
     numUrls > 0 &&
@@ -26,6 +29,7 @@ export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLo
       numIdleCrawlers,
       numUrls,
       numRetryURLs,
+      numVisitedUrls,
       urlNoAdditionLimit,
       contentNoAdditionLimit,
       pagesCrawledLimit,

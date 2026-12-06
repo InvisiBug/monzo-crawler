@@ -24,17 +24,17 @@ export class URLStore {
     return [...this.retryPool, ...this.urlPool];
   }
 
-  public getRetryPool(): string[] {
-    return [...this.retryPool];
-  }
-
-  public hasRetryUrls(): boolean {
-    return this.retryPool.size > 0;
-  }
+  // public getRetryPool(): string[] {
+  //   return [...this.retryPool];
+  // }
 
   public getVisitedUrls(): string[] {
     return [...this.visitedUrls];
   }
+
+  // public hasRetryUrls(): boolean {
+  //   return this.retryPool.size > 0;
+  // }
 
   public hasVisitedUrl(url: string): boolean {
     return this.visitedUrls.has(url);
@@ -50,6 +50,10 @@ export class URLStore {
 
   public getRetryUrlCount(): number {
     return this.retryPool.size;
+  }
+
+  public getVisitedUrlCount(): number {
+    return this.visitedUrls.size;
   }
 
   public takeNextUrl(): string {
@@ -100,7 +104,7 @@ export class URLStore {
     this.failedUrls.add(url);
   }
 
-  /** Queues a retry without changing the new-discovery counter. */
+  /**  */
   public addRetryUrl(url: string): boolean {
     if (this.visitedUrls.has(url) || this.inFlightUrls.has(url) || this.failedUrls.has(url) || this.urlPool.has(url) || this.retryPool.has(url)) {
       return false;

@@ -25,7 +25,7 @@ export class Orchestrator {
   */
   public async run(): Promise<void> {
     while (true) {
-      // Assign crawlers URLs while the end conditions haven't been met
+      // Runs the scheduler while the end conditions haven't been met
       while (canScheduleCrawler(this.scheduler, this.config, this.debugLogs)) {
         if (this.debugLogs) this.scheduler.logIdleCrawlers();
         await delay(this.config.options.crawlerAssignmentDelay); // TODO: (tidy-up) Remove pause for 1 second

@@ -66,6 +66,7 @@ export class Scheduler {
 
     this.idleCrawlers.delete(crawler);
 
+    if (this.debugLogs) console.log("➡️  from", `\x1b[36m${this.urlStore.getUrlPool().length}\x1b[0m urls`);
     const url = this.urlStore.takeNextUrl(); // Take a URL
 
     if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
