@@ -21,7 +21,7 @@ export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLo
   const assignNewCrawler =
     numIdleCrawlers > 0 &&
     numUrls > 0 &&
-    ((!urlNoAdditionLimit && !contentNoAdditionLimit) || numRetryURLs > 0) && // Allows for scheduling of retry urls if the not addition limit is hit in either the url or content store
+    ((!urlNoAdditionLimit && !contentNoAdditionLimit && !quotesNoAdditionLimit) || numRetryURLs > 0) && // Allow retries after any store's no-addition limit is hit.
     !pagesCrawledLimit;
 
   if (debugLogs)

@@ -76,6 +76,20 @@ describe("GenericStore", () => {
     expect(store.noNewAdditionLimitReached()).toBe(true);
   });
 
+  it("starts counting no-addition calls only after the first entry is added", () => {
+    const store = new GenericStore<string, string>((entry) => entry, 2);
+
+    expect(store.addEntries([])).toBe(0);
+    expect(store.addEntries([])).toBe(0);
+    expect(store.noNewAdditionLimitReached()).toBe(false);
+
+    expect(store.addEntry("first")).toBe(true);
+    expect(store.addEntry("first")).toBe(false);
+    expect(store.noNewAdditionLimitReached()).toBe(false);
+    expect(store.addEntries([])).toBe(0);
+    expect(store.noNewAdditionLimitReached()).toBe(true);
+  });
+
   it("resets the no-addition limit when a new entry is added", () => {
     const store = new GenericStore<string, string>((entry) => entry, 2);
 

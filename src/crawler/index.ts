@@ -6,7 +6,8 @@ export class Crawler {
   private crawlsUndertaken = 0;
   private pageLimitReached = false;
 
-  private debugLog = false;
+  private debugLog;
+  private assessmentLogs;
 
   public name: string;
 
@@ -17,6 +18,9 @@ export class Crawler {
   ) {
     this.config = config;
     this.name = name;
+
+    this.debugLog = config.options.logs.crawler.debug;
+    this.assessmentLogs = config.options.logs.crawler.assessment;
   }
 
   public getPageLimitReached(): boolean {
@@ -25,7 +29,7 @@ export class Crawler {
 
   public crawl = async (pageToCrawl: string): Promise<CrawlFailure | undefined> => {
     try {
-      if (this.debugLog) console.debug(`🧔 Crawler ${this.name} Crawling page: ${pageToCrawl}`);
+      if (this.debugLog) console.debug(`🧔 Crawler \x1b[36m${this.name}\x1b[0m Crawling page: ${pageToCrawl}`);
       // console.log(this.crawlsUndertaken);
 
       const webpage = await fetchPage(pageToCrawl);
@@ -42,6 +46,8 @@ export class Crawler {
 
       //* Craw limit reached check
       if (this.crawlsUndertaken >= this.config.options.maxPagesPerCrawler) this.pageLimitReached = true;
+
+      if (this.assessmentLogs) console.log({ urlVisited: pageToCrawl, linksFound: urlsFoundOnPage });
 
       await this.crawlerFinished({
         crawlerName: this.name,

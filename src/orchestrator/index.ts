@@ -10,12 +10,14 @@ export class Orchestrator {
   private readonly config: Config;
   private scheduler: Scheduler;
 
-  private debugLogs = true;
-  private exitConditionLogs = true;
+  private debugLogs = false;
+  private exitConditionLogs;
 
   public constructor(crawlURL: string, config: Config) {
     this.config = config;
     this.scheduler = new Scheduler(crawlURL, config);
+    this.exitConditionLogs = config.options.logs.exitCondition;
+    this.debugLogs = config.options.logs.orchestrator.debug; // Log idle crawlers and scheduler status
   }
 
   /*
@@ -43,8 +45,10 @@ export class Orchestrator {
       await Promise.race(this.scheduler.activeCrawlers);
     }
 
-    await writeFile("crawl-log.json", JSON.stringify(this.scheduler.crawlLog, null, 2), "utf8");
-    console.log(this.scheduler.quoteStore.getEntries());
+    await writeFile("./logs/crawl-log.json", JSON.stringify(this.scheduler.crawlLog, null, 2), "utf8");
+    await writeFile("./logs/quotes.json", JSON.stringify(this.scheduler.quoteStore.getEntries(), null, 2), "utf8");
+    await writeFile("./logs/links.json", JSON.stringify(this.scheduler.urlStore.getVisitedUrls(), null, 2), "utf8");
+    // console.log(this.scheduler.quoteStore.getEntries());
 
     const endTime = performance.now();
     console.log("Crawl took", (endTime - this.startTime) / 1000, "seconds");

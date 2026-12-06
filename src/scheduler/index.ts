@@ -32,6 +32,7 @@ export class Scheduler {
     this.contentStore = new ContentStore(config);
     this.quoteStore = new QuoteStore(config);
     this.config = config;
+    this.debugLogs = config.options.logs.scheduler.debug;
 
     // Instantiate crawlers based on list of names
     for (const name of crawlerNames) {

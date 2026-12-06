@@ -56,6 +56,28 @@ describe("canScheduleCrawler", () => {
     expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
   });
 
+  it("does not assign after the quote-store no-addition limit is reached", () => {
+    const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, quotes: 1 } });
+    const scheduler = new Scheduler(crawlUrl, config);
+    scheduler.quoteStore.addQuotes(["A quote."]);
+    scheduler.quoteStore.addQuotes(["A quote."]);
+
+    expect(scheduler.quoteStore.noNewAdditionLimitReached()).toBe(true);
+    expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
+  });
+
+  it("still schedules a retry when the quote-store no-addition limit is reached", () => {
+    const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, quotes: 1 } });
+    const scheduler = new Scheduler(crawlUrl, config);
+    scheduler.quoteStore.addQuotes(["A quote."]);
+    scheduler.quoteStore.addQuotes(["A quote."]);
+    const retryUrl = scheduler.urlStore.takeNextUrl();
+    scheduler.urlStore.releaseUrl(retryUrl);
+    expect(scheduler.urlStore.addRetryUrl(retryUrl)).toBe(true);
+
+    expect(canScheduleCrawler(scheduler, config, false)).toBe(true);
+  });
+
   it("schedules a pending retry when a no-addition limit has been reached", () => {
     const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, url: 1 } });
     const scheduler = new Scheduler(crawlUrl, config);

@@ -7,7 +7,9 @@ const crawlUrl = "https://quotes.example.com/";
 const config = { ...defaultConfig, crawlURL: crawlUrl };
 
 describe("Scheduler", () => {
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
 
   it("does nothing when there are no idle crawlers", () => {
     const scheduler = new Scheduler(crawlUrl, config);
@@ -23,8 +25,8 @@ describe("Scheduler", () => {
     const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
     const crawler = {
       name: "Test crawler",
-      crawl: jest.fn< Crawler["crawl"] >().mockResolvedValue(undefined),
-      getPageLimitReached: jest.fn< Crawler["getPageLimitReached"] >().mockReturnValue(false),
+      crawl: jest.fn<Crawler["crawl"]>().mockResolvedValue(undefined),
+      getPageLimitReached: jest.fn<Crawler["getPageLimitReached"]>().mockReturnValue(false),
     } as unknown as Crawler;
     scheduler.idleCrawlers.clear();
     scheduler.idleCrawlers.add(crawler);
@@ -46,8 +48,8 @@ describe("Scheduler", () => {
     jest.spyOn(console, "log").mockImplementation(() => {});
     const crawler = {
       name: "Finished crawler",
-      crawl: jest.fn< Crawler["crawl"] >().mockResolvedValue(undefined),
-      getPageLimitReached: jest.fn< Crawler["getPageLimitReached"] >().mockReturnValue(true),
+      crawl: jest.fn<Crawler["crawl"]>().mockResolvedValue(undefined),
+      getPageLimitReached: jest.fn<Crawler["getPageLimitReached"]>().mockReturnValue(true),
     } as unknown as Crawler;
     scheduler.idleCrawlers.clear();
     scheduler.idleCrawlers.add(crawler);

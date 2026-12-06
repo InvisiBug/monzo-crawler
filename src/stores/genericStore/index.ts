@@ -2,6 +2,7 @@ export class GenericStore<T, K> {
   private entries = new Map<K, T>();
   private noNewAdditionCounter = 0;
   private haltedDueToNoNewAdditions = false;
+  private hasUpdatedThisRun = false;
 
   public constructor(
     private readonly getKey: (entry: T) => K,
@@ -55,6 +56,7 @@ export class GenericStore<T, K> {
     if (addedCount === 0) {
       this.recordNoAddition();
     } else {
+      this.hasUpdatedThisRun = true;
       this.noNewAdditionCounter = 0;
       this.haltedDueToNoNewAdditions = false;
     }
@@ -63,6 +65,9 @@ export class GenericStore<T, K> {
   }
 
   protected recordNoAddition(): void {
+    // Don't halt a store that has never received any entries in this run.
+    if (!this.hasUpdatedThisRun) return;
+
     this.noNewAdditionCounter++;
     if (this.noNewAdditionLimit !== undefined && this.noNewAdditionCounter >= this.noNewAdditionLimit) {
       this.haltedDueToNoNewAdditions = true;
