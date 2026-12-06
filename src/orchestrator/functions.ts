@@ -1,24 +1,24 @@
 import type { Config, Scheduler } from "@/types";
 /*
-    * checkEndConditions
+    * canScheduleCrawler
     This is the function that decides whether to assign a url to a crawler
     If any of these conditions are met then new urls aren't assigned
     Active crawlers will not be stopped
   */
-export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLogs: boolean) => {
+export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLogs: boolean) => {
   const numActiveCrawlers = scheduler.activeCrawlers.size;
   const numIdleCrawlers = scheduler.idleCrawlers.size;
-  const numUrls = scheduler.urlStore.getUrlPool().length;
-  const numRetryURLs = scheduler.urlStore.getRetryPool().length;
+  const numUrls = scheduler.urlStore.getPendingUrlCount();
+  const numRetryURLs = scheduler.urlStore.getRetryUrlCount();
   const urlNoAdditionLimit = scheduler.urlStore.noNewAdditionLimitReached();
   const contentNoAdditionLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled + scheduler.activeCrawlers.size >= config.options.totalMaxPages;
 
-  const assignNewCrawler = (numIdleCrawlers &&
-    numUrls &&
-    ((!urlNoAdditionLimit && !contentNoAdditionLimit) || numRetryURLs) && // Allows for scheduling of retry urls if the not addition limit is hit in either the url or content store
-    !contentNoAdditionLimit &&
-    !pagesCrawledLimit) as boolean;
+  const assignNewCrawler =
+    numIdleCrawlers > 0 &&
+    numUrls > 0 &&
+    ((!urlNoAdditionLimit && !contentNoAdditionLimit) || numRetryURLs > 0) && // Allows for scheduling of retry urls if the not addition limit is hit in either the url or content store
+    !pagesCrawledLimit;
 
   if (debugLogs)
     console.log("🚀 ~ Orchestrator ~ end:", {
@@ -32,7 +32,7 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
       continue: assignNewCrawler,
     });
 
-  return !assignNewCrawler;
+  return assignNewCrawler;
 };
 
 /*
@@ -40,7 +40,7 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
   */
 export const logExitConditions = (scheduler: Scheduler, config: Config) => {
   const numIdleCrawlers = scheduler.idleCrawlers.size;
-  const numUrls = scheduler.urlStore.getUrlPool().length;
+  const numUrls = scheduler.urlStore.getPendingUrlCount();
   const noUrlUpdateLimit = scheduler.urlStore.noNewAdditionLimitReached();
   const noContentUpdateLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled >= config.options.totalMaxPages;

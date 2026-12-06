@@ -44,6 +44,14 @@ export class URLStore {
     return [...new Set([...this.retryPool, ...this.urlPool, ...this.visitedUrls])];
   }
 
+  public getPendingUrlCount(): number {
+    return this.urlPool.size + this.retryPool.size;
+  }
+
+  public getRetryUrlCount(): number {
+    return this.retryPool.size;
+  }
+
   public takeNextUrl(): string {
     const queue = this.retryPool.size > 0 ? this.retryPool : this.urlPool;
     const url = queue.values().next().value;

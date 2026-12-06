@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import type { Config } from "@/types";
 import { Scheduler } from "@/scheduler";
-import { checkEndConditions, logExitConditions } from "./functions";
+import { canScheduleCrawler, logExitConditions } from "./functions";
 
 export class Orchestrator {
   private name = "Royal Court of Princess Donut";
@@ -26,7 +26,7 @@ export class Orchestrator {
   public async run(): Promise<void> {
     while (true) {
       // Assign crawlers URLs while the end conditions haven't been met
-      while (!checkEndConditions(this.scheduler, this.config, this.debugLogs)) {
+      while (canScheduleCrawler(this.scheduler, this.config, this.debugLogs)) {
         if (this.debugLogs) this.scheduler.logIdleCrawlers();
         await delay(this.config.options.crawlerAssignmentDelay); // TODO: (tidy-up) Remove pause for 1 second
 
