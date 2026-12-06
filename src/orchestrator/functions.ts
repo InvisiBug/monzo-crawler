@@ -9,14 +9,14 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
   const numActiveCrawlers = scheduler.activeCrawlers.size;
   const numIdleCrawlers = scheduler.idleCrawlers.size;
   const numUrls = scheduler.urlStore.getUrlPool().length;
-  const retryUrlsPending = scheduler.urlStore.hasRetryUrls();
+  const numRetryURLs = scheduler.urlStore.getRetryPool().length;
   const urlNoAdditionLimit = scheduler.urlStore.noNewAdditionLimitReached();
   const contentNoAdditionLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled + scheduler.activeCrawlers.size >= config.options.totalMaxPages;
 
   const assignNewCrawler = (numIdleCrawlers &&
     numUrls &&
-    (!urlNoAdditionLimit || retryUrlsPending) && // Allows for scheduling of retry urls if the not addition limit is hit
+    ((!urlNoAdditionLimit && !contentNoAdditionLimit) || numRetryURLs) && // Allows for scheduling of retry urls if the not addition limit is hit in either the url or content store
     !contentNoAdditionLimit &&
     !pagesCrawledLimit) as boolean;
 
@@ -25,7 +25,7 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
       numActiveCrawlers,
       numIdleCrawlers,
       numUrls,
-      retryUrlsPending,
+      numRetryURLs,
       urlNoAdditionLimit,
       contentNoAdditionLimit,
       pagesCrawledLimit,

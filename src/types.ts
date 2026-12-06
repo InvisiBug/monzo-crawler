@@ -13,6 +13,8 @@ export type CrawlerReport = CrawlData & {
   crawlerName: string;
 };
 
+export type Pool = Set<string>;
+
 export type CrawlLog = CrawlerReport & { linksAdded: boolean };
 
 export type URLRetries = Map<string, number>;

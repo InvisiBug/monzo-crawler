@@ -1,20 +1,21 @@
 import { urlSeen } from "./functions";
-import type { Config } from "@/types";
+import type { Config, Pool } from "@/types";
 
 export class URLStore {
-  private urlPool: string[] = [];
-  private retryPool: string[] = [];
-  private visitedUrls: string[] = ["https://crawler-test.com/mobile/separate_desktop"];
+  private inFlightUrls: Pool = new Set();
+  private urlPool: Pool = new Set();
+  private retryPool: Pool = new Set();
+  private failedUrls: Pool = new Set();
+  private visitedUrls: Pool = new Set();
+
   private hostname: string;
   private noNewAdditionCounter = 0;
   private haltedDueToNoNewAdditions = false;
-  private inFlightUrls = new Set<string>();
-  private failedUrls = new Set<string>();
 
   private config: Config;
 
   public constructor(crawlURL: string, config: Config) {
-    this.urlPool.push(crawlURL);
+    this.urlPool.add(crawlURL);
     this.hostname = new URL(crawlURL).hostname;
     this.config = config;
   }
@@ -23,16 +24,20 @@ export class URLStore {
     return [...this.retryPool, ...this.urlPool];
   }
 
+  public getRetryPool(): string[] {
+    return [...this.retryPool];
+  }
+
   public hasRetryUrls(): boolean {
-    return this.retryPool.length > 0;
+    return this.retryPool.size > 0;
   }
 
   public getVisitedUrls(): string[] {
-    return this.visitedUrls;
+    return [...this.visitedUrls];
   }
 
   public hasVisitedUrl(url: string): boolean {
-    return this.visitedUrls.includes(url);
+    return this.visitedUrls.has(url);
   }
 
   public mergeUrlLists(): string[] {
@@ -40,21 +45,27 @@ export class URLStore {
   }
 
   public takeNextUrl(): string {
-    const url = this.retryPool.shift() ?? this.urlPool.shift();
+    const queue = this.retryPool.size > 0 ? this.retryPool : this.urlPool;
+    const url = queue.values().next().value;
 
     if (url === undefined) {
       throw new Error("Cannot take a URL from an empty queue");
     }
 
+    queue.delete(url);
     this.inFlightUrls.add(url);
     return url;
   }
 
   public takeRandomUrl(): string {
-    const pool = this.retryPool.length > 0 ? this.retryPool : this.urlPool;
-    const [url] = pool.splice(Math.floor(Math.random() * pool.length), 1);
+    const pool = this.retryPool.size > 0 ? this.retryPool : this.urlPool;
+    const urls = [...(this.retryPool.size > 0 ? this.retryPool : this.urlPool)];
+    const url = urls[Math.floor(Math.random() * urls.length)];
 
-    if (url !== undefined) this.inFlightUrls.add(url);
+    if (url !== undefined) {
+      pool.delete(url);
+      this.inFlightUrls.add(url);
+    }
 
     return url!;
   }
@@ -66,12 +77,10 @@ export class URLStore {
   public async addVisitedURL(url: string) {
     this.inFlightUrls.delete(url);
 
-    if (!this.visitedUrls.includes(url)) {
-      this.visitedUrls.push(url);
-      return true;
-    }
+    if (this.visitedUrls.has(url)) return false;
 
-    return false;
+    this.visitedUrls.add(url);
+    return true;
   }
 
   public releaseUrl(url: string): void {
@@ -85,13 +94,7 @@ export class URLStore {
 
   /** Queues a retry without changing the new-discovery counter. */
   public addRetryUrl(url: string): boolean {
-    if (
-      this.visitedUrls.includes(url) ||
-      this.inFlightUrls.has(url) ||
-      this.failedUrls.has(url) ||
-      this.urlPool.includes(url) ||
-      this.retryPool.includes(url)
-    ) {
+    if (this.visitedUrls.has(url) || this.inFlightUrls.has(url) || this.failedUrls.has(url) || this.urlPool.has(url) || this.retryPool.has(url)) {
       return false;
     }
 
@@ -111,10 +114,10 @@ export class URLStore {
       let linksAddedToPool = false;
 
       for (const url of urls) {
-        if (this.visitedUrls.includes(url)) continue; // Known URL so so do nothing with it
+        if (this.visitedUrls.has(url)) continue; // Known URL so so do nothing with it
         if (this.inFlightUrls.has(url)) continue; // A known url currently being crawled so do nothing with it
         if (this.failedUrls.has(url)) continue; // A known bad url so do nothing with it
-        if (this.retryPool.includes(url)) continue; // Already queued as a retry
+        if (this.retryPool.has(url)) continue; // Already queued as a retry
 
         const urlAdded = urlSeen(this.urlPool, url, this.hostname); // Add the new url (Returns true if added)
 
@@ -149,9 +152,9 @@ export class URLStore {
 
   public logStore = () => {
     console.log("\n\x1b[35mURL Store:\x1b[0m", {
-      retryPool: this.retryPool,
-      urlPool: this.urlPool,
-      visitedURLs: this.visitedUrls,
+      retryPool: [...this.retryPool],
+      urlPool: [...this.urlPool],
+      visitedURLs: [...this.visitedUrls],
     });
   };
 }
