@@ -43,6 +43,8 @@ export const fetchFailed = async (
   config: Config,
   debugLogs: boolean,
 ) => {
+  urlStore.releaseUrl(url);
+
   const attempts = (urlRetries.get(url) ?? 0) + 1;
   urlRetries.set(url, attempts);
 
@@ -55,6 +57,7 @@ export const fetchFailed = async (
       console.log(`Retrying ${url} after ${failure.code} (attempt ${attempts + 1}/${config.options.maxUrlRetries})`);
     }
   } else {
+    urlStore.markUrlFailed(url); // Track the bad url
     if (debugLogs) console.warn(`Dropping ${url} after ${attempts} failed crawl attempts (${failure.code})`);
   }
 

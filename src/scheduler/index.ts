@@ -73,6 +73,8 @@ export class Scheduler {
     // Check to see if url is known, if so add crawler back into the pool
     // Not really needed as the store wont save a url in the url pool
     if (this.urlStore.hasVisitedUrl(url)) {
+      this.urlStore.releaseUrl(url); //
+
       if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
       this.idleCrawlers.add(crawler);
       return;

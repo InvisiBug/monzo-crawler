@@ -7,6 +7,9 @@ export class URLStore {
   private hostname: string;
   private noNewAdditionCounter = 0;
   private haltedDueToNoNewAdditions = false;
+  private inFlightUrls = new Set<string>();
+  private failedUrls = new Set<string>();
+
   private config: Config;
 
   public constructor(crawlURL: string, config: Config) {
@@ -33,9 +36,12 @@ export class URLStore {
 
   public takeNextUrl(): string {
     const url = this.urlPool.shift();
+
     if (url === undefined) {
       throw new Error("Cannot take a URL from an empty queue");
     }
+
+    this.inFlightUrls.add(url);
     return url;
   }
 
@@ -49,6 +55,8 @@ export class URLStore {
   }
 
   public async addVisitedURL(url: string) {
+    this.inFlightUrls.delete(url);
+
     if (!this.visitedUrls.includes(url)) {
       this.visitedUrls.push(url);
       return true;
@@ -57,8 +65,17 @@ export class URLStore {
     return false;
   }
 
+  public releaseUrl(url: string): void {
+    this.inFlightUrls.delete(url);
+  }
+
+  public markUrlFailed(url: string): void {
+    this.inFlightUrls.delete(url);
+    this.failedUrls.add(url);
+  }
+
   /*
-    Every time an addURLs is called and URLs havent been added a counter gets incremented
+    Every time an addURLs is called and URLs haven't been added a counter gets incremented
     If the subsequent operation adds to the URLs then the counter is reset
     Giving the calls between last update to URLs.
     If the database was last updated a greater number of calls compared to the limit then set the stop flag
@@ -70,7 +87,9 @@ export class URLStore {
       let linksAddedToPool = false;
 
       for (const url of urls) {
-        if (this.visitedUrls.includes(url)) continue; // Known URL so "continue"
+        if (this.visitedUrls.includes(url)) continue; // Known URL so so do nothing with it
+        if (this.inFlightUrls.has(url)) continue; // A known url currently being crawled so do nothing with it
+        if (this.failedUrls.has(url)) continue; // A known bad url so do nothing with it
 
         const urlAdded = urlSeen(this.urlPool, url, this.hostname); // Add the new url (Returns true if added)
 
@@ -80,6 +99,7 @@ export class URLStore {
       }
 
       if (linksAddedToPool) {
+        this.haltedDueToNoNewAdditions = false;
         this.noNewAdditionCounter = 0;
       } else {
         this.recordNoAddition();

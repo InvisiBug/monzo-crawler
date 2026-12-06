@@ -82,3 +82,13 @@ This means the system as it currently stands cant be deployed on a kubernetes cl
 ## Stopping the system when they're are no active crawlers
 Stopping the system when they're no active crawlers sounds like a good idea, but there's an interesting state as the system is initialising where there aren't any active crawlers, it's a sequencing quirk that allows everything to run. </br>
 When the system initialises all of the crawlers start off idol, a crawler is the assigned a job and is moved to the active list. The check to see if there are any active crawlers happens after the first crawler gets it assignment. If the crawlers were didn't an assignment for any reason, then when the check happens, the system shuts down because all no ones doing anything.
+
+# Nifty features
+## Url store has halted due to no updates in a while
+When this happens the system will stop assigning new jobs to crawlers, but a crawler that's running may discover a new link. If they do, then the flag is reset and
+
+## De duplication of urls
+The system handles deduplication in multiple places
+* When the url is first selected for a crawler
+* When the urls are updated in the store
+* When the urls are "in flight" (being crawled)
