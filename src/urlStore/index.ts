@@ -3,6 +3,7 @@ import type { Config } from "@/types";
 
 export class URLStore {
   private urlPool: string[] = [];
+  private retryPool: string[] = [];
   private visitedUrls: string[] = ["https://crawler-test.com/mobile/separate_desktop"];
   private hostname: string;
   private noNewAdditionCounter = 0;
@@ -19,7 +20,11 @@ export class URLStore {
   }
 
   public getUrlPool(): string[] {
-    return this.urlPool;
+    return [...this.retryPool, ...this.urlPool];
+  }
+
+  public hasRetryUrls(): boolean {
+    return this.retryPool.length > 0;
   }
 
   public getVisitedUrls(): string[] {
@@ -31,11 +36,11 @@ export class URLStore {
   }
 
   public mergeUrlLists(): string[] {
-    return [...new Set([...this.urlPool, ...this.visitedUrls])];
+    return [...new Set([...this.retryPool, ...this.urlPool, ...this.visitedUrls])];
   }
 
   public takeNextUrl(): string {
-    const url = this.urlPool.shift();
+    const url = this.retryPool.shift() ?? this.urlPool.shift();
 
     if (url === undefined) {
       throw new Error("Cannot take a URL from an empty queue");
@@ -46,7 +51,11 @@ export class URLStore {
   }
 
   public takeRandomUrl(): string {
-    const [url] = this.urlPool.splice(Math.floor(Math.random() * this.urlPool.length), 1);
+    const pool = this.retryPool.length > 0 ? this.retryPool : this.urlPool;
+    const [url] = pool.splice(Math.floor(Math.random() * pool.length), 1);
+
+    if (url !== undefined) this.inFlightUrls.add(url);
+
     return url!;
   }
 
@@ -74,6 +83,21 @@ export class URLStore {
     this.failedUrls.add(url);
   }
 
+  /** Queues a retry without changing the new-discovery counter. */
+  public addRetryUrl(url: string): boolean {
+    if (
+      this.visitedUrls.includes(url) ||
+      this.inFlightUrls.has(url) ||
+      this.failedUrls.has(url) ||
+      this.urlPool.includes(url) ||
+      this.retryPool.includes(url)
+    ) {
+      return false;
+    }
+
+    return urlSeen(this.retryPool, url, this.hostname);
+  }
+
   /*
     Every time an addURLs is called and URLs haven't been added a counter gets incremented
     If the subsequent operation adds to the URLs then the counter is reset
@@ -90,6 +114,7 @@ export class URLStore {
         if (this.visitedUrls.includes(url)) continue; // Known URL so so do nothing with it
         if (this.inFlightUrls.has(url)) continue; // A known url currently being crawled so do nothing with it
         if (this.failedUrls.has(url)) continue; // A known bad url so do nothing with it
+        if (this.retryPool.includes(url)) continue; // Already queued as a retry
 
         const urlAdded = urlSeen(this.urlPool, url, this.hostname); // Add the new url (Returns true if added)
 
@@ -124,6 +149,7 @@ export class URLStore {
 
   public logStore = () => {
     console.log("\n\x1b[35mURL Store:\x1b[0m", {
+      retryPool: this.retryPool,
       urlPool: this.urlPool,
       visitedURLs: this.visitedUrls,
     });

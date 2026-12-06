@@ -9,17 +9,23 @@ export const checkEndConditions = (scheduler: Scheduler, config: Config, debugLo
   const numActiveCrawlers = scheduler.activeCrawlers.size;
   const numIdleCrawlers = scheduler.idleCrawlers.size;
   const numUrls = scheduler.urlStore.getUrlPool().length;
+  const retryUrlsPending = scheduler.urlStore.hasRetryUrls();
   const urlNoAdditionLimit = scheduler.urlStore.noNewAdditionLimitReached();
   const contentNoAdditionLimit = scheduler.contentStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled + scheduler.activeCrawlers.size >= config.options.totalMaxPages;
 
-  const assignNewCrawler = (numIdleCrawlers && numUrls && !urlNoAdditionLimit && !contentNoAdditionLimit && !pagesCrawledLimit) as boolean;
+  const assignNewCrawler = (numIdleCrawlers &&
+    numUrls &&
+    (!urlNoAdditionLimit || retryUrlsPending) && // Allows for scheduling of retry urls if the not addition limit is hit
+    !contentNoAdditionLimit &&
+    !pagesCrawledLimit) as boolean;
 
   if (debugLogs)
     console.log("🚀 ~ Orchestrator ~ end:", {
       numActiveCrawlers,
       numIdleCrawlers,
       numUrls,
+      retryUrlsPending,
       urlNoAdditionLimit,
       contentNoAdditionLimit,
       pagesCrawledLimit,

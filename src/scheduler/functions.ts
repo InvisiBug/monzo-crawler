@@ -51,7 +51,7 @@ export const fetchFailed = async (
   // If attempt limit hasn't been reached add the url back into the pool otherwise drop the url
   if (attempts < config.options.maxUrlRetries) {
     // await delay(5000); // wait 5 seconds before retrying
-    await urlStore.addUrls([url]);
+    urlStore.addRetryUrl(url);
 
     if (debugLogs) {
       console.log(`Retrying ${url} after ${failure.code} (attempt ${attempts + 1}/${config.options.maxUrlRetries})`);
