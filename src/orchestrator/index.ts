@@ -44,7 +44,7 @@ export class Orchestrator {
     }
 
     await writeFile("crawl-log.json", JSON.stringify(this.scheduler.crawlLog, null, 2), "utf8");
-    // console.log(this.urlStore.mergeUrlLists());
+    console.log(this.scheduler.quoteStore.getEntries());
 
     const endTime = performance.now();
     console.log("Crawl took", (endTime - this.startTime) / 1000, "seconds");

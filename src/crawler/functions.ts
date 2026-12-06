@@ -40,6 +40,17 @@ export const extractUrlsFromHtml = (html: string, urlToCrawl: string): string[] 
   return [...urls];
 };
 
+export const extractQuotesFromHtml = (html: string): string[] => {
+  const dom = load(html);
+  dom("script, style, noscript").remove();
+
+  const text = dom("body").text();
+
+  return [...text.matchAll(/"([^"]+)"|“([^”]+)”/g)]
+    .map((match) => (match[1] ?? match[2] ?? "").trim())
+    .filter((quote) => quote.length > 0);
+};
+
 export const normalizeUrl = (foundLink: string, urlToCrawl: string): string | null => {
   try {
     const url = new URL(foundLink, urlToCrawl);

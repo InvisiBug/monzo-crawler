@@ -1,4 +1,4 @@
-import { fetchPage, extractUrlsFromHtml, generatePageHash } from "./functions";
+import { fetchPage, extractUrlsFromHtml, generatePageHash, extractQuotesFromHtml } from "./functions";
 import type { Config, CrawlerFinished, CrawlFailure } from "@/types";
 
 export class Crawler {
@@ -34,6 +34,9 @@ export class Crawler {
 
       const pageHash = generatePageHash(webpage);
 
+      const quote = extractQuotesFromHtml(webpage);
+      // console.log("🚀 ~ Crawler ~ quote:", quote);
+
       this.crawlsUndertaken++;
       if (this.debugLog) console.log(`🧔 ~ Crawler \x1b[36m${this.name}\x1b[0m finished ~ crawlsUndertaken:`, this.crawlsUndertaken);
 
@@ -45,6 +48,7 @@ export class Crawler {
         crawledUrl: pageToCrawl,
         urlsFound: urlsFoundOnPage,
         hash: pageHash,
+        quotes: quote,
       });
     } catch (e) {
       // console.log(e);

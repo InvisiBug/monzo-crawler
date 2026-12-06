@@ -1,5 +1,6 @@
-import { ContentStore } from "@/contentStore";
-import { URLStore } from "@/urlStore";
+import { ContentStore } from "@/contentStoreV2";
+import { URLStore } from "@/urlStoreV2";
+import { QuoteStore } from "@/quoteStoreV2";
 import { Crawler } from "@/crawler";
 import type { Config, CrawlLog, URLRetries, IdleCrawlers, ActiveCrawlers } from "@/types";
 import { fetchFailed, crawlerFinished, logIdleCrawlers } from "./functions";
@@ -9,7 +10,10 @@ const crawlerNames = ["Carl", "Donut", "Mordecai", "Mongo", "Katia", "Sir Rendle
 
 export class Scheduler {
   public readonly urlStore: URLStore;
+  // public readonly contentStore: ContentStore;
+
   public readonly contentStore: ContentStore;
+  public readonly quoteStore: QuoteStore;
 
   private readonly config: Config;
 
@@ -18,7 +22,7 @@ export class Scheduler {
   private urlRetries: URLRetries = new Map();
 
   private debugLogs = true;
-  private appLogs = true;
+  private appLogs = false;
 
   public crawlLog: CrawlLog[] = [];
   public pagesCrawled = 0;
@@ -26,6 +30,7 @@ export class Scheduler {
   public constructor(crawlURL: string, config: Config) {
     this.urlStore = new URLStore(crawlURL, config);
     this.contentStore = new ContentStore(config);
+    this.quoteStore = new QuoteStore();
     this.config = config;
 
     // Instantiate crawlers based on list of names
@@ -36,6 +41,7 @@ export class Scheduler {
             crawlData,
             this.urlStore,
             this.contentStore,
+            this.quoteStore,
             this.urlRetries,
             () => {
               this.pagesCrawled++;

@@ -2,12 +2,14 @@ import { config } from "@/config";
 import { Scheduler as scheduler } from "./scheduler";
 import { Crawler as crawler } from "./crawler";
 import { ContentStore as contentStore } from "./contentStore";
-import { URLStore as urlStore } from "@/urlStore";
+import { URLStore as urlStore } from "@/urlStoreV2";
+import { QuoteStore as quoteStore } from "@/quoteStoreV2";
 
 export type Scheduler = scheduler;
 export type Crawler = crawler;
 export type ContentStore = contentStore;
 export type URLStore = urlStore;
+export type QuoteStore = quoteStore;
 
 export type CrawlerReport = CrawlData & {
   crawlerName: string;
@@ -25,6 +27,7 @@ export type CrawlData = {
   crawledUrl: string;
   urlsFound: string[];
   hash: number;
+  quotes?: string[];
 };
 
 export type CrawlerFinished = (data: CrawlerReport) => void | Promise<void>;
