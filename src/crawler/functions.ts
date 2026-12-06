@@ -20,8 +20,8 @@ export const fetchPage = async (url: string): Promise<string> => {
   return response.data;
 };
 
-export const extractUrlsFromHtml = (html: string, urlToCrawl: string): string[] => {
-  const urls = new Set<string>();
+export const extractLinksFromHtml = (html: string, linkToCrawl: string): string[] => {
+  const links = new Set<string>();
   const dom = load(html);
 
   for (const element of dom("a[href]").toArray()) {
@@ -31,13 +31,13 @@ export const extractUrlsFromHtml = (html: string, urlToCrawl: string): string[] 
       continue;
     }
 
-    const normalizedUrl = normalizeUrl(foundLink, urlToCrawl);
-    if (normalizedUrl !== null) {
-      urls.add(normalizedUrl);
+    const normalizedLink = normalizeLink(foundLink, linkToCrawl);
+    if (normalizedLink !== null) {
+      links.add(normalizedLink);
     }
   }
 
-  return [...urls];
+  return [...links];
 };
 
 export const extractQuotesFromHtml = (html: string): string[] => {
@@ -46,20 +46,18 @@ export const extractQuotesFromHtml = (html: string): string[] => {
 
   const text = dom("body").text();
 
-  return [...text.matchAll(/"([^"]+)"|“([^”]+)”/g)]
-    .map((match) => (match[1] ?? match[2] ?? "").trim())
-    .filter((quote) => quote.length > 0);
+  return [...text.matchAll(/"([^"]+)"|“([^”]+)”/g)].map((match) => (match[1] ?? match[2] ?? "").trim()).filter((quote) => quote.length > 0);
 };
 
-export const normalizeUrl = (foundLink: string, urlToCrawl: string): string | null => {
+export const normalizeLink = (foundLink: string, urlToCrawl: string): string | null => {
   try {
-    const url = new URL(foundLink, urlToCrawl);
+    const link = new URL(foundLink, urlToCrawl);
 
-    if (url.protocol !== "http:" && url.protocol !== "https:") {
+    if (link.protocol !== "http:" && link.protocol !== "https:") {
       return null;
     }
 
-    return url.href;
+    return link.href;
   } catch {
     return null;
   }

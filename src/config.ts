@@ -4,11 +4,11 @@ export const config = {
   // crawlURL: "https://quotes.toscrape.com/",
   // crawlURL: "https://crawler-test.com/",
   options: {
-    totalMaxPages: 2000, // How many total pages will the system look at
+    totalMaxPages: 5, // How many total pages will the system look at
     maxPagesPerCrawler: 1000, // How many pages each crawler will look at before stopping
     crawlerAssignmentDelay: 0, // Ho long to wait before assigning a page to a crawler
     storeRetryLimits: {
-      url: 1000,
+      links: 1000,
       content: 500,
       quotes: 500,
     },

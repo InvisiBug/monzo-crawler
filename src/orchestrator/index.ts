@@ -47,11 +47,16 @@ export class Orchestrator {
 
     await writeFile("./logs/crawl-log.json", JSON.stringify(this.scheduler.crawlLog, null, 2), "utf8");
     await writeFile("./logs/quotes.json", JSON.stringify(this.scheduler.quoteStore.getEntries(), null, 2), "utf8");
-    await writeFile("./logs/links.json", JSON.stringify(this.scheduler.urlStore.getVisitedUrls(), null, 2), "utf8");
+    await writeFile("./logs/links.json", JSON.stringify(this.scheduler.linkStore.getVisitedLinks(), null, 2), "utf8");
     // console.log(this.scheduler.quoteStore.getEntries());
 
     const endTime = performance.now();
-    console.log("Crawl took", ((endTime - this.startTime) / 1000).toFixed(2), "seconds, Pages crawled:", this.scheduler.urlStore.getVisitedUrlCount());
+    console.log(
+      "Crawl took",
+      ((endTime - this.startTime) / 1000).toFixed(2),
+      "seconds, Pages crawled:",
+      this.scheduler.linkStore.getVisitedLinkCount(),
+    );
   }
 }
 

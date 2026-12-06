@@ -2,13 +2,13 @@ import { config } from "@/config";
 import { Scheduler as scheduler } from "@/scheduler";
 import { Crawler as crawler } from "@/crawler";
 import { ContentStore as contentStore } from "@/stores/contentStore";
-import { URLStore as urlStore } from "@/stores/urlStore";
+import { LinkStore as linkStore } from "@/stores/linkStore";
 import { QuoteStore as quoteStore } from "@/stores/quotesStore";
 
 export type Scheduler = scheduler;
 export type Crawler = crawler;
 export type ContentStore = contentStore;
-export type URLStore = urlStore;
+export type LinkStore = linkStore;
 export type QuoteStore = quoteStore;
 
 export type CrawlerReport = CrawlData & {
@@ -19,13 +19,13 @@ export type Pool = Set<string>;
 
 export type CrawlLog = CrawlerReport & { linksAdded: boolean };
 
-export type URLRetries = Map<string, number>;
+export type LinkRetries = Map<string, number>;
 export type IdleCrawlers = Set<Crawler>;
 export type ActiveCrawlers = Set<Promise<void>>;
 
 export type CrawlData = {
   crawledUrl: string;
-  urlsFound: string[];
+  linksFound: string[];
   hash: number;
   quotes?: string[];
 };

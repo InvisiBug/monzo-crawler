@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import axios, { type AxiosResponse } from "axios";
-import { fetchPage, extractUrlsFromHtml, extractQuotesFromHtml, generatePageHash, normalizeUrl } from "../functions.js";
+import { fetchPage, extractLinksFromHtml, extractQuotesFromHtml, generatePageHash, normalizeLink } from "../functions.js";
 
 describe("fetchPage", () => {
   afterEach(() => {
@@ -42,7 +42,7 @@ describe("fetchPage", () => {
   });
 });
 
-describe("extractUrlsFromHtml", () => {
+describe("extractLinksFromHtml", () => {
   const url = "https://someURL.com";
 
   it("returns a single normalised link found in the body", () => {
@@ -54,7 +54,7 @@ describe("extractUrlsFromHtml", () => {
       </body>
     </html>`;
 
-    expect(extractUrlsFromHtml(mockedHtml, url)).toEqual(["https://someurl.com/alink.html"]);
+    expect(extractLinksFromHtml(mockedHtml, url)).toEqual(["https://someurl.com/alink.html"]);
   });
 
   it("returns all normalised links found in the body", () => {
@@ -67,7 +67,7 @@ describe("extractUrlsFromHtml", () => {
       </body>
     </html>`;
 
-    expect(extractUrlsFromHtml(mockedHtml, url)).toEqual(["https://someurl.com/alink.html", "https://someurl.com/anotherlink.html"]);
+    expect(extractLinksFromHtml(mockedHtml, url)).toEqual(["https://someurl.com/alink.html", "https://someurl.com/anotherlink.html"]);
   });
 
   it("returns nothing when a link isn't present", () => {
@@ -78,7 +78,7 @@ describe("extractUrlsFromHtml", () => {
       </body>
     </html>`;
 
-    expect(extractUrlsFromHtml(mockedHtml, url)).toEqual([]);
+    expect(extractLinksFromHtml(mockedHtml, url)).toEqual([]);
   });
 
   it("returns nothing when a link isn't http or https", () => {
@@ -90,7 +90,7 @@ describe("extractUrlsFromHtml", () => {
       </body>
     </html>`;
 
-    expect(extractUrlsFromHtml(mockedHtml, url)).toEqual([]);
+    expect(extractLinksFromHtml(mockedHtml, url)).toEqual([]);
   });
 
   it("returns a link to an external site", () => {
@@ -102,7 +102,7 @@ describe("extractUrlsFromHtml", () => {
       </body>
     </html>`;
 
-    expect(extractUrlsFromHtml(mockedHtml, url)).toEqual(["https://facebook.com/"]);
+    expect(extractLinksFromHtml(mockedHtml, url)).toEqual(["https://facebook.com/"]);
   });
 
   it("resolves root-relative links and removes fragments", () => {
@@ -112,7 +112,7 @@ describe("extractUrlsFromHtml", () => {
       <a href="#top">Page fragment</a>
     `;
 
-    expect(extractUrlsFromHtml(html, "https://someurl.com/catalogue/")).toEqual([
+    expect(extractLinksFromHtml(html, "https://someurl.com/catalogue/")).toEqual([
       "https://someurl.com/category/books",
       "https://someurl.com/category/books#page-2",
     ]);
@@ -125,7 +125,7 @@ describe("extractUrlsFromHtml", () => {
       <a href="/other">Other</a>
     `;
 
-    expect(extractUrlsFromHtml(html, url)).toEqual(["https://someurl.com/page", "https://someurl.com/other"]);
+    expect(extractLinksFromHtml(html, url)).toEqual(["https://someurl.com/page", "https://someurl.com/other"]);
   });
 
   it("ignores empty href values and unsupported protocols", () => {
@@ -136,29 +136,29 @@ describe("extractUrlsFromHtml", () => {
       <a href="tel:+123456789">Phone</a>
     `;
 
-    expect(extractUrlsFromHtml(html, url)).toEqual([]);
+    expect(extractLinksFromHtml(html, url)).toEqual([]);
   });
 });
 
-describe("normalizeUrl", () => {
+describe("normalizeLink", () => {
   const host = "https://somehost.com";
 
   it("returns a valid normalized link", () => {
     const foundLink = "alink.html";
-    expect(normalizeUrl(foundLink, host)).toEqual("https://somehost.com/alink.html");
+    expect(normalizeLink(foundLink, host)).toEqual("https://somehost.com/alink.html");
   });
 
   it("returns null for unsupported protocols", () => {
-    expect(normalizeUrl("mailto:test@example.com", host)).toBeNull();
-    expect(normalizeUrl("javascript:alert(1)", host)).toBeNull();
+    expect(normalizeLink("mailto:test@example.com", host)).toBeNull();
+    expect(normalizeLink("javascript:alert(1)", host)).toBeNull();
   });
 
   it("returns null when the base URL is invalid", () => {
-    expect(normalizeUrl("/page", "not a URL")).toBeNull();
+    expect(normalizeLink("/page", "not a URL")).toBeNull();
   });
 
   it("normalizes absolute URLs and preserves query strings and fragments", () => {
-    expect(normalizeUrl("https://another.example/page?q=1#top", host)).toBe("https://another.example/page?q=1#top");
+    expect(normalizeLink("https://another.example/page?q=1#top", host)).toBe("https://another.example/page?q=1#top");
   });
 });
 

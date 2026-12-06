@@ -1,15 +1,15 @@
 import { ContentStore } from "@/stores/contentStore";
-import { URLStore } from "@/stores/urlStore";
+import { LinkStore } from "@/stores/linkStore";
 import { QuoteStore } from "@/stores/quotesStore";
 import { Crawler } from "@/crawler";
-import type { Config, CrawlLog, URLRetries, IdleCrawlers, ActiveCrawlers } from "@/types";
+import type { Config, CrawlLog, LinkRetries, IdleCrawlers, ActiveCrawlers } from "@/types";
 import { fetchFailed, crawlerFinished, logIdleCrawlers } from "./functions";
 
 const crawlerNames = ["Carl", "Donut", "Mordecai", "Mongo", "Katia", "Sir Rendlegore"];
 // const crawlerNames = Array.from({ length: 500 }, (_, i) => String(i));
 
 export class Scheduler {
-  public readonly urlStore: URLStore;
+  public readonly linkStore: LinkStore;
   // public readonly contentStore: ContentStore;
 
   public readonly contentStore: ContentStore;
@@ -19,7 +19,7 @@ export class Scheduler {
 
   public activeCrawlers: ActiveCrawlers = new Set();
   public idleCrawlers: IdleCrawlers = new Set();
-  private urlRetries: URLRetries = new Map();
+  private linkRetries: LinkRetries = new Map();
 
   private debugLogs = true;
   private appLogs = false;
@@ -28,7 +28,7 @@ export class Scheduler {
   public pagesCrawled = 0;
 
   public constructor(crawlURL: string, config: Config) {
-    this.urlStore = new URLStore(crawlURL, config);
+    this.linkStore = new LinkStore(crawlURL, config);
     this.contentStore = new ContentStore(config);
     this.quoteStore = new QuoteStore(config);
     this.config = config;
@@ -40,10 +40,10 @@ export class Scheduler {
         new Crawler(name, config, (crawlData) =>
           crawlerFinished(
             crawlData,
-            this.urlStore,
+            this.linkStore,
             this.contentStore,
             this.quoteStore,
-            this.urlRetries,
+            this.linkRetries,
             () => {
               this.pagesCrawled++;
             },
@@ -60,8 +60,8 @@ export class Scheduler {
     Where the magic happens
 
     Grabs a crawler
-    Takes a url from the pool (The pool then removes the url so it cant be given to another crawler)
-    Checks to see if the url has been visited (Shouldn't happen) and returns the crawler to the idle pool if so
+    Takes a link from the pool (The pool then removes the link so it cant be given to another crawler)
+    Checks to see if the link has been visited (Shouldn't happen) and returns the crawler to the idle pool if so
 
     Starts the crawler off and moves them to the active crawlers array to keep track of them
     When the crawler is finished, the crawlers page limit it checked and the crawler retired if the limit has been reached
@@ -73,27 +73,27 @@ export class Scheduler {
 
     this.idleCrawlers.delete(crawler);
 
-    if (this.debugLogs) console.log("➡️  from", `\x1b[36m${this.urlStore.getUrlPool().length}\x1b[0m urls`);
-    const url = this.urlStore.takeNextUrl(); // Take a URL
+    if (this.debugLogs) console.log("➡️  from", `\x1b[36m${this.linkStore.getLinkPool().length}\x1b[0m links`);
+    const link = this.linkStore.takeNextLink(); // Take a Link
 
-    if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
+    if (this.debugLogs) console.log("➡️  Assigning", link, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
 
-    // Check to see if url is known, if so add crawler back into the pool
-    // Not really needed as the store wont save a url in the url pool
-    if (this.urlStore.hasVisitedUrl(url)) {
-      this.urlStore.releaseUrl(url); //
+    // Check to see if link is known, if so add crawler back into the pool
+    // Not really needed as the store wont save a known link in the pool
+    if (this.linkStore.hasVisitedLink(link)) {
+      this.linkStore.releaseLink(link); //
 
-      if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
+      if (this.debugLogs) console.log(`📡 ${link} visited: skipping`);
       this.idleCrawlers.add(crawler);
       return;
     }
 
     const task = crawler
-      .crawl(url)
+      .crawl(link)
       .then(async (failure) => {
         if (!failure) return;
 
-        await fetchFailed(url, this.urlStore, failure, this.urlRetries, this.config, this.debugLogs);
+        await fetchFailed(link, this.linkStore, failure, this.linkRetries, this.config, this.debugLogs);
       })
       .finally(() => {
         // Cleanup of the crawlers when finished, different to "crawlerFinished()" as no data is passed through

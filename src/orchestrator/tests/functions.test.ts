@@ -15,7 +15,7 @@ describe("canScheduleCrawler", () => {
     jest.restoreAllMocks();
   });
 
-  it("allows assignment when an idle crawler and pending URL are available", () => {
+  it("allows assignment when an idle crawler and pending link are available", () => {
     const config = makeConfig();
     const scheduler = new Scheduler(crawlUrl, config);
 
@@ -30,10 +30,10 @@ describe("canScheduleCrawler", () => {
     expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
   });
 
-  it("does not assign when there are no pending URLs", () => {
+  it("does not assign when there are no pending links", () => {
     const config = makeConfig();
     const scheduler = new Scheduler(crawlUrl, config);
-    scheduler.urlStore.takeNextUrl();
+    scheduler.linkStore.takeNextLink();
 
     expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
   });
@@ -47,12 +47,12 @@ describe("canScheduleCrawler", () => {
     expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
   });
 
-  it("does not assign after the URL no-addition limit is reached", () => {
-    const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, url: 1 } });
+  it("does not assign after the link no-addition limit is reached", () => {
+    const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, links: 1 } });
     const scheduler = new Scheduler(crawlUrl, config);
-    void scheduler.urlStore.addUrls([crawlUrl]);
+    void scheduler.linkStore.addLinks([crawlUrl]);
 
-    expect(scheduler.urlStore.noNewAdditionLimitReached()).toBe(true);
+    expect(scheduler.linkStore.noNewAdditionLimitReached()).toBe(true);
     expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
   });
 
@@ -71,20 +71,20 @@ describe("canScheduleCrawler", () => {
     const scheduler = new Scheduler(crawlUrl, config);
     scheduler.quoteStore.addQuotes(["A quote."]);
     scheduler.quoteStore.addQuotes(["A quote."]);
-    const retryUrl = scheduler.urlStore.takeNextUrl();
-    scheduler.urlStore.releaseUrl(retryUrl);
-    expect(scheduler.urlStore.addRetryUrl(retryUrl)).toBe(true);
+    const retryUrl = scheduler.linkStore.takeNextLink();
+    scheduler.linkStore.releaseLink(retryUrl);
+    expect(scheduler.linkStore.addRetryLink(retryUrl)).toBe(true);
 
     expect(canScheduleCrawler(scheduler, config, false)).toBe(true);
   });
 
   it("schedules a pending retry when a no-addition limit has been reached", () => {
-    const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, url: 1 } });
+    const config = makeConfig({ storeRetryLimits: { ...defaultConfig.options.storeRetryLimits, links: 1 } });
     const scheduler = new Scheduler(crawlUrl, config);
-    void scheduler.urlStore.addUrls([crawlUrl]);
-    const retryUrl = scheduler.urlStore.takeNextUrl();
-    scheduler.urlStore.releaseUrl(retryUrl);
-    expect(scheduler.urlStore.addRetryUrl(retryUrl)).toBe(true);
+    void scheduler.linkStore.addLinks([crawlUrl]);
+    const retryUrl = scheduler.linkStore.takeNextLink();
+    scheduler.linkStore.releaseLink(retryUrl);
+    expect(scheduler.linkStore.addRetryLink(retryUrl)).toBe(true);
 
     expect(canScheduleCrawler(scheduler, config, false)).toBe(true);
   });

@@ -6,8 +6,6 @@
 - [Usage](#usage)
   - [Scripts](#scripts)
 - [Performance Benchmarks](#performance-benchmarks)
-  - [When crawling books to scrape.com](#when-crawling-books-to-scrapecom)
-  - [When crawling quotes to scrape.com](#when-crawling-quotes-to-scrapecom)
 - [Exit conditions](#exit-conditions)
 - [Boundary conditions](#boundary-conditions)
 - [Diagrams](#diagrams)
@@ -56,16 +54,16 @@ See "Scripts" section for commands
 
 
 ## Scripts
-| Script     | Action                                                             |
-|------------|--------------------------------------------------------------------|
-| dev        | Runs the application via the development server                    |
-| build      | Builds the app after checking for typescript errors                |
-| test       | Runs the unit tests                                                |
-| test-build | Runs the tests and builds the app, then deletes the resulting build|
-| clean      | Removes dist and node_modules folder then installs everything again|
-| format     | Formats all files with prettier                                    |
-| up         | Brings up the app in a docker container via compose                |
-| down       | Destroys the apps docker container                                 |
+| Script     | Action                                                              |
+|------------|---------------------------------------------------------------------|
+| dev        | Runs the application via the development server                     |
+| build      | Builds the app after checking for typescript errors                 |
+| test       | Runs the unit tests                                                 |
+| test-build | Runs the tests and builds the app, then deletes the resulting build |
+| clean      | Removes dist and node_modules folder then installs everything again |
+| format     | Formats all files with prettier                                     |
+| up         | Brings up the app in a docker container via compose                 |
+| down       | Destroys the apps docker container                                  |
 
 
 
@@ -73,26 +71,43 @@ See "Scripts" section for commands
 The benchmarks were run against these two websites because they are finite unlike the monzo site, meaning the system will stop naturally instead of hitting one of the boundary conditions
 Each entry is an average of 3 runs
 
-## When crawling [books to scrape.com](https://books.toscrape.com/)
-| Crawlers | Execution Time (s) | Speedup |
-|:---------:|:-------------------:|:--------:|
-| 1 | 133.69 | 1.00x |
-| 2 | 78.14 | 1.71 |
-| 4 | 41.56 | 3.2 |
-| 6 | 30.78 | 4.34 |
-| 8 | 25.55 | 5.23 |
-| 10 | 21.88 | 6.11 |
-
-
-## When crawling [quotes to scrape.com](https://quotes.toscrape.com/)
-| Crawlers | Execution Time (s) | Speedup |
-|:---------:|:-------------------:|:--------:|
-| 1 | 56.56 | 1.00x |
-| 2 | 30.75 | 1.8 |
-| 4 | 20.90 | 2.7 |
-| 6 | 10.83 | 5.2 |
-| 8 | 9.18 | 6.1 |
-| 10 | 7.08 | 7.9 |
+<!-- https://www.htmltables.io/ -->
+<table>
+  <tr>
+    <td valign="top" width="50%" align="center">
+      <h2>When crawling <a href="https://books.toscrape.com/">books to scrape.com</a></h2>
+      <table align="center">
+        <thead>
+          <tr><th align="center">Crawlers</th><th align="center">Execution Time (s)</th><th align="center">Speedup</th></tr>
+        </thead>
+        <tbody>
+          <tr><td align="center">1</td><td align="center">133.69</td><td align="center">1.00x</td></tr>
+          <tr><td align="center">2</td><td align="center">78.14</td><td align="center">1.71</td></tr>
+          <tr><td align="center">4</td><td align="center">41.56</td><td align="center">3.2</td></tr>
+          <tr><td align="center">6</td><td align="center">30.78</td><td align="center">4.34</td></tr>
+          <tr><td align="center">8</td><td align="center">25.55</td><td align="center">5.23</td></tr>
+          <tr><td align="center">10</td><td align="center">21.88</td><td align="center">6.11</td></tr>
+        </tbody>
+      </table>
+    </td>
+    <td valign="top" width="50%" align="center">
+      <h2>When crawling <a href="https://quotes.toscrape.com/">quotes to scrape.com</a></h2>
+      <table align="center">
+        <thead>
+          <tr><th align="center">Crawlers</th><th align="center">Execution Time (s)</th><th align="center">Speedup</th></tr>
+        </thead>
+        <tbody>
+          <tr><td align="center">1</td><td align="center">56.56</td><td align="center">1.00x</td></tr>
+          <tr><td align="center">2</td><td align="center">30.75</td><td align="center">1.8</td></tr>
+          <tr><td align="center">4</td><td align="center">20.90</td><td align="center">2.7</td></tr>
+          <tr><td align="center">6</td><td align="center">10.83</td><td align="center">5.2</td></tr>
+          <tr><td align="center">8</td><td align="center">9.18</td><td align="center">6.1</td></tr>
+          <tr><td align="center">10</td><td align="center">7.08</td><td align="center">7.9</td></tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
 
 
 
@@ -104,14 +119,15 @@ Each entry is an average of 3 runs
 
 # Boundary conditions
 These conditions will terminate the program, either forcefully or by not assigning any more crawlers when one of the following have been met
-| Termination Condition | Category | Description |
-|:---|:---|:---|
-| URL Exhaustion | Crawl finished gracefully | All discoverable URLs have been processed. |
-| Global Page Limit | Boundary reached | Limits the system to a total number of pages crawled |
-| Individual Crawler Limit | Boundary reached | Limits the Crawler to a total number of pages (Different to total system limit) |
-| URL Stagnation | Boundary reached | Halts the system after so many addUrl() calls without an update |
-| Content Stagnation | Boundary reached | Halts the system after so many addContent() calls without an update |
-| Quote Stagnation | Boundary reached | Halts the system after so many addQuote() calls without an update |
+
+| Termination Condition    | Category                  | Description                                                                     |
+|:-------------------------|:--------------------------|:--------------------------------------------------------------------------------|
+| URL Exhaustion           | Crawl finished gracefully | All discoverable URLs have been processed.                                      |
+| Global Page Limit        | Boundary reached          | Limits the system to a total number of pages crawled                            |
+| Individual Crawler Limit | Boundary reached          | Limits the Crawler to a total number of pages (Different to total system limit) |
+| URL Stagnation           | Boundary reached          | Halts the system after so many addUrl() calls without an update                 |
+| Content Stagnation       | Boundary reached          | Halts the system after so many addContent() calls without an update             |
+| Quote Stagnation         | Boundary reached          | Halts the system after so many addQuote() calls without an update               |
 
 The stagnation conditions (url, content & quote) can be reset if a new url comes in, meaning the system could be wanting to pause because there are no new urls waiting to be crawled but a currently active crawler may return a new url.
 

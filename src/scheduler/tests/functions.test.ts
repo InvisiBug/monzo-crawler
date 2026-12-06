@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import { config as defaultConfig } from "@/config";
 import { ContentStore } from "@/stores/contentStore";
 import { QuoteStore } from "@/stores/quotesStore";
-import { URLStore } from "@/stores/urlStore";
+import { LinkStore } from "@/stores/linkStore";
 import type { CrawlLog } from "@/types";
 import { crawlerFinished, fetchFailed, logIdleCrawlers } from "../functions";
 
@@ -15,46 +15,46 @@ const makeConfig = (maxUrlRetries = 3) => ({
 describe("crawlerFinished", () => {
   it("records a successful crawl and its discovered content", async () => {
     const config = makeConfig();
-    const urlStore = new URLStore(crawlUrl, config);
+    const linkStore = new LinkStore(crawlUrl, config);
     const contentStore = new ContentStore(config);
     const quoteStore = new QuoteStore(config);
-    const urlRetries = new Map([[crawlUrl, 1]]);
+    const linkRetries = new Map([[crawlUrl, 1]]);
     const crawlLog: CrawlLog[] = [];
     const incrementPagesCrawled = jest.fn();
-    expect(urlStore.takeNextUrl()).toBe(crawlUrl);
+    expect(linkStore.takeNextLink()).toBe(crawlUrl);
 
     const data = {
       crawlerName: "Carl",
       crawledUrl: crawlUrl,
-      urlsFound: ["https://quotes.example.com/page/2"],
+      linksFound: ["https://quotes.example.com/page/2"],
       hash: 1234,
       quotes: ["A quote.", " Another quote. "],
     };
 
-    await crawlerFinished(data, urlStore, contentStore, quoteStore, urlRetries, incrementPagesCrawled, crawlLog, false);
+    await crawlerFinished(data, linkStore, contentStore, quoteStore, linkRetries, incrementPagesCrawled, crawlLog, false);
 
-    expect(urlRetries.has(crawlUrl)).toBe(false);
+    expect(linkRetries.has(crawlUrl)).toBe(false);
     expect(incrementPagesCrawled).toHaveBeenCalledTimes(1);
-    expect(urlStore.hasVisitedUrl(crawlUrl)).toBe(true);
-    expect(urlStore.getUrlPool()).toEqual(["https://quotes.example.com/page/2"]);
+    expect(linkStore.hasVisitedLink(crawlUrl)).toBe(true);
+    expect(linkStore.getLinkPool()).toEqual(["https://quotes.example.com/page/2"]);
     expect(contentStore.getHashes()).toEqual([{ crawledUrl: crawlUrl, hash: 1234 }]);
     expect(quoteStore.getEntries()).toEqual(["A quote.", "Another quote."]);
     expect(crawlLog).toEqual([{ ...data, linksAdded: true }]);
   });
 
-  it("records when no newly discovered URLs were added", async () => {
+  it("records when no newly discovered links were added", async () => {
     const config = makeConfig();
-    const urlStore = new URLStore(crawlUrl, config);
+    const linkStore = new LinkStore(crawlUrl, config);
     const contentStore = new ContentStore(config);
     const quoteStore = new QuoteStore(config);
     const crawlLog: CrawlLog[] = [];
-    const data = { crawlerName: "Carl", crawledUrl: crawlUrl, urlsFound: [], hash: 1 };
-    expect(urlStore.takeNextUrl()).toBe(crawlUrl);
+    const data = { crawlerName: "Carl", crawledUrl: crawlUrl, linksFound: [], hash: 1 };
+    expect(linkStore.takeNextLink()).toBe(crawlUrl);
 
-    await crawlerFinished(data, urlStore, contentStore, quoteStore, new Map(), () => {}, crawlLog, false);
+    await crawlerFinished(data, linkStore, contentStore, quoteStore, new Map(), () => {}, crawlLog, false);
 
     expect(crawlLog).toEqual([{ ...data, linksAdded: false }]);
-    expect(urlStore.getVisitedUrls()).toEqual([crawlUrl]);
+    expect(linkStore.getVisitedLinks()).toEqual([crawlUrl]);
   });
 });
 
@@ -63,35 +63,35 @@ describe("fetchFailed", () => {
     jest.restoreAllMocks();
   });
 
-  it("releases and queues the URL for retry while attempts remain", async () => {
+  it("releases and queues the link for retry while attempts remain", async () => {
     const config = makeConfig(3);
-    const urlStore = new URLStore(crawlUrl, config);
-    const url = urlStore.takeNextUrl();
+    const linkStore = new LinkStore(crawlUrl, config);
+    const link = linkStore.takeNextLink();
     const retries = new Map<string, number>();
     jest.spyOn(console, "warn").mockImplementation(() => {});
     jest.spyOn(console, "log").mockImplementation(() => {});
 
-    await fetchFailed(url, urlStore, { code: "ECONNRESET" }, retries, config, false);
+    await fetchFailed(link, linkStore, { code: "ECONNRESET" }, retries, config, false);
 
-    expect(retries.get(url)).toBe(1);
-    expect(urlStore.getRetryPool()).toEqual([url]);
-    expect(urlStore.getPendingUrlCount()).toBe(1);
-    expect(urlStore.getVisitedUrls()).toEqual([]);
+    expect(retries.get(link)).toBe(1);
+    expect(linkStore.getRetryPool()).toEqual([link]);
+    expect(linkStore.getPendingLinkCount()).toBe(1);
+    expect(linkStore.getVisitedLinks()).toEqual([]);
   });
 
-  it("marks the URL failed when the retry limit is reached", async () => {
+  it("marks the link failed when the retry limit is reached", async () => {
     const config = makeConfig(2);
-    const urlStore = new URLStore(crawlUrl, config);
-    const url = urlStore.takeNextUrl();
-    const retries = new Map([[url, 1]]);
+    const linkStore = new LinkStore(crawlUrl, config);
+    const link = linkStore.takeNextLink();
+    const retries = new Map([[link, 1]]);
     jest.spyOn(console, "warn").mockImplementation(() => {});
 
-    await fetchFailed(url, urlStore, { code: "HTTP_ERROR", status: 500 }, retries, config, false);
+    await fetchFailed(link, linkStore, { code: "HTTP_ERROR", status: 500 }, retries, config, false);
 
-    expect(retries.get(url)).toBe(2);
-    expect(urlStore.getRetryPool()).toEqual([]);
-    expect(urlStore.getPendingUrlCount()).toBe(0);
-    expect(urlStore.addRetryUrl(url)).toBe(false);
+    expect(retries.get(link)).toBe(2);
+    expect(linkStore.getRetryPool()).toEqual([]);
+    expect(linkStore.getPendingLinkCount()).toBe(0);
+    expect(linkStore.addRetryLink(link)).toBe(false);
   });
 });
 

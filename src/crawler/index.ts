@@ -1,4 +1,4 @@
-import { fetchPage, extractUrlsFromHtml, generatePageHash, extractQuotesFromHtml } from "./functions";
+import { fetchPage, extractLinksFromHtml, generatePageHash, extractQuotesFromHtml } from "./functions";
 import type { Config, CrawlerFinished, CrawlFailure } from "@/types";
 
 export class Crawler {
@@ -34,7 +34,7 @@ export class Crawler {
 
       const webpage = await fetchPage(pageToCrawl);
 
-      const urlsFoundOnPage = extractUrlsFromHtml(webpage, pageToCrawl);
+      const linksFoundOnPage = extractLinksFromHtml(webpage, pageToCrawl);
 
       const pageHash = generatePageHash(webpage);
 
@@ -47,12 +47,12 @@ export class Crawler {
       //* Craw limit reached check
       if (this.crawlsUndertaken >= this.config.options.maxPagesPerCrawler) this.pageLimitReached = true;
 
-      if (this.assessmentLogs) console.log({ urlVisited: pageToCrawl, linksFound: urlsFoundOnPage });
+      if (this.assessmentLogs) console.log({ urlVisited: pageToCrawl, linksFound: linksFoundOnPage });
 
       await this.crawlerFinished({
         crawlerName: this.name,
         crawledUrl: pageToCrawl,
-        urlsFound: urlsFoundOnPage,
+        linksFound: linksFoundOnPage,
         hash: pageHash,
         quotes: quote,
       });

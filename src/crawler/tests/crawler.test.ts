@@ -42,7 +42,7 @@ describe("Crawler", () => {
     expect(crawlerFinished).toHaveBeenCalledWith({
       crawlerName: name,
       crawledUrl: config.crawlURL,
-      urlsFound: ["https://crawlme.monzo.com/about.html"],
+      linksFound: ["https://crawlme.monzo.com/about.html"],
       hash: generatePageHash(html),
       quotes: ["A crawler quote."],
     });

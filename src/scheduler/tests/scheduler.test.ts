@@ -16,11 +16,11 @@ describe("Scheduler", () => {
     scheduler.idleCrawlers.clear();
 
     expect(() => scheduler.crawlerScheduler()).not.toThrow();
-    expect(scheduler.urlStore.getUrlPool()).toEqual([crawlUrl]);
+    expect(scheduler.linkStore.getLinkPool()).toEqual([crawlUrl]);
     expect(scheduler.activeCrawlers.size).toBe(0);
   });
 
-  it("assigns a URL to an idle crawler and returns it to idle after completion", async () => {
+  it("assigns a link to an idle crawler and returns it to idle after completion", async () => {
     const scheduler = new Scheduler(crawlUrl, config);
     const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
     const crawler = {

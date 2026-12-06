@@ -1,4 +1,4 @@
-import type { CrawlFailure, Config, URLStore, CrawlerReport, Crawler, URLRetries, CrawlLog } from "@/types";
+import type { CrawlFailure, Config, LinkStore, CrawlerReport, Crawler, LinkRetries, CrawlLog } from "@/types";
 import type { ContentStore } from "@/stores/contentStore";
 import type { QuoteStore } from "@/stores/quotesStore";
 /**
@@ -9,24 +9,24 @@ import type { QuoteStore } from "@/stores/quotesStore";
  */
 export const crawlerFinished = async (
   crawlData: CrawlerReport,
-  urlStore: URLStore,
+  linkStore: LinkStore,
   contentStore: ContentStore,
   quoteStore: QuoteStore,
-  urlRetries: URLRetries,
+  linkRetries: LinkRetries,
   incrementPagesCrawled: () => void,
   crawlLog: CrawlLog[],
   appLogs: boolean,
 ): Promise<void> => {
-  const { crawledUrl, hash, urlsFound, quotes } = crawlData;
+  const { crawledUrl, hash, linksFound, quotes } = crawlData;
 
-  urlRetries.delete(crawledUrl); // Remove this url from the retries list
+  linkRetries.delete(crawledUrl); // Remove this link from the retries list
   incrementPagesCrawled(); // Increment total page counter
 
-  await urlStore.addVisitedURL(crawledUrl); // Add to visited first to prevent the original URL being added to the pool
+  await linkStore.addVisitedLink(crawledUrl); // Add to visited first to prevent the original URL being added to the pool
 
   if (appLogs) console.log("Crawl Finished", crawlData);
 
-  const linksAdded = await urlStore.addUrls(urlsFound, false); // Add links to the url store
+  const linksAdded = await linkStore.addLinks(linksFound, false); // Add links to the link store
   crawlLog.push({ ...crawlData, linksAdded });
 
   contentStore.addPageHash({ crawledUrl, hash }); // Add page to content store
@@ -35,37 +35,37 @@ export const crawlerFinished = async (
 
 /**
  *  * fetchFailed
- *  Adds the bad url and the number of attempts to the urlRetries array
- *  If the number of retries is below the limit, add the url back to the pool
- *  otherwise drop the url
+ *  Adds the bad link and the number of attempts to the linkRetries array
+ *  If the number of retries is below the limit, add the link back to the pool
+ *  otherwise drop the link
  */
 export const fetchFailed = async (
-  url: string,
-  urlStore: URLStore,
+  link: string,
+  linkStore: LinkStore,
   failure: CrawlFailure,
-  urlRetries: URLRetries,
+  linkRetries: LinkRetries,
   config: Config,
   debugLogs: boolean,
 ) => {
-  urlStore.releaseUrl(url);
+  linkStore.releaseLink(link);
 
-  const attempts = (urlRetries.get(url) ?? 0) + 1;
-  urlRetries.set(url, attempts);
+  const attempts = (linkRetries.get(link) ?? 0) + 1;
+  linkRetries.set(link, attempts);
 
-  // If attempt limit hasn't been reached add the url back into the pool otherwise drop the url
+  // If attempt limit hasn't been reached add the link back into the pool otherwise drop the link
   if (attempts < config.options.maxUrlRetries) {
     // await delay(5000); // wait 5 seconds before retrying
-    urlStore.addRetryUrl(url);
+    linkStore.addRetryLink(link);
 
     if (debugLogs) {
-      console.log(`Retrying ${url} after ${failure.code} (attempt ${attempts + 1}/${config.options.maxUrlRetries})`);
+      console.log(`Retrying ${link} after ${failure.code} (attempt ${attempts + 1}/${config.options.maxUrlRetries})`);
     }
   } else {
-    urlStore.markUrlFailed(url); // Track the bad url
-    if (debugLogs) console.warn(`Dropping ${url} after ${attempts} failed crawl attempts (${failure.code})`);
+    linkStore.markLinkFailed(link); // Track the bad link
+    if (debugLogs) console.warn(`Dropping ${link} after ${attempts} failed crawl attempts (${failure.code})`);
   }
 
-  console.warn(`Server error ${failure.status} received while crawling ${url}`);
+  console.warn(`Server error ${failure.status} received while crawling ${link}`);
 };
 
 export const logIdleCrawlers = (idleCrawlers: Set<Crawler>) => {
