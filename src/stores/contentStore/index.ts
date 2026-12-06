@@ -1,5 +1,5 @@
 import type { Config, PageHashEntry } from "@/types";
-import { GenericStore } from "@/genericStore";
+import { GenericStore } from "@/stores/genericStore";
 
 export class ContentStore extends GenericStore<PageHashEntry, number> {
   private log = false;

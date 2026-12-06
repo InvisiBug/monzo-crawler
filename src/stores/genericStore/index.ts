@@ -38,6 +38,9 @@ export class GenericStore<T, K> {
     return this.addEntries([entry]) > 0;
   }
 
+  /*
+    Base "add" function for all stores, checks happen her to make sure new entries are unique
+  */
   public addEntries(entries: Iterable<T>): number {
     let addedCount = 0;
 

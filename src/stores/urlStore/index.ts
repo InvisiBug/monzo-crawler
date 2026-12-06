@@ -1,7 +1,6 @@
 import type { Config } from "@/types";
-import { GenericStore } from "@/genericStore";
-import { isValidUrl } from "@/urlStore/functions";
-import type { Pool } from "@/types";
+import { GenericStore } from "@/stores/genericStore";
+import { isValidUrl } from "@/stores/urlStore/functions";
 
 export class URLStore extends GenericStore<string, string> {
   private readonly retryPool: GenericStore<string, string>;

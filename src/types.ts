@@ -1,9 +1,9 @@
 import { config } from "@/config";
-import { Scheduler as scheduler } from "./scheduler";
-import { Crawler as crawler } from "./crawler";
-import { ContentStore as contentStore } from "./contentStore";
-import { URLStore as urlStore } from "@/urlStoreV2";
-import { QuoteStore as quoteStore } from "@/quoteStoreV2";
+import { Scheduler as scheduler } from "@/scheduler";
+import { Crawler as crawler } from "@/crawler";
+import { ContentStore as contentStore } from "@/stores/contentStore";
+import { URLStore as urlStore } from "@/stores/urlStore";
+import { QuoteStore as quoteStore } from "@/stores/quotesStore";
 
 export type Scheduler = scheduler;
 export type Crawler = crawler;

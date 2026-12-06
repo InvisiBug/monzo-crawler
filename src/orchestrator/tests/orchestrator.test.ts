@@ -1,0 +1,28 @@
+import { afterEach, describe, expect, it, jest } from "@jest/globals";
+import { writeFile } from "node:fs/promises";
+import { config as defaultConfig } from "@/config";
+import { Orchestrator } from "../index";
+
+jest.mock("node:fs/promises", () => ({
+  writeFile: jest.fn(),
+}));
+
+describe("Orchestrator", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.clearAllMocks();
+  });
+
+  it("ends when the page limit prevents scheduling and writes the crawl log", async () => {
+    const config = {
+      ...defaultConfig,
+      options: { ...defaultConfig.options, totalMaxPages: 0 },
+    };
+    const orchestrator = new Orchestrator(config.crawlURL, config);
+    jest.spyOn(console, "log").mockImplementation(() => {});
+
+    await expect(orchestrator.run()).resolves.toBeUndefined();
+
+    expect(writeFile).toHaveBeenCalledWith("crawl-log.json", "[]", "utf8");
+  });
+});

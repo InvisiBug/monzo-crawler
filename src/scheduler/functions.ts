@@ -1,6 +1,6 @@
 import type { CrawlFailure, Config, URLStore, CrawlerReport, Crawler, URLRetries, CrawlLog } from "@/types";
-import type { ContentStore } from "@/contentStoreV2";
-import type { QuoteStore } from "@/quoteStoreV2";
+import type { ContentStore } from "@/stores/contentStore";
+import type { QuoteStore } from "@/stores/quotesStore";
 /**
  * * crawlerFinished (Callback function)
  * Handles a successfully completed crawl: clears its retry count, increments
@@ -29,7 +29,7 @@ export const crawlerFinished = async (
   const linksAdded = await urlStore.addUrls(urlsFound, false); // Add links to the url store
   crawlLog.push({ ...crawlData, linksAdded });
 
-  contentStore.addPageHash({ crawledUrl: crawledUrl, hash: hash }); // Add page to content store
+  contentStore.addPageHash({ crawledUrl, hash }); // Add page to content store
   quoteStore.addQuotes(quotes);
 };
 

@@ -1,6 +1,6 @@
-import { ContentStore } from "@/contentStoreV2";
-import { URLStore } from "@/urlStoreV2";
-import { QuoteStore } from "@/quoteStoreV2";
+import { ContentStore } from "@/stores/contentStore";
+import { URLStore } from "@/stores/urlStore";
+import { QuoteStore } from "@/stores/quotesStore";
 import { Crawler } from "@/crawler";
 import type { Config, CrawlLog, URLRetries, IdleCrawlers, ActiveCrawlers } from "@/types";
 import { fetchFailed, crawlerFinished, logIdleCrawlers } from "./functions";
@@ -30,7 +30,7 @@ export class Scheduler {
   public constructor(crawlURL: string, config: Config) {
     this.urlStore = new URLStore(crawlURL, config);
     this.contentStore = new ContentStore(config);
-    this.quoteStore = new QuoteStore();
+    this.quoteStore = new QuoteStore(config);
     this.config = config;
 
     // Instantiate crawlers based on list of names

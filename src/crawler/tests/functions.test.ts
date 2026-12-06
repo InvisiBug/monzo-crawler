@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import axios, { type AxiosResponse } from "axios";
-import { fetchPage, extractUrlsFromHtml, normalizeUrl } from "../functions.js";
+import { fetchPage, extractUrlsFromHtml, extractQuotesFromHtml, generatePageHash, normalizeUrl } from "../functions.js";
 
 describe("fetchPage", () => {
   afterEach(() => {
@@ -32,6 +32,13 @@ describe("fetchPage", () => {
         },
       }),
     );
+  });
+
+  it("propagates a request error", async () => {
+    const error = new Error("Network unavailable");
+    jest.spyOn(axios, "get").mockRejectedValue(error);
+
+    await expect(fetchPage("https://crawlme.monzo.com/")).rejects.toBe(error);
   });
 });
 
@@ -86,7 +93,7 @@ describe("extractUrlsFromHtml", () => {
     expect(extractUrlsFromHtml(mockedHtml, url)).toEqual([]);
   });
 
-  it.only("returns a link to an external site", () => {
+  it("returns a link to an external site", () => {
     const mockedHtml = `
     <html>
       <body>
@@ -96,6 +103,40 @@ describe("extractUrlsFromHtml", () => {
     </html>`;
 
     expect(extractUrlsFromHtml(mockedHtml, url)).toEqual(["https://facebook.com/"]);
+  });
+
+  it("resolves root-relative links and removes fragments", () => {
+    const html = `
+      <a href="/category/books">Books</a>
+      <a href="/category/books#page-2">Same page with fragment</a>
+      <a href="#top">Page fragment</a>
+    `;
+
+    expect(extractUrlsFromHtml(html, "https://someurl.com/catalogue/")).toEqual([
+      "https://someurl.com/category/books",
+      "https://someurl.com/category/books#page-2",
+    ]);
+  });
+
+  it("deduplicates identical normalized URLs while preserving their order", () => {
+    const html = `
+      <a href="/page">First</a>
+      <a href="https://someurl.com/page">Duplicate</a>
+      <a href="/other">Other</a>
+    `;
+
+    expect(extractUrlsFromHtml(html, url)).toEqual(["https://someurl.com/page", "https://someurl.com/other"]);
+  });
+
+  it("ignores empty href values and unsupported protocols", () => {
+    const html = `
+      <a href="">Empty</a>
+      <a href="javascript:alert(1)">Script</a>
+      <a href="mailto:test@example.com">Email</a>
+      <a href="tel:+123456789">Phone</a>
+    `;
+
+    expect(extractUrlsFromHtml(html, url)).toEqual([]);
   });
 });
 
@@ -107,9 +148,69 @@ describe("normalizeUrl", () => {
     expect(normalizeUrl(foundLink, host)).toEqual("https://somehost.com/alink.html");
   });
 
-  it("returns null when a link is outside the domain", () => {
-    const foundLink = "mailto://alink.html";
+  it("returns null for unsupported protocols", () => {
+    expect(normalizeUrl("mailto:test@example.com", host)).toBeNull();
+    expect(normalizeUrl("javascript:alert(1)", host)).toBeNull();
+  });
 
-    expect(normalizeUrl(foundLink, host)).toEqual(null);
+  it("returns null when the base URL is invalid", () => {
+    expect(normalizeUrl("/page", "not a URL")).toBeNull();
+  });
+
+  it("normalizes absolute URLs and preserves query strings and fragments", () => {
+    expect(normalizeUrl("https://another.example/page?q=1#top", host)).toBe("https://another.example/page?q=1#top");
+  });
+});
+
+describe("extractQuotesFromHtml", () => {
+  it("extracts straight and curly quoted text", () => {
+    const html = `<body>
+      <p>"A straight quote." and “A curly quote.”</p>
+    </body>`;
+
+    expect(extractQuotesFromHtml(html)).toEqual(["A straight quote.", "A curly quote."]);
+  });
+
+  it("trims quotes and ignores empty matches", () => {
+    const html = `<body><p>"  Keep this.  " “   ” ""</p></body>`;
+
+    expect(extractQuotesFromHtml(html)).toEqual(["Keep this."]);
+  });
+
+  it("does not extract quoted text from script, style, or noscript elements", () => {
+    const html = `<body>
+      <p>“Visible quote.”</p>
+      <script>"Script quote."</script>
+      <style>"Style quote."</style>
+      <noscript>“Fallback quote.”</noscript>
+    </body>`;
+
+    expect(extractQuotesFromHtml(html)).toEqual(["Visible quote."]);
+  });
+
+  it("returns an empty list when no quote is found", () => {
+    expect(extractQuotesFromHtml("<body>No quoted text</body>")).toEqual([]);
+  });
+});
+
+describe("generatePageHash", () => {
+  it("returns the same hash for the same page", () => {
+    expect(generatePageHash("<html>page</html>")).toBe(generatePageHash("<html>page</html>"));
+  });
+
+  it("returns a different hash for different page contents", () => {
+    expect(generatePageHash("first page")).not.toBe(generatePageHash("second page"));
+  });
+
+  it("returns zero for an empty page", () => {
+    expect(generatePageHash("")).toBe(0);
+  });
+
+  it("keeps the result within the signed 32-bit integer range", () => {
+    const hash = generatePageHash("a".repeat(1000));
+
+    expect(Number.isInteger(hash)).toBe(true);
+    expect(hash).toBeGreaterThanOrEqual(-2_147_483_648);
+    expect(hash).toBeLessThanOrEqual(2_147_483_647);
   });
 });

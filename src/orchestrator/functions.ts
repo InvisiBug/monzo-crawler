@@ -12,6 +12,7 @@ export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLo
   const numRetryURLs = scheduler.urlStore.getRetryUrlCount();
   const urlNoAdditionLimit = scheduler.urlStore.noNewAdditionLimitReached();
   const contentNoAdditionLimit = scheduler.contentStore.noNewAdditionLimitReached();
+  const quotesNoAdditionLimit = scheduler.quoteStore.noNewAdditionLimitReached();
   const pagesCrawledLimit = scheduler.pagesCrawled + scheduler.activeCrawlers.size >= config.options.totalMaxPages;
 
   // Not used to determine exit conditions, here for logging
@@ -32,6 +33,7 @@ export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLo
       numVisitedUrls,
       urlNoAdditionLimit,
       contentNoAdditionLimit,
+      quotesNoAdditionLimit,
       pagesCrawledLimit,
       continue: assignNewCrawler,
     });
@@ -47,11 +49,14 @@ export const logExitConditions = (scheduler: Scheduler, config: Config) => {
   const numUrls = scheduler.urlStore.getPendingUrlCount();
   const noUrlUpdateLimit = scheduler.urlStore.noNewAdditionLimitReached();
   const noContentUpdateLimit = scheduler.contentStore.noNewAdditionLimitReached();
+  const quotesNoAdditionLimit = scheduler.quoteStore.noNewAdditionLimitReached();
+
   const pagesCrawledLimit = scheduler.pagesCrawled >= config.options.totalMaxPages;
 
   if (numIdleCrawlers <= 0) console.log("⚠️  No idle crawlers");
   if (numUrls <= 0) console.log("⚠️  No URLs left");
   if (noUrlUpdateLimit) console.log("⚠️  URL store no addition limit reached");
   if (noContentUpdateLimit) console.log("⚠️  Content store no addition limit reached");
+  if (quotesNoAdditionLimit) console.log("⚠️  Quote store no addition limit reached");
   if (pagesCrawledLimit) console.log("⚠️  Total page crawled limit reached");
 };

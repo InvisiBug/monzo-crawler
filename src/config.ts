@@ -1,7 +1,7 @@
 export const config = {
   // crawlURL: "https://crawlme.monzo.com/index.html",
-  crawlURL: "https://books.toscrape.com/",
-  // crawlURL: "https://quotes.toscrape.com/",
+  // crawlURL: "https://books.toscrape.com/",
+  crawlURL: "https://quotes.toscrape.com/",
   // crawlURL: "https://crawler-test.com/",
   options: {
     totalMaxPages: 2000, // How many total pages will the system look at
@@ -10,7 +10,7 @@ export const config = {
     storeRetryLimits: {
       url: 1000,
       content: 500,
-      quotes: 100,
+      quotes: 1,
     },
     maxUrlRetries: 3, // Total crawl attempts before a failing URL is removed from the pool permanently
   },
