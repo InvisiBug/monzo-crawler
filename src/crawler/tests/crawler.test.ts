@@ -33,6 +33,7 @@ describe("Crawler", () => {
 
     const response = { data: html } as unknown as AxiosResponse<string>;
     const getSpy = jest.spyOn(axios, "get").mockResolvedValue(response);
+    jest.spyOn(console, "log").mockImplementation(() => {});
 
     const crawler = new Crawler(name, config, crawlerFinished);
 
@@ -55,6 +56,7 @@ describe("Crawler", () => {
     const response = { data: "<html></html>" } as unknown as AxiosResponse<string>;
 
     jest.spyOn(axios, "get").mockResolvedValue(response);
+    jest.spyOn(console, "log").mockImplementation(() => {});
 
     const crawler = new Crawler(name, config, crawlerFinished);
     expect(crawler.getPageLimitReached()).toBe(false);
@@ -66,7 +68,10 @@ describe("Crawler", () => {
 
   it("does not reach the page limit when a crawl fails", async () => {
     const failure = Object.assign(new Error("Connection reset"), { code: "ECONNRESET" });
+
     jest.spyOn(axios, "get").mockRejectedValue(failure);
+    jest.spyOn(console, "log").mockImplementation(() => {});
+
     const callback = jest.fn() as CrawlerFinished;
     const crawler = new Crawler(name, config, callback);
 
@@ -80,7 +85,10 @@ describe("Crawler", () => {
       code: "ERR_BAD_RESPONSE",
       response: { status: 503 },
     });
+
     jest.spyOn(axios, "get").mockRejectedValue(failure);
+    jest.spyOn(console, "log").mockImplementation(() => {});
+
     const crawler = new Crawler(name, config, jest.fn() as CrawlerFinished);
 
     await expect(crawler.crawl(config.crawlURL)).resolves.toEqual({
@@ -91,6 +99,8 @@ describe("Crawler", () => {
 
   it("uses UNKNOWN_ERROR when the thrown value has no string error code", async () => {
     jest.spyOn(axios, "get").mockRejectedValue({ code: 123 });
+    jest.spyOn(console, "log").mockImplementation(() => {});
+
     const crawler = new Crawler(name, config, jest.fn() as CrawlerFinished);
 
     await expect(crawler.crawl(config.crawlURL)).resolves.toEqual({ code: "UNKNOWN_ERROR" });

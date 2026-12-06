@@ -51,7 +51,7 @@ export class Orchestrator {
     // console.log(this.scheduler.quoteStore.getEntries());
 
     const endTime = performance.now();
-    console.log("Crawl took", (endTime - this.startTime) / 1000, "seconds");
+    console.log("Crawl took", ((endTime - this.startTime) / 1000).toFixed(2), "seconds, Pages crawled:", this.scheduler.urlStore.getVisitedUrlCount());
   }
 }
 

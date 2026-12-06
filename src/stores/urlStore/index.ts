@@ -7,6 +7,7 @@ export class URLStore extends GenericStore<string, string> {
   private readonly visitedUrls: GenericStore<string, string>;
   private readonly inFlightUrls: GenericStore<string, string>;
   private readonly failedUrls: GenericStore<string, string>;
+
   private readonly hostname: string;
 
   public constructor(crawlURL: string, config: Config) {

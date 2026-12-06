@@ -1,6 +1,6 @@
 export const config = {
-  crawlURL: "https://crawlme.monzo.com/index.html",
-  // crawlURL: "https://books.toscrape.com/",
+  // crawlURL: "https://crawlme.monzo.com/index.html",
+  crawlURL: "https://books.toscrape.com/",
   // crawlURL: "https://quotes.toscrape.com/",
   // crawlURL: "https://crawler-test.com/",
   options: {
@@ -10,7 +10,7 @@ export const config = {
     storeRetryLimits: {
       url: 1000,
       content: 500,
-      quotes: 1,
+      quotes: 500,
     },
     logs: {
       exitCondition: true,

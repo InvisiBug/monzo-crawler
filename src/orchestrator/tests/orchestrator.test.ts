@@ -23,6 +23,8 @@ describe("Orchestrator", () => {
 
     await expect(orchestrator.run()).resolves.toBeUndefined();
 
-    expect(writeFile).toHaveBeenCalledWith("crawl-log.json", "[]", "utf8");
+    expect(writeFile).toHaveBeenNthCalledWith(1, "./logs/crawl-log.json", "[]", "utf8");
+    expect(writeFile).toHaveBeenNthCalledWith(2, "./logs/quotes.json", "[]", "utf8");
+    expect(writeFile).toHaveBeenNthCalledWith(3, "./logs/links.json", "[]", "utf8");
   });
 });
