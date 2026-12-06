@@ -10,7 +10,7 @@ export class Orchestrator {
   private readonly config: Config;
   private scheduler: Scheduler;
 
-  private debugLogs = false;
+  private debugLogs = true;
   private exitConditionLogs = true;
 
   public constructor(crawlURL: string, config: Config) {
@@ -36,7 +36,7 @@ export class Orchestrator {
       // Crawl over, no active crawlers left
       if (this.scheduler.activeCrawlers.size === 0) {
         if (this.exitConditionLogs) logExitConditions(this.scheduler, this.config);
-        if (this.debugLogs) console.log("🏰 No active crawlers, collapse the dungeon 🏰");
+        if (this.exitConditionLogs) console.log("🏰 No active crawlers, collapse the dungeon 🏰");
         break;
       }
 

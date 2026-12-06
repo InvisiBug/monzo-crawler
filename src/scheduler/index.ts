@@ -17,7 +17,7 @@ export class Scheduler {
   public idleCrawlers: IdleCrawlers = new Set();
   private urlRetries: URLRetries = new Map();
 
-  private debugLogs = false;
+  private debugLogs = true;
   private appLogs = true;
 
   public crawlLog: CrawlLog[] = [];
@@ -71,6 +71,7 @@ export class Scheduler {
     if (this.debugLogs) console.log("➡️  Assigning", url, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
 
     // Check to see if url is known, if so add crawler back into the pool
+    // Not really needed as the store wont save a url in the url pool
     if (this.urlStore.hasVisitedUrl(url)) {
       if (this.debugLogs) console.log(`📡 ${url} visited: skipping`);
       this.idleCrawlers.add(crawler);

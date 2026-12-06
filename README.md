@@ -56,14 +56,29 @@ See "Scripts" section for commands
 
 # Diagrams
 <details>
-  <summary>Expand</br></summary>
+  <summary>Flow Diagrams</br></summary>
 
-![Orchestrator](./diagrams/images/Orchestrator.png)
-![Scheduler](./diagrams/images/Scheduler.png)
-<!-- ![Crawler](./diagrams/images/Crawler.png) -->
+  ![Orchestrator](./diagrams/images/Orchestrator.png)
+  ![Scheduler](./diagrams/images/Scheduler.png)
+  <!-- ![Crawler](./diagrams/images/Crawler.png) -->
 
-<img src="./diagrams/images/Crawler.png" width="280">
+  <img src="./diagrams/images/Crawler.png" width="280">
 
-![URLStore](./diagrams/images/UrlStore.png)
-
+  ![URLStore](./diagrams/images/UrlStore.png)
 </details>
+
+<details>
+  <summary>Lifecycle Diagrams</br></summary>
+
+  ![System](./diagrams/images/System-Lifecycle.png)
+  ![URLstore](./diagrams/images/URL-Store.png)
+</details>
+
+# System Limitations
+## Crawlers are discarded
+Currently, there's no way to reassign a crawler once its been discarded so the program has to be rebooted before another crawl starts.<br/>
+This means the system as it currently stands cant be deployed on a kubernetes cluster due to the liveness probe. Kubernetes will restart the system when its finished, recrawling the same site. Not great :(
+
+## Stopping the system when they're are no active crawlers
+Stopping the system when they're no active crawlers sounds like a good idea, but there's an interesting state as the system is initialising where there aren't any active crawlers, it's a sequencing quirk that allows everything to run. </br>
+When the system initialises all of the crawlers start off idol, a crawler is the assigned a job and is moved to the active list. The check to see if there are any active crawlers happens after the first crawler gets it assignment. If the crawlers were didn't an assignment for any reason, then when the check happens, the system shuts down because all no ones doing anything.
