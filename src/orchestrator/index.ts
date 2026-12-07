@@ -1,4 +1,4 @@
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import type { Config } from "@/types";
 import { Scheduler } from "@/scheduler";
 import { canScheduleCrawler, logExitConditions } from "./functions";
@@ -45,6 +45,7 @@ export class Orchestrator {
       await Promise.race(this.scheduler.activeCrawlers);
     }
 
+    await mkdir("./logs", { recursive: true });
     await writeFile("./logs/crawl-log.json", JSON.stringify(this.scheduler.crawlLog, null, 2), "utf8");
     await writeFile("./logs/quotes.json", JSON.stringify(this.scheduler.quoteStore.getEntries(), null, 2), "utf8");
     await writeFile("./logs/links.json", JSON.stringify(this.scheduler.linkStore.getVisitedLinks(), null, 2), "utf8");

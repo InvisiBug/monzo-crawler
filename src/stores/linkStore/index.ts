@@ -55,6 +55,7 @@ export class LinkStore extends GenericStore<string, string> {
     return this.visitedLinks.getCount();
   }
 
+  // Done
   public takeNextLink(): string {
     const queue = this.retryPool.getCount() > 0 ? this.retryPool : this;
     const link = queue.getEntries()[0];
@@ -84,6 +85,7 @@ export class LinkStore extends GenericStore<string, string> {
 
   public async addVisitedLink(link: string): Promise<boolean> {
     this.inFlightLinks.removeEntry(link);
+    this.retryPool.removeEntry(link);
 
     if (this.visitedLinks.hasKey(link)) return false;
 
@@ -115,6 +117,7 @@ export class LinkStore extends GenericStore<string, string> {
     return this.retryPool.addEntry(link);
   }
 
+  // Done
   public async addLinks(links: string[], dryRun = false): Promise<boolean> {
     if (dryRun) return false;
 

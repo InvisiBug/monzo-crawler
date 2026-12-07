@@ -6,7 +6,7 @@ export const config = {
   options: {
     totalMaxPages: 5, // How many total pages will the system look at
     maxPagesPerCrawler: 1000, // How many pages each crawler will look at before stopping
-    crawlerAssignmentDelay: 0, // Ho long to wait before assigning a page to a crawler
+    crawlerAssignmentDelay: 0, // How long to wait before assigning a page to a crawler
     storeRetryLimits: {
       links: 1000,
       content: 500,

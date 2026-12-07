@@ -57,6 +57,19 @@ describe("LinkStore", () => {
     expect(store.getVisitedLinks()).toEqual([crawlUrl]);
   });
 
+  it("removes a link from the retry pool if it succeeds later", async () => {
+    const store = new LinkStore(crawlUrl, makeConfig());
+    const retryLink = store.takeNextLink();
+    store.releaseLink(retryLink);
+    expect(store.addRetryLink(retryLink)).toBe(true);
+
+    await expect(store.addVisitedLink(retryLink)).resolves.toBe(true);
+
+    expect(store.getRetryPool()).toEqual([]);
+    expect(store.getLinkPool()).toEqual([]);
+    expect(store.getVisitedLinks()).toEqual([retryLink]);
+  });
+
   it("tracks failed links and prevents them from being retried or rediscovered", async () => {
     const store = new LinkStore(crawlUrl, makeConfig());
     const failedLink = store.takeNextLink();

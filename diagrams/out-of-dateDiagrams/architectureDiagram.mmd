@@ -16,8 +16,9 @@ architecture-beta
     service scheduler(server)[Scheduler] in crawler_app
     service workers(server)[Crawler Workers] in crawler_app
     service target_site(internet)[Target Website] in external
-    service url_store(database)[URL Store] in sources
+    service link_store(database)[Link Store] in sources
     service content_store(database)[Content Store] in sources
+    service quotes_store(database)[Content Store] in sources
 
     entry:R --> L:orchestrator
 
@@ -31,8 +32,10 @@ architecture-beta
     scheduler:R --> L:workers
     workers:L --> R:scheduler
 
-    scheduler:T --> B:url_store
-    url_store:B --> T:scheduler
+    scheduler:T --> B:link_store
+    link_store:B --> T:scheduler
+
+    scheduler:T --> B:quotes_store
+    quotes_store:B --> T:scheduler
 
     workers:R --> L:target_site
-

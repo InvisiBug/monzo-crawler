@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { config as defaultConfig } from "@/config";
 import { Orchestrator } from "../index";
 
 jest.mock("node:fs/promises", () => ({
+  mkdir: jest.fn(),
   writeFile: jest.fn(),
 }));
 
@@ -23,6 +24,7 @@ describe("Orchestrator", () => {
 
     await expect(orchestrator.run()).resolves.toBeUndefined();
 
+    expect(mkdir).toHaveBeenCalledWith("./logs", { recursive: true });
     expect(writeFile).toHaveBeenNthCalledWith(1, "./logs/crawl-log.json", "[]", "utf8");
     expect(writeFile).toHaveBeenNthCalledWith(2, "./logs/quotes.json", "[]", "utf8");
     expect(writeFile).toHaveBeenNthCalledWith(3, "./logs/links.json", "[]", "utf8");

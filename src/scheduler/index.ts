@@ -45,7 +45,7 @@ export class Scheduler {
             this.quoteStore,
             this.linkRetries,
             () => {
-              this.pagesCrawled++;
+              this.pagesCrawled++; // Was passing by value so passing a function to update pagesCrawled instead
             },
             this.crawlLog,
             this.appLogs,
