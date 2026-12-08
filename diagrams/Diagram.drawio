@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="-Wfi9fM8NlQLIseNOt3f">
-    <mxGraphModel dx="4729" dy="7410" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="3824" dy="6822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -2940,7 +2940,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-845" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontSize=11;" value="Start crawler task" vertex="1">
-          <mxGeometry height="20" width="100" x="-2730" y="-2825" as="geometry" />
+          <mxGeometry height="20" width="100" x="-2730" y="-2828" as="geometry" />
         </mxCell>
         <mxCell id="WrgiwE5K-sNO5TdGfIPR-846" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontSize=11;" value="Manage results" vertex="1">
           <mxGeometry height="20" width="100" x="-2730" y="-2792" as="geometry" />

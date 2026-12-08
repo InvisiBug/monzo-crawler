@@ -26,11 +26,12 @@ Contents
 - [Assignment Brief](#assignment-brief)
     - [Requirements](#requirements)
 - [System Architecture](#system-architecture)
+    - [Diagrams](#diagrams)
     - [Key features](#key-features)
+    - [Example output](#example-output)
     - [Exit conditions](#exit-conditions)
 - [Scripts](#scripts)
 - [Performance Benchmarks](#performance-benchmarks)
-- [Diagrams](#diagrams)
 - [System Limitations](#system-limitations)
     - [Crawlers are discarded](#crawlers-are-discarded)
     - [Hard coded crawler pool](#hard-coded-crawler-pool)
@@ -43,17 +44,17 @@ Contents
 
 # Overview
 Okay, so this got out of hand...</br>
-What started off as a simple webcrawler for a job interview, is now a fairly complicated asynchronous system!
+What started off as a simple webcrawler for a job interview, has now become a fairly complicated asynchronous system!
 
-The system schedules workers (crawlers) to go to a webpage and return any links or quotes it finds. The links, quotes and a hashed version of the page all live in their own data stores and are updated when a crawler finishes. The links store is used by the scheduler when a new crawler is assigned a task, while the quotes and hash stores just keep a record of what's been found during the crawls.
+The system schedules workers (crawlers) to look at a webpage and return any links or quotes it finds. The links, quotes and a hashed version of the page all live in their own data stores and are updated when a crawler finishes. The link store is used by the scheduler when a new crawler is assigned a task, while the quotes and hash stores just keep a record of what's been found during the crawls.
 
-The system can assign multiple crawlers at once which operate asynchronously and there's safeguarding around the links to make sure multiple crawlers can't be assigned the same one. There's even a retry feature that attempts to crawl a bad link multiple times before it's taken out of rotation.
+The system can assign multiple crawlers at once which operate asynchronously with safeguarding around the links to make sure multiple crawlers can't be assigned the same one. There's even a retry feature that attempts to crawl a bad link multiple times before it's taken out of rotation.
 
-While developing this I came across the website https://quotes.toscrape.com/ which is why the quotes store was added.
+While developing this I came across https://quotes.toscrape.com/ which is why the quotes store was added.
 
 An orchestrator controls everything and stops the system if any termination signals are present, see [exit conditions](#Exit-conditions) for more info. I wont spoil the fun, but the site Monzo wanted the system to crawl was, shall we say, non trivial so multiple termination conditions were needed.
 
-A scheduler takes a link from the store and assigns it to a crawler who then reads the page and reports back. The resulting data is then fed into the stores which perform various checks to make sure the data is new. The stores can stop the system if they haven't been updated in a while e.g. when reading new pages but having no new info.
+The scheduler takes a link from the store and assigns it to a crawler which reads the page and reports back. The resulting data is then fed into the stores after performing various checks to make sure the data is new. The stores can stop the system if they haven't been updated in a while e.g. when reading new pages but having no new info.
 
 If the end conditions are met at any point then the orchestrator will prevent the scheduler from assigning any new tasks, but any current crawls will complete before the system shuts down.
 
@@ -125,14 +126,58 @@ See [Scripts](#scripts) section for a list of commands.
   <img src="./readmeImages/architecture.png" width="75%" alt="System architecture diagram">
 </p>
 
+### Diagrams
+
+<details>
+  <summary>Flow Diagrams</br></summary>
+<div align="center">
+
+  ![Orchestrator](./diagrams/images/flowDiagrams/Orchestrator.png)
+  ![Scheduler](./diagrams/images/flowDiagrams/Scheduler.png)
+
+  <img src="./diagrams/images/flowDiagrams/Crawler.png" width="50%">
+
+  ![URLStore](./diagrams/images/flowDiagrams/Link-Store.png)
+  </div>
+</details>
+
+---
+
+<details>
+  <summary>Lifecycle Diagrams</br></summary>
+
+  ![System](./diagrams/images/lifeCycles/System.png)
+  ![URLstore](./diagrams/images/lifeCycles/Link-Store.png)
+</details>
+
+---
+
 ### Key features
 1. Concurrent web page crawling.
 2. Centralised orchestration and crawler lifecycle management.
-3. Link locking preventing multiple crawlers working on the same page.
+3. Link locking, to prevent multiple crawlers working on the same page.
 4. Link validation, and deduplication.
 5. Fault tolerance and link retries.
-6. Configurable ending conditions.
+6. Configurable exit conditions.
 
+### Example output
+``` bash
+  {
+  urlVisited: 'https://crawlme.monzo.com/index.html',
+  linksFound: [
+    'https://crawlme.monzo.com/index.html',
+    'https://crawlme.monzo.com/about.html',
+    'https://crawlme.monzo.com/products.html',
+    'https://crawlme.monzo.com/services.html',
+    'https://crawlme.monzo.com/blog.html',
+    'https://crawlme.monzo.com/contact.html',
+    'https://crawlme.monzo.com/help.html',
+    'https://crawlme.monzo.com/faq.html',
+    'https://crawlme.monzo.com/terms.html',
+    'https://crawlme.monzo.com/privacy.html'
+  ]
+}
+```
 
 ### Exit conditions
 These conditions will terminate the program, either forcefully or by not assigning any more crawlers when one of the following have been met
@@ -171,6 +216,8 @@ These conditions will terminate the program, either forcefully or by not assigni
     </tr>
   </tbody>
 </table>
+
+
 
 
 When the stagnation conditions of a store (link, content or quotes) are met the system will stop scheduling crawlers. Eventually the last crawler will complete its task and the system will terminate, unless a new link is discoverd by a crawler.
@@ -228,7 +275,7 @@ When the stagnation conditions of a store (link, content or quotes) are met the 
 
 
 # Performance Benchmarks
-The benchmarks were performed against these two websites because they are finite, unlike the Monzo site, so the system stop naturally instead of hitting a boundary condition.</br>
+The Monzo website seemed to dynamically create pages the more you crawled it, effectively trapping crawlers in an endless loop, so I couldn't use it for benchmarking. These websites were used instead.</br>
 Each entry is an average of 3 runs.
 
 <!-- https://www.htmltables.io/ -->
@@ -269,36 +316,8 @@ Each entry is an average of 3 runs.
   </tr>
 </table>
 
-Clearly the more crawlers running, the better but there must be a point of diminishing returns. It'd be interesting to start the system with many crawlers and scale back as more become idle.
+Clearly the more crawlers running, the better but there must be a point of diminishing returns. It'd be interesting to start the system with lots of crawlers and scale back depending on the idle count.
 
-
-
-
-# Diagrams
-
-<details>
-  <summary>Flow Diagrams</br></summary>
-<div align="center">
-
-  ![Orchestrator](./diagrams/images/flowDiagrams/Orchestrator.png)
-  ![Scheduler](./diagrams/images/flowDiagrams/Scheduler.png)
-
-  <img src="./diagrams/images/flowDiagrams/Crawler.png" width="50%">
-
-  ![URLStore](./diagrams/images/flowDiagrams/Link-Store.png)
-  </div>
-</details>
-
----
-
-<details>
-  <summary>Lifecycle Diagrams</br></summary>
-
-  ![System](./diagrams/images/lifeCycles/System.png)
-  ![URLstore](./diagrams/images/lifeCycles/Link-Store.png)
-</details>
-
----
 
 # System Limitations
 ### Crawlers are discarded

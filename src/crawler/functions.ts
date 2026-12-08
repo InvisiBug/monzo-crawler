@@ -1,7 +1,15 @@
 import axios from "axios";
 import { load } from "cheerio";
+import http from "node:http";
+import https from "node:https";
+
+const keepAliveAgent = {
+  httpAgent: new http.Agent({ keepAlive: true }),
+  httpsAgent: new https.Agent({ keepAlive: true }),
+};
 
 const requestOptions = {
+  ...keepAliveAgent,
   timeout: 10_000,
   validateStatus: (status: number): boolean => status < 400,
   maxRedirects: 0,

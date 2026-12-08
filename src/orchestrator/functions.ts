@@ -54,8 +54,8 @@ export const logExitConditions = (scheduler: Scheduler, config: Config) => {
   const pagesCrawledLimit = scheduler.pagesCrawled >= config.options.totalMaxPages;
 
   if (numIdleCrawlers <= 0) console.log("⚠️  No idle crawlers");
-  if (numLinks <= 0) console.log("⚠️  No URLs left");
-  if (noLinkUpdateLimit) console.log("⚠️  URL store no addition limit reached");
+  if (numLinks <= 0) console.log("⚠️  No links left");
+  if (noLinkUpdateLimit) console.log("⚠️  Links store no addition limit reached");
   if (noContentUpdateLimit) console.log("⚠️  Content store no addition limit reached");
   if (quotesNoAdditionLimit) console.log("⚠️  Quote store no addition limit reached");
   if (pagesCrawledLimit) console.log("⚠️  Total page crawled limit reached");
