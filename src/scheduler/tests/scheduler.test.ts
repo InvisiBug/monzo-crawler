@@ -23,11 +23,13 @@ describe("Scheduler", () => {
   it("assigns a link to an idle crawler and returns it to idle after completion", async () => {
     const scheduler = new Scheduler(crawlUrl, config);
     const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
+
     const crawler = {
       name: "Test crawler",
       crawl: jest.fn<Crawler["crawl"]>().mockResolvedValue(undefined),
       getPageLimitReached: jest.fn<Crawler["getPageLimitReached"]>().mockReturnValue(false),
     } as unknown as Crawler;
+
     scheduler.idleCrawlers.clear();
     scheduler.idleCrawlers.add(crawler);
 
@@ -45,12 +47,15 @@ describe("Scheduler", () => {
 
   it("does not return a crawler to idle after it reaches its page limit", async () => {
     const scheduler = new Scheduler(crawlUrl, config);
+
     jest.spyOn(console, "log").mockImplementation(() => {});
+
     const crawler = {
       name: "Finished crawler",
       crawl: jest.fn<Crawler["crawl"]>().mockResolvedValue(undefined),
       getPageLimitReached: jest.fn<Crawler["getPageLimitReached"]>().mockReturnValue(true),
     } as unknown as Crawler;
+
     scheduler.idleCrawlers.clear();
     scheduler.idleCrawlers.add(crawler);
 

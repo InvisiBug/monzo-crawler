@@ -4,7 +4,7 @@ import { ContentStore } from "@/stores/contentStore";
 import { QuoteStore } from "@/stores/quotesStore";
 import { LinkStore } from "@/stores/linkStore";
 import type { CrawlLog } from "@/types";
-import { crawlerFinished, fetchFailed, logIdleCrawlers } from "../functions";
+import { crawlerFinished, fetchFailed } from "../functions";
 
 const crawlUrl = "https://quotes.example.com/";
 const makeConfig = (maxUrlRetries = 3) => ({
@@ -31,7 +31,7 @@ describe("crawlerFinished", () => {
       quotes: ["A quote.", " Another quote. "],
     };
 
-    await crawlerFinished(data, linkStore, contentStore, quoteStore, linkRetries, incrementPagesCrawled, crawlLog, false);
+    await crawlerFinished(data, linkStore, contentStore, quoteStore, linkRetries, incrementPagesCrawled, crawlLog);
 
     expect(linkRetries.has(crawlUrl)).toBe(false);
     expect(incrementPagesCrawled).toHaveBeenCalledTimes(1);
@@ -51,7 +51,7 @@ describe("crawlerFinished", () => {
     const data = { crawlerName: "Carl", crawledUrl: crawlUrl, linksFound: [], hash: 1 };
     expect(linkStore.takeNextLink()).toBe(crawlUrl);
 
-    await crawlerFinished(data, linkStore, contentStore, quoteStore, new Map(), () => {}, crawlLog, false);
+    await crawlerFinished(data, linkStore, contentStore, quoteStore, new Map(), () => {}, crawlLog);
 
     expect(crawlLog).toEqual([{ ...data, linksAdded: false }]);
     expect(linkStore.getVisitedLinks()).toEqual([crawlUrl]);
@@ -71,7 +71,7 @@ describe("fetchFailed", () => {
     jest.spyOn(console, "warn").mockImplementation(() => {});
     jest.spyOn(console, "log").mockImplementation(() => {});
 
-    await fetchFailed(link, linkStore, { code: "ECONNRESET" }, retries, config, false);
+    await fetchFailed(link, linkStore, { code: "ECONNRESET" }, retries, config);
 
     expect(retries.get(link)).toBe(1);
     expect(linkStore.getRetryPool()).toEqual([link]);
@@ -86,25 +86,11 @@ describe("fetchFailed", () => {
     const retries = new Map([[link, 1]]);
     jest.spyOn(console, "warn").mockImplementation(() => {});
 
-    await fetchFailed(link, linkStore, { code: "HTTP_ERROR", status: 500 }, retries, config, false);
+    await fetchFailed(link, linkStore, { code: "HTTP_ERROR", status: 500 }, retries, config);
 
     expect(retries.get(link)).toBe(2);
     expect(linkStore.getRetryPool()).toEqual([]);
     expect(linkStore.getPendingLinkCount()).toBe(0);
     expect(linkStore.addRetryLink(link)).toBe(false);
-  });
-});
-
-describe("logIdleCrawlers", () => {
-  it("logs the crawler names in the idle set", () => {
-    const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
-    const idleCrawlers = new Set([{ name: "Carl" }, { name: "Donut" }]);
-
-    logIdleCrawlers(idleCrawlers as never);
-
-    expect(logSpy).toHaveBeenCalledWith("Idle Crawlers");
-    expect(logSpy).toHaveBeenCalledWith("🛏️ ", "Carl");
-    expect(logSpy).toHaveBeenCalledWith("🛏️ ", "Donut");
-    logSpy.mockRestore();
   });
 });

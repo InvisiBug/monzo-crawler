@@ -3,7 +3,7 @@ import { LinkStore } from "@/stores/linkStore";
 import { QuoteStore } from "@/stores/quotesStore";
 import { Crawler } from "@/crawler";
 import type { Config, CrawlLog, LinkRetries, IdleCrawlers, ActiveCrawlers } from "@/types";
-import { fetchFailed, crawlerFinished, logIdleCrawlers } from "./functions";
+import { fetchFailed, crawlerFinished } from "./functions";
 
 const crawlerNames = ["Carl", "Donut", "Mordecai", "Mongo", "Katia", "Sir Rendlegore"];
 // const crawlerNames = Array.from({ length: 500 }, (_, i) => String(i));
@@ -21,9 +21,6 @@ export class Scheduler {
   public idleCrawlers: IdleCrawlers = new Set();
   private linkRetries: LinkRetries = new Map();
 
-  private debugLogs = true;
-  private appLogs = false;
-
   public crawlLog: CrawlLog[] = [];
   public pagesCrawled = 0;
 
@@ -32,7 +29,6 @@ export class Scheduler {
     this.contentStore = new ContentStore(config);
     this.quoteStore = new QuoteStore(config);
     this.config = config;
-    this.debugLogs = config.options.logs.scheduler.debug;
 
     // Instantiate crawlers based on list of names
     for (const name of crawlerNames) {
@@ -48,7 +44,6 @@ export class Scheduler {
               this.pagesCrawled++; // Was passing by value so passing a function to update pagesCrawled instead
             },
             this.crawlLog,
-            this.appLogs,
           ),
         ),
       );
@@ -73,17 +68,13 @@ export class Scheduler {
 
     this.idleCrawlers.delete(crawler);
 
-    if (this.debugLogs) console.log("➡️  from", `\x1b[36m${this.linkStore.getLinkPool().length}\x1b[0m links`);
     const link = this.linkStore.takeNextLink(); // Take a Link
-
-    if (this.debugLogs) console.log("➡️  Assigning", link, "to crawler:", `\x1b[36m${crawler.name}\x1b[0m`);
 
     // Check to see if link is known, if so add crawler back into the pool
     // Not really needed as the store wont save a known link in the pool
     if (this.linkStore.hasVisitedLink(link)) {
       this.linkStore.releaseLink(link); //
 
-      if (this.debugLogs) console.log(`📡 ${link} visited: skipping`);
       this.idleCrawlers.add(crawler);
       return;
     }
@@ -93,7 +84,7 @@ export class Scheduler {
       .then(async (failure) => {
         if (!failure) return;
 
-        await fetchFailed(link, this.linkStore, failure, this.linkRetries, this.config, this.debugLogs);
+        await fetchFailed(link, this.linkStore, failure, this.linkRetries, this.config);
       })
       .finally(() => {
         // Cleanup of the crawlers when finished, different to "crawlerFinished()" as no data is passed through
@@ -105,14 +96,9 @@ export class Scheduler {
           return;
         }
 
-        if (this.debugLogs) console.log(`🧔 Crawler ${crawler.name} Pagelimit reached`);
         return;
       });
 
     this.activeCrawlers.add(task);
-  };
-
-  public logIdleCrawlers = () => {
-    logIdleCrawlers(this.idleCrawlers);
   };
 }

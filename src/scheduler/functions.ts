@@ -15,7 +15,6 @@ export const crawlerFinished = async (
   linkRetries: LinkRetries,
   incrementPagesCrawled: () => void,
   crawlLog: CrawlLog[],
-  appLogs: boolean,
 ): Promise<void> => {
   const { crawledUrl, hash, linksFound, quotes } = crawlData;
 
@@ -23,8 +22,6 @@ export const crawlerFinished = async (
   incrementPagesCrawled(); // Increment total page counter
 
   await linkStore.addVisitedLink(crawledUrl); // Add to visited first to prevent the original URL being added to the pool
-
-  if (appLogs) console.log("Crawl Finished", crawlData);
 
   const linksAdded = await linkStore.addLinks(linksFound, false); // Add links to the link store
   crawlLog.push({ ...crawlData, linksAdded });
@@ -39,14 +36,7 @@ export const crawlerFinished = async (
  *  If the number of retries is below the limit, add the link back to the pool
  *  otherwise drop the link
  */
-export const fetchFailed = async (
-  link: string,
-  linkStore: LinkStore,
-  failure: CrawlFailure,
-  linkRetries: LinkRetries,
-  config: Config,
-  debugLogs: boolean,
-) => {
+export const fetchFailed = async (link: string, linkStore: LinkStore, failure: CrawlFailure, linkRetries: LinkRetries, config: Config) => {
   linkStore.releaseLink(link);
 
   const attempts = (linkRetries.get(link) ?? 0) + 1;
@@ -56,21 +46,9 @@ export const fetchFailed = async (
   if (attempts < config.options.maxUrlRetries) {
     // await delay(5000); // wait 5 seconds before retrying
     linkStore.addRetryLink(link);
-
-    if (debugLogs) {
-      console.log(`Retrying ${link} after ${failure.code} (attempt ${attempts + 1}/${config.options.maxUrlRetries})`);
-    }
   } else {
     linkStore.markLinkFailed(link); // Track the bad link
-    if (debugLogs) console.warn(`Dropping ${link} after ${attempts} failed crawl attempts (${failure.code})`);
   }
 
   console.warn(`Server error ${failure.status} received while crawling ${link}`);
-};
-
-export const logIdleCrawlers = (idleCrawlers: Set<Crawler>) => {
-  console.log("Idle Crawlers");
-  idleCrawlers.forEach((crawler) => {
-    console.log("🛏️ ", crawler.name);
-  });
 };

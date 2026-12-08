@@ -5,7 +5,7 @@ import type { Config, Scheduler } from "@/types";
     If any of these conditions are met then new links aren't assigned
     Active crawlers will not be stopped
   */
-export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLogs: boolean) => {
+export const canScheduleCrawler = (scheduler: Scheduler, config: Config) => {
   const numActiveCrawlers = scheduler.activeCrawlers.size;
   const numIdleCrawlers = scheduler.idleCrawlers.size;
   const numLinks = scheduler.linkStore.getPendingLinkCount();
@@ -23,20 +23,6 @@ export const canScheduleCrawler = (scheduler: Scheduler, config: Config, debugLo
     numLinks > 0 &&
     ((!linksNoAdditionLimit && !contentNoAdditionLimit && !quotesNoAdditionLimit) || numRetryURLs > 0) && // Allow retries after any store's no-addition limit is hit.
     !pagesCrawledLimit;
-
-  if (debugLogs)
-    console.log("🚀 ~ Orchestrator ~ end:", {
-      numActiveCrawlers,
-      numIdleCrawlers,
-      numLinks,
-      numRetryURLs,
-      numVisitedLinks,
-      linksNoAdditionLimit,
-      contentNoAdditionLimit,
-      quotesNoAdditionLimit,
-      pagesCrawledLimit,
-      continue: assignNewCrawler,
-    });
 
   return assignNewCrawler;
 };

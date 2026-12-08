@@ -138,12 +138,4 @@ export class LinkStore extends GenericStore<string, string> {
       return false;
     }
   }
-
-  public logStore = (): void => {
-    console.log("\n\x1b[35mLink Store:\x1b[0m", {
-      retryPool: this.retryPool.getEntries(),
-      linkPool: this.getEntries(),
-      visitedLinks: this.visitedLinks.getEntries(),
-    });
-  };
 }

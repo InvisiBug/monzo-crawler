@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import { config as defaultConfig } from "@/config";
 import { Scheduler } from "@/scheduler";
-import { canScheduleCrawler, logExitConditions } from "../functions";
+import { canScheduleCrawler } from "../functions";
 
 const crawlUrl = "https://quotes.example.com/";
 const makeConfig = (options: Partial<typeof defaultConfig.options> = {}) => ({
@@ -19,7 +19,7 @@ describe("canScheduleCrawler", () => {
     const config = makeConfig();
     const scheduler = new Scheduler(crawlUrl, config);
 
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(true);
+    expect(canScheduleCrawler(scheduler, config)).toBe(true);
   });
 
   it("does not assign when there are no idle crawlers", () => {
@@ -27,7 +27,7 @@ describe("canScheduleCrawler", () => {
     const scheduler = new Scheduler(crawlUrl, config);
     scheduler.idleCrawlers.clear();
 
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
+    expect(canScheduleCrawler(scheduler, config)).toBe(false);
   });
 
   it("does not assign when there are no pending links", () => {
@@ -35,7 +35,7 @@ describe("canScheduleCrawler", () => {
     const scheduler = new Scheduler(crawlUrl, config);
     scheduler.linkStore.takeNextLink();
 
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
+    expect(canScheduleCrawler(scheduler, config)).toBe(false);
   });
 
   it("does not assign after the total page limit is reached, counting active crawlers", () => {
@@ -44,7 +44,7 @@ describe("canScheduleCrawler", () => {
     scheduler.pagesCrawled = 1;
     scheduler.activeCrawlers.add(Promise.resolve());
 
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
+    expect(canScheduleCrawler(scheduler, config)).toBe(false);
   });
 
   it("does not assign after the link no-addition limit is reached", () => {
@@ -53,7 +53,7 @@ describe("canScheduleCrawler", () => {
     void scheduler.linkStore.addLinks([crawlUrl]);
 
     expect(scheduler.linkStore.noNewAdditionLimitReached()).toBe(true);
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
+    expect(canScheduleCrawler(scheduler, config)).toBe(false);
   });
 
   it("does not assign after the quote-store no-addition limit is reached", () => {
@@ -63,7 +63,7 @@ describe("canScheduleCrawler", () => {
     scheduler.quoteStore.addQuotes(["A quote."]);
 
     expect(scheduler.quoteStore.noNewAdditionLimitReached()).toBe(true);
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(false);
+    expect(canScheduleCrawler(scheduler, config)).toBe(false);
   });
 
   it("still schedules a retry when the quote-store no-addition limit is reached", () => {
@@ -75,7 +75,7 @@ describe("canScheduleCrawler", () => {
     scheduler.linkStore.releaseLink(retryUrl);
     expect(scheduler.linkStore.addRetryLink(retryUrl)).toBe(true);
 
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(true);
+    expect(canScheduleCrawler(scheduler, config)).toBe(true);
   });
 
   it("schedules a pending retry when a no-addition limit has been reached", () => {
@@ -86,6 +86,6 @@ describe("canScheduleCrawler", () => {
     scheduler.linkStore.releaseLink(retryUrl);
     expect(scheduler.linkStore.addRetryLink(retryUrl)).toBe(true);
 
-    expect(canScheduleCrawler(scheduler, config, false)).toBe(true);
+    expect(canScheduleCrawler(scheduler, config)).toBe(true);
   });
 });

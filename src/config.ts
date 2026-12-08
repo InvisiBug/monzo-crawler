@@ -1,8 +1,5 @@
 export const config = {
   crawlURL: "https://crawlme.monzo.com/index.html",
-  // crawlURL: "https://books.toscrape.com/",
-  // crawlURL: "https://quotes.toscrape.com/",
-  // crawlURL: "https://crawler-test.com/",
   options: {
     totalMaxPages: 2000, // How many total pages will the system look at
     maxPagesPerCrawler: 200, // How many pages each crawler will look at before stopping
@@ -13,17 +10,8 @@ export const config = {
       quotes: 19,
     },
     logs: {
-      exitCondition: false,
-      orchestrator: {
-        debug: false, // Log idle crawlers and scheduler status
-      },
-      scheduler: {
-        debug: false, // Logs assignments as the happen
-      },
-      crawler: {
-        debug: false, // Logs crawler info (crawl undertaken and page crawled)
-        assessment: true,
-      },
+      exitCondition: true,
+      assessment: true,
     },
     maxUrlRetries: 3, // Total crawl attempts before a failing URL is removed from the pool permanently
   },

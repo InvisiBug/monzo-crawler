@@ -10,14 +10,10 @@ export class Orchestrator {
   private readonly config: Config;
   private scheduler: Scheduler;
 
-  private debugLogs = false;
-  private exitConditionLogs;
-
   public constructor(crawlURL: string, config: Config) {
     this.config = config;
     this.scheduler = new Scheduler(crawlURL, config);
-    this.exitConditionLogs = config.options.logs.exitCondition;
-    this.debugLogs = config.options.logs.orchestrator.debug; // Log idle crawlers and scheduler status
+    config.options.logs.exitCondition;
   }
 
   /*
@@ -28,17 +24,13 @@ export class Orchestrator {
   public async run(): Promise<void> {
     while (true) {
       // Runs the scheduler while the end conditions haven't been met
-      while (canScheduleCrawler(this.scheduler, this.config, this.debugLogs)) {
-        if (this.debugLogs) this.scheduler.logIdleCrawlers();
-        await delay(this.config.options.crawlerAssignmentDelay); // TODO: (tidy-up) Remove pause for 1 second
-
+      while (canScheduleCrawler(this.scheduler, this.config)) {
         this.scheduler.crawlerScheduler();
       }
 
       // Crawl over, no active crawlers left
       if (this.scheduler.activeCrawlers.size === 0) {
-        if (this.exitConditionLogs) logExitConditions(this.scheduler, this.config);
-        if (this.exitConditionLogs) console.log("🏰 No active crawlers, collapse the dungeon 🏰");
+        if (this.config.options.logs.exitCondition) logExitConditions(this.scheduler, this.config);
         break;
       }
 
@@ -60,6 +52,3 @@ export class Orchestrator {
     );
   }
 }
-
-// Simple delay used for testing
-const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));

@@ -2,8 +2,6 @@ import type { Config, PageHashEntry } from "@/types";
 import { GenericStore } from "@/stores/genericStore";
 
 export class ContentStore extends GenericStore<PageHashEntry, number> {
-  private log = false;
-
   public constructor(config: Config) {
     super((entry) => entry.hash, config.options.storeRetryLimits.content);
   }
@@ -20,7 +18,6 @@ export class ContentStore extends GenericStore<PageHashEntry, number> {
     }
 
     const added = this.addEntry({ crawledUrl, hash });
-    if (added && this.log) console.log("Page hash not found: Added");
 
     return added;
   }
