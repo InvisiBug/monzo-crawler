@@ -1,9 +1,9 @@
 
 <!-- ![wakatime](https://wakatime.com/badge/user/b2268da7-8619-4f6d-a8d8-67a9028d7bc6/project/f7799b42-4790-4a3b-9d83-729ca67e77cf.svg) -->
 
-<p align="center">
+<!-- <p align="center">
   <img src="./readmeImages/cover2.png" alt="cover" width="75%">
-</p>
+</p> -->
 
 <p align="center">
   <img src="https://img.shields.io/badge/Typescript-007ACC?&logo=typescript&logoColor=white" alt="cover">&nbsp;&nbsp;
@@ -15,8 +15,8 @@
   <img src="https://img.shields.io/badge/Jest-C21325?&logo=jest&logoColor=white" alt="cover">&nbsp;&nbsp;
 </p>
 
-I know, know. I hate that it's an AI pic too, but I needed something quickly and don't have the time to draw my own. I'll replace it eventually, promise.</br>
-If you're familiar with Dungeon Crawler Carl, you should recognise the crawler names :)
+<!-- I know, know. I hate that it's an AI pic too, but I needed something quickly and don't have the time to draw my own. I'll replace it eventually, promise.</br>
+If you're familiar with Dungeon Crawler Carl, you should recognise the crawler names :) -->
 
 </br>
 Contents
